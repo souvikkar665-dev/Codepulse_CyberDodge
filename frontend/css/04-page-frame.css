@@ -433,6 +433,7 @@
 .utility-strip__brand img { height: 26px; width: auto; }
 .syn-plate { background: var(--color-paper); padding: 8px 12px; }
 .site-footer__wordmark.syn-plate { width: 184px; height: auto; }
+.site-footer__wordmark.syn-footer-logo { width: min(240px, 100%); aspect-ratio: 12 / 5; object-fit: cover; object-position: center; mix-blend-mode: lighten; }
 .syn-plate--intro { width: min(560px, 80vw); height: auto; }
 .syn-loader { width: 220px; height: auto; margin: 0 auto 16px; }
 .origin-wordmark-svg.syn-hero { display: block; width: min(100%, 720px); height: auto; margin: 0 auto; transition: opacity var(--dur-slow) var(--ease-mechanical), transform var(--dur-slow) var(--ease-mechanical); }

@@ -1,10 +1,10 @@
 /* 26-cinematic.css — intro fades, login-to-workspace transition, heading animations.
    Same paper, ink and signal-red tokens as the rest of the app. Calm mode shortens all of it (18-accessibility). */
 
-/* ---------- Intro film: fade and gentle push-in ---------- */
-.gate-intro video { opacity: 0; transform: scale(1.06); transition: opacity 1.2s ease, transform 2.4s var(--ease-mechanical); }
-.gate-intro.is-live video { opacity: 1; transform: scale(1); }
-.gate-intro.is-live.is-ending video { opacity: 0; transform: scale(1.03); transition: opacity 1.15s ease, transform 1.2s ease-in; }
+/* ---------- Intro film: fade cleanly with no viewport overflow ---------- */
+.gate-intro video { opacity: 0; transition: opacity 0.65s ease; }
+.gate-intro.is-live video { opacity: 1; }
+.gate-intro.is-live.is-ending video { opacity: 0; transition: opacity 1.15s ease; }
 .gate-intro.is-leaving video { opacity: 0; transition: opacity 0.6s ease; }
 .gate-intro__title { animation: cine-fade 1.2s ease both; }
 .gate-intro { transition: opacity 0.75s ease; }

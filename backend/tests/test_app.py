@@ -180,10 +180,28 @@ def test_everyday_phrasing():
 
 def test_account_and_contact(client, tmp_path, monkeypatch):
     monkeypatch.setenv("BRIEFREADY_DB", str(tmp_path / "t.db"))
-    new = {"name": "Demo_1", "mode": "register", "email": "a@b.co", "agreed": True, "updates": True}
+    new = {"name": "Demo_1", "mode": "register", "password": "secret-pass", "email": "a@b.co", "agreed": True, "updates": True}
+    assert client.post("/api/account", json={**new, "password": "123"}).json()["error"] == "password_weak"
     assert client.post("/api/account", json=new).json()["ok"]
     assert client.post("/api/account", json=new).json()["error"] == "taken"
-    assert client.post("/api/account", json={"name": "demo_1", "mode": "enter"}).json() == {"ok": True, "name": "Demo_1", "updates": True}
-    assert client.post("/api/account", json={"name": "nobody", "mode": "enter"}).json()["error"] == "unknown"
+    assert client.post("/api/account", json={"name": "demo_1", "mode": "enter"}).json()["error"] == "invalid_credentials"
+    assert client.post("/api/account", json={"name": "demo_1", "mode": "enter", "password": "wrong"}).json()["error"] == "invalid_credentials"
+    assert client.post("/api/account", json={"name": "demo_1", "mode": "enter", "password": "secret-pass"}).json() == {"ok": True, "name": "Demo_1", "updates": True}
+    assert client.post("/api/account", json={"name": "nobody", "mode": "enter", "password": "secret-pass"}).json()["error"] == "unknown"
     note = {"name": "A", "email": "a@b.co", "reason": "x", "message": "hello"}
     assert client.post("/api/contact", json=note).json()["ref"].startswith("SYN-")
+
+
+def test_legacy_account_requires_password_setup(client, tmp_path, monkeypatch):
+    import sqlite3
+    db_path = tmp_path / "legacy.db"
+    monkeypatch.setenv("BRIEFREADY_DB", str(db_path))
+    with sqlite3.connect(db_path) as db:
+        db.execute("CREATE TABLE accounts(key TEXT PRIMARY KEY, name TEXT, email TEXT, updates INTEGER, agreed_at TEXT)")
+        db.execute("INSERT INTO accounts VALUES (?,?,?,?,?)", ("olduser", "OldUser", "old@b.co", 0, "2026-01-01"))
+    assert client.post("/api/account", json={"name": "olduser", "mode": "enter"}).json()["error"] == "password_setup"
+    assert client.post("/api/account", json={"name": "olduser", "mode": "enter", "password": "new-password"}).json()["error"] == "password_setup"
+    assert client.post("/api/account", json={"name": "olduser", "mode": "enter", "password": "123", "setup_password": True}).json()["error"] == "password_weak"
+    assert client.post("/api/account", json={"name": "olduser", "mode": "enter", "password": "new-password", "setup_password": True}).json() == {"ok": True, "name": "OldUser", "updates": False}
+    assert client.post("/api/account", json={"name": "olduser", "mode": "enter", "password": "wrong"}).json()["error"] == "invalid_credentials"
+    assert client.post("/api/account", json={"name": "olduser", "mode": "enter", "password": "new-password"}).json() == {"ok": True, "name": "OldUser", "updates": False}

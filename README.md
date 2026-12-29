@@ -13,7 +13,7 @@ The first run installs the packages (needs internet). Then open http://localhost
 **Android phone:** the start scripts allow this computer only. After one run, start with
 `python start.py` using the `.venv` Python, connect the phone to the same Wi-Fi and open the
 "Phone" address printed in the window. Allow Python through the firewall if asked.
-The name-ID login has no password, so anyone on that network can use it.
+Each name ID is protected by a password (stored as a salted hash). Drafts are not encrypted.
 
 ## Turn on the AI (optional)
 

@@ -166,7 +166,7 @@
     ex: ["what technology is used", "which language is it built with", "what is your tech stack"] });
 
   intent("privacy", { p: 3, src: ["owasp"],
-    a: "Drafts stay in this browser. Your name ID, email and contact messages are also saved on the server when it is running. With AI on, request text goes to the AI provider. There is no password or encryption, so never enter passwords, keys, card or ID numbers.",
+    a: "Drafts stay in this browser. Your name ID, email, salted password hash and contact messages are also saved on the server when it is running. With AI on, request text goes to the AI provider. Drafts are not encrypted, so never enter sensitive passwords, keys, card or ID numbers.",
     re: [/\bwhat happens (to|with) (my |the )?(text|data|request|message|information)\b/, /\b(safe|safety|secur\w*|privacy|private|confidential|encrypt\w*|hack\w*|leak\w*|terms|conditions|gdpr)\b/, /\b(data|request|text|information|details) (is |are )?(stored|saved|kept|sent|go(es)?|shared)\b/, /\bwhere (is|does|do) (my |the )?(data|request|text|information)\b/, /\b(store|save|keep|collect)s? (my )?(data|information|details)\b/],
     ex: ["is my data safe", "where is my data stored", "do you collect my information", "is it secure"] });
 
@@ -180,7 +180,7 @@
     ex: ["how do i delete my account", "remove my data"] });
 
   intent("password", { p: 6,
-    a: "There is no password. Saved name IDs are listed on the login page of this device. Type or tap yours to enter.",
+    a: "Every name ID requires a password to enter the workspace. Passwords are stored as salted hashes, never plain text. If you had an older ID created before passwords were added, enter your ID and set a password when prompted.",
     re: [/\b(pass ?word|forgot\w*|name id|my id|user ?name)\b/], ex: ["i forgot my password"] });
 
   intent("login", { p: 4,

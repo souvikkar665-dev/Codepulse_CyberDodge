@@ -13,5 +13,5 @@ S++ editorial laboratory frontend for **BriefReady (Team CyberDodge)** built wit
 - When served from the FastAPI backend (`GET /api/health` returns `200`), the workbench calls `/api/analyze`, `/api/review`, `/api/brief` and `/api/copilot` directly.
 - When opened statically or offline (`file://` or static host), the built-in deterministic engine in `js/21-workbench-engine.js` mirrors the backend rule logic seamlessly.
 - Refreshing the browser preserves the original request and decisions in `localStorage`.
-- Sign-in is a name ID with no password. The server stores name IDs, emails, update choices and contact messages, not drafts.
+- Sign-in requires a name ID and password (stored as a salted hash). Existing members must enter their ID and password too. The server stores name IDs, password hashes, emails, update choices and contact messages, not drafts.
 - `js/27-changes.js`: approved copies, change detection, Save as PDF and Delete my data.

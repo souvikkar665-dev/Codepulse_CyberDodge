@@ -38,11 +38,10 @@
   <link rel="apple-touch-icon" href="assets/logos/syn-touch.png">
 </head>
 <body>
-  <div id="entry-gate" class="gate">
+  <div id="entry-gate" class="gate is-intro">
     <div id="gate-intro" class="gate-intro">
       <video id="gate-video" playsinline preload="auto" aria-label="Introduction video"></video>
-      <img id="gate-title" class="syn-plate syn-plate--intro" src="assets/logos/syn-logo.png" alt="Synthopsis" width="890" height="355">
-      <button type="button" id="gate-play" class="btn-primary gate-intro__play" hidden>Play intro with sound</button>
+      <button type="button" id="gate-play" class="btn-primary gate-intro__play" hidden>Play intro</button>
       <button type="button" id="gate-skip" class="btn-primary btn-primary--signal gate-intro__skip">Skip intro</button>
     </div>
     <dialog id="gate-dialog" class="gate-dialog" aria-labelledby="gate-dialog-title">
@@ -51,7 +50,7 @@
         <h3>Terms</h3>
         <ol>
           <li>Your name ID, email and choices are saved in this browser and, when the server is running, on the server with any contact message you send. Drafts stay in this browser. None of it is encrypted.</li>
-          <li>There is no password. Anyone using this browser can open any name ID. Signing out does not delete data. Use Delete my data in 04 Archive to delete the browser copy, and ask the site owner to delete the server copy.</li>
+          <li>Each name ID is protected by a password, stored as a salted hash rather than plain text. Still do not reuse sensitive passwords because drafts stay unencrypted in this browser. Signing out does not delete data. Use Delete my data in 04 Archive to delete the browser copy, and ask the site owner to delete the server copy.</li>
           <li>When the server is connected, your request text and questions are sent to it, and to an outside AI service if AI is switched on.</li>
           <li>Voice input uses your browser's speech service, which may send audio to the browser maker.</li>
           <li>Daily updates are optional. To change your choice, type your name ID on this page and tick or untick the box.</li>
@@ -90,6 +89,18 @@
               <input id="gate-id" class="form-field__input" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="gate-message">
               <span id="gate-message" class="form-field__message" role="status"></span>
             </div>
+            <div id="gate-password-field" class="form-field">
+              <label class="form-field__label" for="gate-password">Password</label>
+              <div class="gate-password-wrap">
+                <input type="password" id="gate-password" class="form-field__input" maxlength="128" autocomplete="current-password" aria-describedby="gate-password-message">
+                <button type="button" id="gate-password-toggle" class="btn-tertiary gate-password-toggle" aria-label="Show password" aria-pressed="false">Show</button>
+              </div>
+              <span id="gate-password-message" class="form-field__message" role="status"></span>
+            </div>
+            <div id="gate-password-confirm-field" class="form-field" hidden>
+              <label class="form-field__label" for="gate-password-confirm">Confirm password</label>
+              <input type="password" id="gate-password-confirm" class="form-field__input" maxlength="128" autocomplete="new-password">
+            </div>
             <div id="gate-email-field" class="form-field">
               <label class="form-field__label" for="gate-email">Email</label>
               <input type="email" id="gate-email" class="form-field__input" autocomplete="email" maxlength="120" aria-describedby="gate-error">
@@ -101,9 +112,9 @@
             <p id="gate-error" class="gate-error" role="alert"></p>
             <button type="submit" id="gate-submit" class="btn-primary btn-primary--signal">Enter workspace</button>
           </form>
-          <p class="form-note">First visit? Choose New register, fill in your name ID and email, and accept the terms. A short tour starts once you are in.</p>
-          <div id="gate-saved" class="gate-saved" aria-label="Saved name IDs"></div>
-          <p class="form-note">Saved on this device only. No password, so anyone using this browser can open any ID.</p>
+          <p class="form-note">First visit? Choose New register, fill in your name ID, password and email, and accept the terms. A short tour starts once you are in.</p>
+          <div id="gate-saved" class="gate-saved" aria-label="Saved name IDs" hidden></div>
+          <p class="form-note">Password required. Existing members must enter their name ID and password to access the main workspace.</p>
         </div>
       </div>
     </div>
@@ -911,7 +922,7 @@
     <footer class="site-footer" aria-label="Site footer">
       <div class="site-footer__inner">
         <div class="site-footer__brand">
-          <img class="site-footer__wordmark syn-plate" src="assets/logos/syn-logo.png" alt="Synthopsis" width="160" height="64">
+          <img class="site-footer__wordmark syn-footer-logo" src="assets/logos/syn-footer-logo.jpg" alt="Synthopsis" width="240" height="100">
           <p class="site-footer__note">
             BriefReady cognitive scope workbench by Team CyberDodge. AI suggests, deterministic checks verify evidence, and a human decides what is confirmed.
           </p>
