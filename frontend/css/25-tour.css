@@ -1,0 +1,64 @@
+/* 25-tour.css — guided tour and replay button: zoom-in spotlight, desktop card, Android bottom sheet */
+.tour-replay { position: fixed; left: 20px; bottom: 20px; z-index: 140; min-height: 48px; padding: 0 18px; border: 2px solid var(--color-void); border-radius: 999px; background: var(--color-white); color: var(--color-void); font: 600 0.875rem var(--font-interface); box-shadow: 0 4px 14px rgba(9, 9, 8, 0.18); cursor: pointer; transition: scale 0.2s var(--ease-mechanical); }
+.tour-replay:hover, .tour-replay:focus-visible { scale: 1.07; }
+.tour { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; }
+.tour::backdrop { background: transparent; }
+.tour.is-plain { background: rgba(9, 9, 8, 0.7); animation: tour-fade 0.4s ease both; }
+.tour__ring { position: fixed; border: 3px solid var(--color-signal-red); border-radius: 12px; box-shadow: 0 0 0 200vmax rgba(9, 9, 8, 0.7); pointer-events: none;
+  transition: top 0.6s var(--ease-mechanical), left 0.6s var(--ease-mechanical), width 0.6s var(--ease-mechanical), height 0.6s var(--ease-mechanical); }
+.tour__ring::after { content: ""; position: absolute; inset: -3px; border: 3px solid var(--color-signal-red); border-radius: 12px; animation: tour-pulse 1.6s ease-out infinite; }
+.tour.is-plain .tour__ring { display: none; }
+.tour-zoom { scale: var(--tour-scale, 1); }
+.tour-zoom, .tour-zoom.btn-primary { transition: scale 0.6s cubic-bezier(0.2, 1.3, 0.4, 1); }
+body.tour-open .floating-nav.is-hidden { transform: none; }
+
+.tour__card { position: fixed; left: 0; right: 0; bottom: 16px; margin-inline: auto; width: min(460px, calc(100% - 24px)); max-height: calc(100% - 32px); overflow: auto; overscroll-behavior: contain; padding: 0 20px 20px; border: 1px solid var(--color-void); border-radius: 14px; background: var(--color-white); color: var(--color-void); font: 1rem/1.55 var(--font-interface); box-shadow: 0 24px 60px rgba(9, 9, 8, 0.4); animation: tour-zoom-in 0.55s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+.tour__card.is-top { top: 16px; bottom: auto; }
+.tour__card.is-large { font-size: 1.1875rem; width: min(540px, calc(100% - 24px)); }
+.tour__card h2 { margin: 4px 0 8px; font: 600 1.375em/1.25 var(--font-display); }
+.tour__progress { height: 5px; margin: 0 -20px 8px; background: var(--color-grid-faint); }
+.tour__progress i { display: block; height: 100%; background: var(--color-signal-red); transition: width 0.5s var(--ease-mechanical); }
+.tour__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tour__count { margin-right: auto; font-size: 0.8125rem; color: var(--color-ink-muted); }
+.tour__tools button { min-height: 36px; padding: 0 10px; border: 1px solid var(--color-grid-light); border-radius: 999px; background: transparent; color: inherit; font: 600 0.75rem var(--font-interface); }
+.tour__tools button[aria-pressed="true"] { background: var(--color-void); border-color: var(--color-void); color: var(--color-white); }
+.tour__body.is-new > * { animation: tour-rise 0.45s var(--ease-mechanical) both; }
+.tour__body.is-new > :nth-child(2) { animation-delay: 0.07s; }
+.tour__body.is-new > :nth-child(3) { animation-delay: 0.14s; }
+.tour__how { margin-bottom: 6px; font-weight: 600; }
+.tour__dots { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+.tour__dots button { width: 26px; height: 28px; padding: 0; border: 0; background: transparent; }
+.tour__dots button::before { content: ""; display: block; width: 10px; height: 10px; margin: auto; border: 2px solid var(--color-ink-muted); border-radius: 999px; transition: width 0.3s var(--ease-mechanical), background-color 0.3s; }
+.tour__dots button.is-done::before { background: var(--color-ink-muted); }
+.tour__dots button[aria-current="step"]::before { width: 22px; border-color: var(--color-signal-red); background: var(--color-signal-red); }
+.tour__row { display: flex; gap: 8px; margin-top: 8px; }
+.tour__row button { min-height: 48px; padding: 0 16px; border: 1px solid var(--color-grid-gray); border-radius: 8px; background: transparent; color: inherit; font: 600 0.9375rem var(--font-interface); transition: scale 0.15s; }
+.tour__row button:enabled:hover { scale: 1.05; }
+.tour__row button:enabled:active { scale: 0.96; }
+.tour__row button:first-child { margin-right: auto; border-color: transparent; text-decoration: underline; }
+.tour__row .tour__next { background: var(--color-void); border-color: var(--color-void); color: var(--color-white); }
+.tour__row button:disabled { opacity: 0.4; cursor: default; }
+.tour, .tour * { cursor: auto; }
+.tour button:enabled { cursor: pointer; }
+
+/* Phones: a bottom sheet with full-width, thumb-sized buttons */
+@media (max-width: 600px) {
+  .tour__card, .tour__card.is-large { left: 0; right: 0; bottom: 0; width: 100%; max-height: 62%; border-radius: 18px 18px 0 0; padding-bottom: calc(16px + env(safe-area-inset-bottom)); animation-name: tour-sheet; }
+  .tour__card.is-top { top: 0; bottom: auto; border-radius: 0 0 18px 18px; animation-name: tour-sheet-top; }
+  .tour__row button { min-height: 52px; }
+  .tour__row .tour__next { flex: 1; }
+  .tour__row button:first-child { margin-right: 0; padding-inline: 6px; }
+}
+
+.tour.is-closing .tour__card { animation: tour-zoom-out 0.26s ease-in both; }
+.tour.is-closing .tour__ring, .tour.is-closing.is-plain { animation: tour-fade 0.26s ease-in reverse both; }
+
+@keyframes tour-zoom-in { from { opacity: 0; transform: scale(0.6) translateY(40px); } }
+@keyframes tour-zoom-out { to { opacity: 0; transform: scale(0.7) translateY(40px); } }
+@keyframes tour-sheet { from { transform: translateY(100%); } }
+@keyframes tour-sheet-top { from { transform: translateY(-100%); } }
+@keyframes tour-fade { from { opacity: 0; } }
+@keyframes tour-rise { from { opacity: 0; translate: 0 14px; } }
+@keyframes tour-pulse { from { opacity: 0.9; } to { opacity: 0; inset: -16px; } }
+.is-reduced-motion .tour__ring::after { display: none; }
+@media print { .tour, .tour-replay { display: none !important; } }

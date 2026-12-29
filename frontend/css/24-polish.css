@@ -1,0 +1,12 @@
+/* 24-polish.css — calmer, cleaner look. Remove its <link> to restore the old style. */
+:root {
+  --color-paper: #f4f4f2; --color-paper-light: #fafaf9; --color-paper-bright: #fff; --color-paper-deep: #ececea;
+  --color-grid-gray: #a3a39d; --color-grid-light: #d2d2cd; --color-grid-faint: #e4e4e0;
+  --text-2xs: 0.6875rem; --text-xs: 0.75rem; --text-sm: 0.8125rem;
+  --tracking-wide: 0.03em; --tracking-wider: 0.06em; --tracking-widest: 0.08em;
+}
+.grid-rails { display: none; }
+.btn-primary, .btn-secondary, .btn-tertiary, .micro-btn { clip-path: none; border-radius: 6px; }
+.intake-source, .intake-analysis, .intake-run, .contact-form-wrap, .report-chamber { border-radius: 10px; }
+input, select, textarea { border-radius: 6px; }
+.guide-fab.btn-primary { border-radius: 999px; animation: none; box-shadow: 0 0 0 3px rgba(255, 138, 0, 0.3), 0 6px 18px rgba(9, 9, 8, 0.25); }

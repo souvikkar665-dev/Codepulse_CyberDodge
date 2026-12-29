@@ -1,0 +1,71 @@
+/* 26-cinematic.css — intro fades, login-to-workspace transition, heading animations.
+   Same paper, ink and signal-red tokens as the rest of the app. Calm mode shortens all of it (18-accessibility). */
+
+/* ---------- Intro film: fade and gentle push-in ---------- */
+.gate-intro video { opacity: 0; transform: scale(1.06); transition: opacity 1.2s ease, transform 2.4s var(--ease-mechanical); }
+.gate-intro.is-live video { opacity: 1; transform: scale(1); }
+.gate-intro.is-live.is-ending video { opacity: 0; transform: scale(1.03); transition: opacity 1.15s ease, transform 1.2s ease-in; }
+.gate-intro.is-leaving video { opacity: 0; transition: opacity 0.6s ease; }
+.gate-intro__title { animation: cine-fade 1.2s ease both; }
+.gate-intro { transition: opacity 0.75s ease; }
+.gate-intro.is-gone { opacity: 0; pointer-events: none; }
+.gate-login.is-entering .gate-plate img { animation: cine-settle 1.4s var(--ease-mechanical) both; }
+.gate-login.is-entering .gate-panel > * { animation: cine-rise 0.7s var(--ease-mechanical) both; }
+.gate-login.is-entering .gate-panel > :nth-child(2) { animation-delay: 0.08s; }
+.gate-login.is-entering .gate-panel > :nth-child(3) { animation-delay: 0.16s; }
+.gate-login.is-entering .gate-panel > :nth-child(n+4) { animation-delay: 0.24s; }
+
+/* ---------- Login → workspace ---------- */
+.gate.is-departing .gate-panel { animation: cine-depart 0.75s var(--ease-cut) both; }
+.gate.is-departing .gate-plate img { animation: cine-push 0.9s var(--ease-cut) both; }
+.curtain { position: fixed; inset: 0; z-index: var(--z-skip); overflow: hidden; }
+.curtain__leaf { position: absolute; left: 0; right: 0; height: 50.5%; background-color: var(--color-paper);
+  background-image: linear-gradient(var(--color-grid-faint) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid-faint) 1px, transparent 1px);
+  background-size: 64px 64px; transition: transform 1.05s cubic-bezier(0.76, 0, 0.18, 1); }
+.curtain__leaf--top { top: 0; border-bottom: var(--rule-void); animation: cine-leaf-top 0.72s cubic-bezier(0.76, 0, 0.18, 1) both; }
+.curtain__leaf--bottom { bottom: 0; border-top: var(--rule-void); animation: cine-leaf-bottom 0.72s cubic-bezier(0.76, 0, 0.18, 1) both; }
+.curtain__seam { position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 3px; background: var(--color-signal-red); animation: cine-seam 0.7s 0.6s var(--ease-mechanical) both; }
+.curtain__badge { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(340px, calc(100% - 40px)); padding: var(--space-5) var(--space-4) var(--space-4);
+  text-align: center; background: var(--color-paper-bright); border: var(--rule-void); border-top: 4px solid var(--color-signal-red); animation: cine-badge 0.6s 0.7s var(--ease-mechanical) both; }
+.curtain__badge img { margin-inline: auto; width: 180px; height: auto; }
+.curtain__label { margin-top: var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--tracking-widest); text-transform: uppercase; }
+.curtain__name { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 600; overflow-wrap: anywhere; }
+.curtain__rail { height: 3px; margin-top: var(--space-3); background: var(--color-grid-light); }
+.curtain__rail i { display: block; height: 100%; background: var(--color-void); transform-origin: left; animation: cine-seam 0.85s 0.85s var(--ease-cut) both; }
+.curtain.is-opening .curtain__leaf--top { animation: none; transform: translateY(-101%); }
+.curtain.is-opening .curtain__leaf--bottom { animation: none; transform: translateY(101%); }
+.curtain.is-opening .curtain__badge, .curtain.is-opening .curtain__seam { animation: cine-away 0.45s var(--ease-cut) both; }
+
+/* The workspace settles into place as the shutters part */
+body.is-arriving .utility-strip { animation: cine-drop 0.8s 0.25s var(--ease-mechanical) backwards; }
+body.is-arriving .floating-nav__bar { animation: cine-drop 0.8s 0.38s var(--ease-mechanical) backwards; }
+body.is-arriving .origin-matrix > * { animation: cine-arrive 1s var(--ease-mechanical) backwards; animation-delay: 0.15s; }
+body.is-arriving .origin-matrix > :nth-child(2) { animation-delay: 0.28s; }
+body.is-arriving .origin-matrix > :nth-child(3) { animation-delay: 0.4s; }
+body.is-arriving .origin-matrix > :nth-child(4) { animation-delay: 0.5s; }
+
+@keyframes cine-fade { from { opacity: 0; } }
+@keyframes cine-settle { from { opacity: 0; scale: 1.12; } }
+@keyframes cine-rise { from { opacity: 0; translate: 0 22px; } }
+@keyframes cine-depart { to { opacity: 0; scale: 0.94; translate: 0 -18px; } }
+@keyframes cine-push { to { scale: 1.1; } }
+@keyframes cine-leaf-top { from { transform: translateY(-101%); } }
+@keyframes cine-leaf-bottom { from { transform: translateY(101%); } }
+@keyframes cine-seam { from { transform: scaleX(0); } }
+@keyframes cine-badge { from { opacity: 0; scale: 0.9; } }
+@keyframes cine-away { to { opacity: 0; scale: 1.08; } }
+@keyframes cine-drop { from { opacity: 0; translate: 0 -24px; } }
+@keyframes cine-arrive { from { opacity: 0; translate: 0 44px; scale: 1.035; } }
+
+/* ---------- Headings: scroll-in, typewriter and a scroll-drawn rule ---------- */
+.type-head { opacity: 0; translate: 0 28px; }
+.type-head.is-in { opacity: 1; translate: 0 0; transition: opacity 0.5s var(--ease-mechanical), translate 0.7s var(--ease-mechanical); }
+.type-head .tw-word { display: inline-block; white-space: nowrap; }
+.type-head .tw-char { position: relative; opacity: 0; }
+.type-head .tw-char.is-on { opacity: 1; }
+.type-head .tw-char.is-caret::after, .type-head.is-caret-end .tw-char:last-child::after {
+  content: ""; position: absolute; top: 0.08em; bottom: 0.06em; right: -0.12em; width: 0.09em; min-width: 2px; background: var(--color-signal-red); animation: cine-blink 0.8s steps(1) infinite; }
+@keyframes cine-blink { 50% { opacity: 0; } }
+.type-rule { display: block; width: min(220px, 60%); height: 3px; margin-block: var(--space-2) var(--space-1); background: var(--color-signal-red); transform-origin: left; transform: scaleX(var(--scroll-draw, 1)); pointer-events: none; }
+.is-reduced-motion .type-head { opacity: 1; translate: 0 0; }
+@media print { .type-head, .type-head .tw-char { opacity: 1; translate: 0 0; } .type-rule { display: none; } }

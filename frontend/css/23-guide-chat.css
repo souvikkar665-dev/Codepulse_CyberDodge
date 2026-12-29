@@ -1,0 +1,39 @@
+/* 23-guide-chat.css — floating guide chatbot */
+.guide-fab.btn-primary { position: fixed; right: 20px; bottom: 20px; z-index: 140; min-height: 52px; box-shadow: 0 6px 20px rgba(9, 9, 8, 0.3); }
+.guide { position: fixed; right: 20px; bottom: 84px; z-index: 140; display: flex; flex-direction: column; width: min(400px, calc(100vw - 24px)); height: min(600px, calc(100dvh - 110px)); background: var(--color-paper-light); color: var(--color-void); border: var(--rule-void); box-shadow: 0 16px 48px rgba(9, 9, 8, 0.3); }
+.guide[hidden], .guide [hidden] { display: none; }
+.guide__head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--color-void); color: var(--color-paper); border-bottom: 3px solid var(--color-signal-red); }
+.guide__head h2 { font-family: var(--font-display); font-size: var(--text-lg); }
+.guide__log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); }
+.guide__msg { max-width: 88%; padding: var(--space-2) var(--space-3); border: var(--rule-secondary); background: var(--color-paper-bright); font-size: 0.9375rem; line-height: 1.5; }
+.guide__msg--user { align-self: flex-end; background: var(--color-void); color: var(--color-paper); }
+.guide__msg button { display: block; margin-top: var(--space-2); }
+.guide__tools { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 var(--space-3) var(--space-2); }
+.guide__form { display: flex; gap: 6px; padding: var(--space-2) var(--space-3); border-top: var(--rule-primary); }
+.guide__form input { flex: 1; min-width: 0; min-height: 44px; padding: 0 var(--space-2); border: var(--rule-primary); background: var(--color-white); color: var(--color-void); font-size: 1rem; }
+.guide__status { padding: 0 var(--space-3) var(--space-2); font-size: var(--text-xs); color: var(--color-ink-muted); }
+@media print { .guide, .guide-fab { display: none !important; } }
+.guide__head img { height: 30px; width: auto; padding: 3px 6px; background: var(--color-paper); }
+.guide__head h2 { margin-right: auto; }
+
+/* Glowing orange halo (clip-path removed, or it would cut the glow off) */
+.guide-fab.btn-primary { clip-path: none; border: 2px solid #ff8a00; border-radius: 999px; box-shadow: 0 0 0 4px rgba(255, 138, 0, 0.35), 0 0 22px 8px rgba(255, 138, 0, 0.75); animation: guide-halo 2s ease-in-out infinite; }
+.guide-fab.btn-primary:focus-visible { outline: 3px solid var(--color-void); outline-offset: 6px; }
+@keyframes guide-halo { 50% { box-shadow: 0 0 0 9px rgba(255, 138, 0, 0.18), 0 0 36px 16px rgba(255, 138, 0, 0.6); } }
+@media (prefers-reduced-motion: reduce) { .guide-fab.btn-primary { animation: none; } }
+.is-reduced-motion .guide-fab.btn-primary { animation: none; }
+.guide__sources { margin-top: var(--space-2); padding-top: var(--space-2); border-top: var(--rule-secondary); font-size: var(--text-sm); }
+.guide__sources ul { margin-top: 4px; padding-left: 18px; list-style: square; }
+.guide__sources li { margin-top: 6px; }
+.guide__sources a { color: var(--color-signal-red-dark); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.guide__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--space-2); }
+.guide__msg .guide__chips button { display: inline-block; margin-top: 0; }
+/* The guide zooms open from its button; each message rises in */
+.guide { transform-origin: bottom right; animation: guide-open 0.42s cubic-bezier(0.2, 1.25, 0.4, 1) both; }
+.guide__msg { animation: guide-msg 0.3s var(--ease-mechanical) both; }
+@keyframes guide-open { from { opacity: 0; transform: translateY(24px) scale(0.6); } }
+@keyframes guide-msg { from { opacity: 0; transform: translateY(10px) scale(0.96); } }
+@media (max-width: 600px) {
+  .guide { right: 8px; left: 8px; bottom: 80px; width: auto; height: min(640px, calc(100dvh - 100px)); transform-origin: bottom center; }
+}
+.guide__note { flex: none; padding: var(--space-2) var(--space-3); border: 1px solid #ff8a00; border-left-width: 5px; background: rgba(255, 138, 0, 0.12); font-size: var(--text-sm); line-height: 1.5; }

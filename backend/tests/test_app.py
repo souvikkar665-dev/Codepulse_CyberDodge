@@ -176,3 +176,14 @@ def test_everyday_phrasing():
     assert not any(i.type == "conflict" for i in result.issues)
     assert by_field(analyse("It may be delivered in May."), "deadline")[0].status == "unclear"
     assert by_field(analyse("The page should load in under 3 seconds."), "acceptance")[0].status == "confirmed"
+
+
+def test_account_and_contact(client, tmp_path, monkeypatch):
+    monkeypatch.setenv("BRIEFREADY_DB", str(tmp_path / "t.db"))
+    new = {"name": "Demo_1", "mode": "register", "email": "a@b.co", "agreed": True, "updates": True}
+    assert client.post("/api/account", json=new).json()["ok"]
+    assert client.post("/api/account", json=new).json()["error"] == "taken"
+    assert client.post("/api/account", json={"name": "demo_1", "mode": "enter"}).json() == {"ok": True, "name": "Demo_1", "updates": True}
+    assert client.post("/api/account", json={"name": "nobody", "mode": "enter"}).json()["error"] == "unknown"
+    note = {"name": "A", "email": "a@b.co", "reason": "x", "message": "hello"}
+    assert client.post("/api/contact", json=note).json()["ref"].startswith("SYN-")
