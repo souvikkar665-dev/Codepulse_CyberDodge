@@ -1,0 +1,120 @@
+/* 13-panels.css — Hard-edged paper panels, clipped corners & metadata strips */
+
+.panel {
+  border: var(--rule-primary);
+  background-color: var(--color-paper-light);
+  display: flex;
+  flex-direction: column;
+}
+
+.panel--clipped {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--clip-corner-md)),
+    calc(100% - var(--clip-corner-md)) 100%,
+    0 100%
+  );
+}
+
+.panel--void {
+  background-color: var(--color-void);
+  border-color: var(--color-void);
+  color: var(--color-paper);
+}
+
+.panel--dust {
+  background-color: var(--color-dust);
+}
+
+.panel--signal {
+  background-color: var(--color-signal-red-vivid);
+  border-color: var(--color-signal-red-vivid);
+  color: var(--color-white);
+}
+
+.panel__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--rule-secondary);
+}
+
+.panel--void .panel__title {
+  border-bottom-color: rgba(228, 228, 226, 0.2);
+}
+
+.panel__content {
+  padding: var(--space-4);
+  flex: 1;
+}
+
+.panel__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-top: var(--rule-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-ink-subtle);
+}
+
+/* Components reference page matrix */
+.components-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  border-inline: var(--rule-primary);
+  border-bottom: var(--rule-primary);
+}
+
+.components-cell {
+  grid-column: span 6;
+  padding: var(--space-4);
+  border-right: var(--rule-primary);
+  border-bottom: var(--rule-primary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.components-cell--full {
+  grid-column: span 12;
+  border-right: 0;
+}
+
+.swatch-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.swatch {
+  border: var(--rule-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+.swatch__chip {
+  height: 64px;
+  border-bottom: var(--rule-primary);
+}
+
+.swatch__info {
+  padding: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.state-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}

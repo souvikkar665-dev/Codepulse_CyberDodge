@@ -1,0 +1,56 @@
+/* 20-utility-classes.css — Small compositional helpers only */
+
+.u-flex {
+  display: flex;
+}
+
+.u-flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.u-items-center {
+  align-items: center;
+}
+
+.u-justify-between {
+  justify-content: space-between;
+}
+
+.u-wrap {
+  flex-wrap: wrap;
+}
+
+.u-gap-1 { gap: var(--space-1); }
+.u-gap-2 { gap: var(--space-2); }
+.u-gap-3 { gap: var(--space-3); }
+.u-gap-4 { gap: var(--space-4); }
+
+.u-mt-2 { margin-top: var(--space-2); }
+.u-mt-3 { margin-top: var(--space-3); }
+.u-mt-4 { margin-top: var(--space-4); }
+
+.u-bt { border-top: var(--rule-primary); }
+.u-bb { border-bottom: var(--rule-primary); }
+.u-br { border-right: var(--rule-primary); }
+.u-bl { border-left: var(--rule-primary); }
+
+.u-mono-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.u-red-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-signal-red);
+  flex-shrink: 0;
+}
+
+.u-void-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-void);
+  flex-shrink: 0;
+}

@@ -1,0 +1,31 @@
+/* 02-fonts.css — Font definitions with resilient system fallbacks
+ *
+ * Self-hosted font files can be placed in:
+ *   assets/fonts/display/
+ *   assets/fonts/interface/
+ *   assets/fonts/mono/
+ * Online Google Fonts links are loaded non-blockingly in <head>;
+ * when offline or restricted, clean geometric sans/mono system stacks keep
+ * hierarchy and spacing intact without blocking first paint.
+ */
+
+@font-face {
+  font-family: "Synthopsis Display Local";
+  src: local("Space Grotesk"), local("Helvetica Neue"), local("Arial");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Synthopsis Interface Local";
+  src: local("Inter"), local("Geist"), local("Segoe UI"), local("Helvetica Neue");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Synthopsis Mono Local";
+  src: local("JetBrains Mono"), local("IBM Plex Mono"), local("Consolas"), local("Courier New");
+  font-weight: 400 500;
+  font-display: swap;
+}

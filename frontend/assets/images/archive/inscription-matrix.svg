@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Ruled inscription matrix comparing early marks and syntactic tokens">
+  <rect width="800" height="500" fill="#e2e2df"/>
+  <g stroke="#9b9b95" stroke-width="1">
+    <rect x="44" y="44" width="712" height="412" fill="#e9e9e6"/>
+    <line x1="44" y1="147" x2="756" y2="147"/>
+    <line x1="44" y1="250" x2="756" y2="250"/>
+    <line x1="44" y1="353" x2="756" y2="353"/>
+    <line x1="222" y1="44" x2="222" y2="456"/>
+    <line x1="400" y1="44" x2="400" y2="456"/>
+    <line x1="578" y1="44" x2="578" y2="456"/>
+  </g>
+  <!-- Wedge & modular token matrix -->
+  <g fill="#161614">
+    <!-- Row 1: Early wedge impressions -->
+    <polygon points="88,78 106,96 88,114 96,96"/>
+    <polygon points="116,78 134,96 116,114 124,96"/>
+    <polygon points="146,84 176,96 146,108 156,96"/>
+    <polygon points="274,72 288,118 260,118"/>
+    <polygon points="304,80 356,88 304,96"/>
+    <polygon points="304,104 356,112 304,120"/>
+    <rect x="454" y="82" width="44" height="10" transform="rotate(-12 476 87)"/>
+    <rect x="454" y="102" width="76" height="8"/>
+    <circle cx="516" cy="86" r="8"/>
+    <polygon points="628,78 656,96 628,114"/>
+    <polygon points="668,78 696,96 668,114"/>
+    <rect x="628" y="120" width="84" height="5"/>
+    <!-- Row 2: Structural transitions -->
+    <path d="M84 184h54v10H94v26h44v10H84z"/>
+    <path d="M150 184h30v46h-10v-36h-20z"/>
+    <rect x="270" y="182" width="12" height="44"/>
+    <rect x="292" y="182" width="60" height="10"/>
+    <rect x="292" y="200" width="44" height="10"/>
+    <rect x="292" y="218" width="60" height="8"/>
+    <circle cx="489" cy="204" r="24" fill="none" stroke="#161614" stroke-width="8"/>
+    <line x1="452" y1="204" x2="526" y2="204" stroke="#161614" stroke-width="3"/>
+    <path d="M628 182h84v10h-36v36h-12v-36h-36z"/>
+    <!-- Row 3: Abstract syntactic units -->
+    <rect x="86" y="286" width="90" height="16"/>
+    <rect x="86" y="310" width="38" height="16"/>
+    <rect x="138" y="310" width="38" height="16"/>
+    <path d="M266 286h46c18 0 32 8 32 20s-14 20-32 20h-46z" fill="none" stroke="#161614" stroke-width="10"/>
+    <path d="M446 322c24-34 52-34 86 0" fill="none" stroke="#161614" stroke-width="8"/>
+    <circle cx="489" cy="292" r="7"/>
+    <rect x="626" y="286" width="22" height="40"/>
+    <rect x="658" y="286" width="22" height="22"/>
+    <rect x="690" y="286" width="22" height="40"/>
+  </g>
+  <!-- Row 4: Metadata readout bars -->
+  <g fill="#52524e" font-family="monospace" font-size="11" letter-spacing="1.5">
+    <text x="64" y="392">STAGE 01 / INCISED</text>
+    <text x="64" y="414">3200 BCE · WEDGE</text>
+    <text x="242" y="392">STAGE 02 / RULED</text>
+    <text x="242" y="414">1450 CE · PRESS</text>
+    <text x="420" y="392">STAGE 03 / ENCODED</text>
+    <text x="420" y="414">1968 CE · RASTER</text>
+    <text x="598" y="392">STAGE 04 / SYNTHETIC</text>
+    <text x="598" y="414">2026 · COGNITIVE</text>
+  </g>
+</svg>

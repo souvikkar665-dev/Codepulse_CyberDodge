@@ -1,0 +1,472 @@
+/* 07-hero-origin.css — Section 01 / Origin hero micro-layout matching reference composition */
+
+.origin-hero {
+  position: relative;
+  border-bottom: var(--rule-primary);
+  background-color: var(--color-paper);
+  overflow-x: clip;
+}
+
+.origin-hero__frame {
+  position: relative;
+  max-width: var(--frame-max);
+  margin-inline: auto;
+  padding-inline: var(--frame-pad);
+  padding-bottom: var(--space-4);
+}
+
+/* Outer drafting grid wrapper inside Origin */
+.origin-matrix {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  border-top: var(--rule-primary);
+  border-inline: var(--rule-primary);
+  background-color: var(--color-paper);
+}
+
+/* Row 1: Upper archival specimen strip (mirrors top band of reference image) */
+.origin-specimen-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  border-bottom: var(--rule-primary);
+  min-height: 92px;
+}
+
+.origin-specimen-slot--left {
+  grid-column: 1 / 4;
+  border-right: var(--rule-primary);
+  overflow: hidden;
+  position: relative;
+  background-color: var(--color-paper-light);
+}
+
+.origin-specimen-slot--left img {
+  width: 100%;
+  height: 100%;
+  min-height: 92px;
+  max-height: 112px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.origin-specimen-caption--left {
+  grid-column: 4 / 7;
+  border-right: var(--rule-primary);
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.origin-specimen-caption--mid {
+  grid-column: 7 / 10;
+  border-right: var(--rule-primary);
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.origin-specimen-caption--right {
+  grid-column: 10 / 11;
+  border-right: var(--rule-primary);
+  padding: var(--space-2) var(--space-2);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.origin-specimen-slot--right {
+  grid-column: 11 / 13;
+  overflow: hidden;
+  position: relative;
+  background-color: var(--color-void);
+}
+
+.origin-specimen-slot--right img {
+  width: 100%;
+  height: 100%;
+  min-height: 92px;
+  max-height: 112px;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Row 2: Central hero wordmark chamber */
+.origin-wordmark-row {
+  grid-column: 1 / -1;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  border-bottom: var(--rule-primary);
+  min-height: clamp(230px, 34vw, 390px);
+}
+
+/* Faint construction lines crossing behind the wordmark */
+.origin-wordmark-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, transparent calc(25% - 0.5px), rgba(139, 139, 134, 0.25) 25%, transparent calc(25% + 0.5px)),
+    linear-gradient(to right, transparent calc(50% - 0.5px), rgba(139, 139, 134, 0.25) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(to right, transparent calc(75% - 0.5px), rgba(139, 139, 134, 0.25) 75%, transparent calc(75% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(50% - 0.5px), rgba(139, 139, 134, 0.2) 50%, transparent calc(50% + 0.5px));
+}
+
+/* Protruding concentric registration target box (upper left of wordmark chamber) */
+.origin-target-badge {
+  position: absolute;
+  top: 0;
+  left: -46px;
+  width: 46px;
+  height: 46px;
+  border: var(--rule-primary);
+  border-right: 0;
+  background-color: var(--color-paper-light);
+  display: grid;
+  place-items: center;
+  z-index: 3;
+}
+
+.origin-target-badge::before {
+  content: "";
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--color-grid-gray);
+  border-radius: 50%;
+}
+
+.origin-target-badge::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--color-grid-gray);
+  border-radius: 50%;
+}
+
+/* Protruding right vertical rail + pixel mosaic block (mirrors reference right frame) */
+.origin-edge-rail {
+  position: absolute;
+  top: -36px;
+  right: -46px;
+  bottom: 0;
+  width: 46px;
+  border: var(--rule-primary);
+  border-left: 0;
+  background-color: var(--color-paper-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 0;
+  z-index: 3;
+}
+
+.origin-edge-rail__notch {
+  width: 100%;
+  height: 36px;
+  border-bottom: var(--rule-primary);
+  display: grid;
+  place-items: center;
+}
+
+.origin-edge-rail__notch svg {
+  width: 22px;
+  height: 22px;
+  stroke: var(--color-grid-gray);
+  fill: none;
+}
+
+.origin-edge-rail__code {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--color-ink-subtle);
+  text-transform: uppercase;
+}
+
+.origin-edge-rail__mosaic {
+  width: 100%;
+  height: 60px;
+  border-top: var(--rule-primary);
+  background-color: var(--color-paper);
+  display: grid;
+  place-items: center;
+  padding: 4px;
+}
+
+.origin-wordmark-stage {
+  grid-column: 1 / -1;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(24px, 4vw, 48px) clamp(16px, 3vw, 40px);
+}
+
+.origin-wordmark-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: clamp(16px, 2.5vw, 32px);
+}
+
+.origin-wordmark-meta__left {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.origin-star {
+  width: 18px;
+  height: 18px;
+  stroke: var(--color-signal-red);
+  stroke-width: 1.5;
+  flex-shrink: 0;
+}
+
+.origin-wordmark-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.origin-wordmark-svg .wm-glyph {
+  fill: var(--color-void);
+  transition: transform var(--dur-reveal) var(--ease-mechanical),
+              opacity var(--dur-slow) var(--ease-cut);
+}
+
+/* Wordmark 3-state choreography (readable even without JS because base is settled) */
+.hero-is-fragment .wm-glyph:nth-child(odd) {
+  transform: translateY(-10px);
+  opacity: 0.28;
+}
+
+.hero-is-fragment .wm-glyph:nth-child(even) {
+  transform: translateY(10px);
+  opacity: 0.28;
+}
+
+.hero-is-resolving .wm-glyph:nth-child(odd) {
+  transform: translateY(-2px);
+  opacity: 0.85;
+}
+
+.hero-is-resolving .wm-glyph:nth-child(even) {
+  transform: translateY(2px);
+  opacity: 0.85;
+}
+
+.hero-is-settled .wm-glyph {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.origin-wordmark-submeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: clamp(12px, 2vw, 24px);
+}
+
+/* Row 3: Lower split deck — statement left, single clipped Signal Red action block right */
+.origin-deck-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  border-bottom: var(--rule-primary);
+}
+
+.origin-statement-module {
+  grid-column: 1 / 7;
+  border-right: var(--rule-primary);
+  padding: clamp(20px, 3vw, 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.origin-statement-module__title {
+  font-family: var(--font-interface);
+  font-size: clamp(1.3rem, 2.3vw, 1.95rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  color: var(--color-void);
+  max-width: 24ch;
+}
+
+.origin-statement-module__sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.origin-middle-spacer {
+  grid-column: 7 / 10;
+  border-right: var(--rule-primary);
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+}
+
+.origin-middle-spacer__cell {
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.origin-middle-spacer__cell:first-child {
+  border-bottom: var(--rule-primary);
+}
+
+/* Single high-saturation Signal Red clipped panel — exact reference interruption */
+.origin-signal-module {
+  grid-column: 10 / 13;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.origin-red-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-4);
+  background-color: var(--color-signal-red-vivid);
+  color: var(--color-white);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--clip-corner-md)),
+    calc(100% - var(--clip-corner-md)) 100%,
+    0 100%
+  );
+  min-height: 154px;
+  transition: background-color var(--dur-fast) var(--ease-cut),
+              transform var(--dur-fast) var(--ease-mechanical);
+}
+
+.origin-red-panel:hover {
+  background-color: var(--color-void);
+}
+
+.origin-red-panel.is-pulsing {
+  animation: signal-pulse-once 900ms var(--ease-mechanical) 1;
+}
+
+.origin-red-panel__glyphs {
+  width: 100%;
+  height: auto;
+  max-height: 82px;
+  stroke: var(--color-white);
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.origin-red-panel__cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  padding-top: var(--space-2);
+  border-top: 1px solid rgba(255, 255, 255, 0.36);
+}
+
+.origin-signal-module__caption {
+  padding: var(--space-2) var(--space-3);
+  border-top: var(--rule-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-void);
+  text-align: center;
+}
+
+/* Row 4: Lower archival foundation strip (pixel motif + graph patch + ancient cave paintings) */
+.origin-base-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  min-height: 148px;
+}
+
+.origin-base-row__gridcorner {
+  grid-column: 1 / 4;
+  border-right: var(--rule-primary);
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+}
+
+.origin-base-row__pixel {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: var(--space-2) var(--space-3) 0;
+  border-bottom: var(--rule-primary);
+  background-color: var(--color-paper);
+}
+
+.origin-base-row__pixel svg {
+  width: 68px;
+  height: 68px;
+  fill: var(--color-grid-gray);
+}
+
+.origin-base-row__caption {
+  grid-column: 4 / 7;
+  border-right: var(--rule-primary);
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.origin-base-row__plate {
+  grid-column: 7 / 10;
+  border-right: var(--rule-primary);
+  overflow: hidden;
+  position: relative;
+  background-color: var(--color-paper-light);
+}
+
+.origin-base-row__plate img {
+  width: 100%;
+  height: 100%;
+  min-height: 148px;
+  max-height: 184px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.origin-base-row__index {
+  grid-column: 10 / 13;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}

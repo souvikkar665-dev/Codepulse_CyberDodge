@@ -1,0 +1,55 @@
+/* 15-image-treatment.css — Consistent archival monochrome specimen rendering */
+
+.specimen-img {
+  filter: grayscale(100%) contrast(1.18) brightness(0.99);
+  mix-blend-mode: multiply;
+  opacity: 0.94;
+}
+
+.specimen-img--stark {
+  filter: grayscale(100%) contrast(1.38) brightness(1.02);
+  mix-blend-mode: multiply;
+}
+
+.specimen-img--dark {
+  filter: grayscale(100%) contrast(1.25) brightness(0.96);
+  mix-blend-mode: normal;
+}
+
+.specimen-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-paper-light);
+}
+
+.specimen-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid rgba(18, 18, 16, 0.08);
+}
+
+.specimen-frame img[data-lazy][data-src] {
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-cut);
+}
+
+.specimen-frame img[data-lazy].is-loaded,
+.specimen-frame img[data-lazy][src] {
+  opacity: 1;
+}
+
+/* Fallback if an asset is loading or unavailable */
+.specimen-fallback {
+  display: grid;
+  place-items: center;
+  min-height: 120px;
+  padding: var(--space-3);
+  background-color: var(--color-dust);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}

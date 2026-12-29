@@ -1,0 +1,104 @@
+/* 11-contact.css — Section 05 / Contact us calm closing invitation layout */
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  border-inline: var(--rule-primary);
+}
+
+.contact-invitation {
+  grid-column: 1 / 6;
+  border-right: var(--rule-primary);
+  padding: clamp(32px, 5vw, 64px) clamp(20px, 3vw, 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+  background-color: var(--color-paper-light);
+}
+
+.contact-invitation__heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  line-height: 0.98;
+  color: var(--color-void);
+}
+
+.contact-invitation__channels {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--rule-primary);
+}
+
+.contact-channel {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-bottom: var(--rule-secondary);
+}
+
+.contact-channel__val {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-void);
+  letter-spacing: var(--tracking-wide);
+}
+
+.contact-form-wrap {
+  grid-column: 6 / 13;
+  padding: clamp(32px, 5vw, 64px) clamp(20px, 4vw, 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--color-paper);
+}
+
+/* Confirmation panel replacing the form after submit */
+.form-confirmation {
+  border: var(--rule-void);
+  background-color: var(--color-paper-light);
+  padding: clamp(24px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--clip-corner-md)),
+    calc(100% - var(--clip-corner-md)) 100%,
+    0 100%
+  );
+}
+
+.form-confirmation__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  align-self: flex-start;
+  padding: 4px 10px;
+  background-color: var(--color-void);
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+}
+
+.form-confirmation__tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-signal-red);
+}
+
+.form-confirmation__summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: var(--rule-secondary);
+}

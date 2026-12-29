@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1210 220" role="img" aria-label="Synthopsis">
+  <!-- Geometric modular wordmark crafted to mirror the reference display grammar -->
+  <!-- s -->
+  <path class="wm-glyph" d="M26 74h86v26H32c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26H0v-26h80c4 0 6-2 6-5s-2-5-6-5H26C10 136 0 126 0 110v-10c0-16 10-26 26-26z"/>
+  <!-- y -->
+  <path class="wm-glyph" d="M132 74h28v54c0 10 6 16 16 16h38V74h28v104c0 22-14 34-36 34h-56v-26h50c10 0 14-4 14-12v-4h-42c-24 0-40-16-40-40V74z"/>
+  <!-- n -->
+  <path class="wm-glyph" d="M262 74h76c22 0 36 14 36 36v62h-28v-58c0-10-6-14-16-14h-40v72h-28V74z"/>
+  <!-- t -->
+  <path class="wm-glyph" d="M406 18h28v56h50v26h-50v36c0 8 4 12 12 12h34v24h-40c-22 0-34-12-34-34v-38h-16V74h16V18z"/>
+  <!-- h -->
+  <path class="wm-glyph" d="M506 18h28v56h46c22 0 36 14 36 36v62h-28v-58c0-10-6-14-16-14h-38v72h-28V18z"/>
+  <!-- o -->
+  <path class="wm-glyph" fill-rule="evenodd" d="M668 74h60c22 0 36 14 36 36v26c0 22-14 36-36 36h-60c-22 0-36-14-36-36v-26c0-22 14-36 36-36zm6 26c-8 0-14 6-14 14v18c0 8 6 14 14 14h48c8 0 14-6 14-14v-18c0-8-6-14-14-14h-48z"/>
+  <!-- p -->
+  <path class="wm-glyph" fill-rule="evenodd" d="M782 74h78c22 0 36 14 36 36v26c0 22-14 36-36 36h-50v40h-28V74zm28 26v46h44c8 0 14-6 14-14v-18c0-8-6-14-14-14h-44z"/>
+  <!-- s -->
+  <path class="wm-glyph" d="M942 74h86v26h-80c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26h-88v-26h80c4 0 6-2 6-5s-2-5-6-5h-54c-16 0-26-10-26-26v-10c0-16 10-26 26-26z"/>
+  <!-- i -->
+  <path class="wm-glyph" d="M1048 22h28v26h-28V22zm0 52h28v98h-28V74z"/>
+  <!-- s -->
+  <path class="wm-glyph" d="M1120 74h86v26h-80c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26h-88v-26h80c4 0 6-2 6-5s-2-5-6-5h-54c-16 0-26-10-26-26v-10c0-16 10-26 26-26z"/>
+</svg>

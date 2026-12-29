@@ -1,66 +1,1241 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="no-js">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BriefReady</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synthopsis — Cognitive Interface System</title>
+  <meta name="description" content="Synthopsis is an experimental cognitive-technology laboratory exploring human thought, visual language and writing as a living interface system.">
+
+  <!-- Non-blocking typography enhancement with system fallbacks in css/02-fonts.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+
+  <!-- Dependency-ordered stylesheets (00 -> 21) -->
+  <link rel="stylesheet" href="css/00-reset.css">
+  <link rel="stylesheet" href="css/01-tokens.css">
+  <link rel="stylesheet" href="css/02-fonts.css">
+  <link rel="stylesheet" href="css/03-typography.css">
+  <link rel="stylesheet" href="css/04-page-frame.css">
+  <link rel="stylesheet" href="css/05-technical-grid.css">
+  <link rel="stylesheet" href="css/06-navigation.css">
+  <link rel="stylesheet" href="css/07-hero-origin.css">
+  <link rel="stylesheet" href="css/08-cognition.css">
+  <link rel="stylesheet" href="css/09-signals.css">
+  <link rel="stylesheet" href="css/10-archive.css">
+  <link rel="stylesheet" href="css/11-contact.css">
+  <link rel="stylesheet" href="css/12-buttons.css">
+  <link rel="stylesheet" href="css/13-panels.css">
+  <link rel="stylesheet" href="css/14-forms.css">
+  <link rel="stylesheet" href="css/15-image-treatment.css">
+  <link rel="stylesheet" href="css/16-motion.css">
+  <link rel="stylesheet" href="css/17-responsive.css">
+  <link rel="stylesheet" href="css/18-accessibility.css">
+  <link rel="stylesheet" href="css/19-loading-states.css">
+  <link rel="stylesheet" href="css/20-utility-classes.css">
+  <link rel="stylesheet" href="css/21-print.css">
 </head>
 <body>
-  <h1>BriefReady</h1>
-  <p>Paste one client request. AI may suggest, checks verify, you decide.</p>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <textarea id="text" rows="7" maxlength="8000" placeholder="Example: Build a modern website quickly."></textarea>
-  <p id="aiRow" hidden>
-    <label><input type="checkbox" id="useAi" checked> Use AI. The request text is sent to <b id="aiHost"></b>.</label>
-  </p>
-  <p>
-    <button id="analyze">Analyze</button>
-    <button id="clear">Clear</button>
-    <span id="mode"></span>
-  </p>
-  <p id="msg" role="status"></p>
+  <noscript>
+    <div class="motion-fallback">
+      JavaScript is disabled — Synthopsis is displayed in static archival reading mode. All five sections remain legible below.
+    </div>
+  </noscript>
 
-  <div id="results" hidden>
-    <h2>Readiness</h2>
-    <div id="readiness"></div>
-
-    <h2>Original request</h2>
-    <pre id="original"></pre>
-
-    <h2>Requirements</h2>
-    <div id="items"></div>
-
-    <h2>Conflicts and flags</h2>
-    <div id="issues"></div>
-
-    <h2>Questions for the client (ranked)</h2>
-    <ol id="questions"></ol>
-
-    <h2>Scope Copilot</h2>
-    <p>
-      <input id="ask" maxlength="500" placeholder="What is unclear? What should I ask next?">
-      <button id="askBtn">Ask</button>
-    </p>
-    <pre id="answer"></pre>
-
-    <h2>Traceability</h2>
-    <div class="scroll"><table id="trace"></table></div>
-
-    <h2>Brief</h2>
-    <p><input id="title" maxlength="120" placeholder="Project title"></p>
-    <p>
-      <button id="makeBrief">Create / refresh brief</button>
-      <button id="copyBrief">Copy brief</button>
-      <button id="copyQuestions">Copy client message</button>
-      <button id="download">Download .md</button>
-      <button id="share" hidden>Share</button>
-    </p>
-    <textarea id="brief" rows="16" placeholder="Create the brief, then edit it here."></textarea>
+  <!-- Brief non-blocking "assembling system" progress rail -->
+  <div id="system-loader" class="system-loader" role="status" aria-live="polite" aria-label="Assembling Synthopsis interface">
+    <div class="system-loader__top">
+      <span>SYNTHOPSIS / FRONT-END SYSTEM</span>
+      <span data-loader-status>INITIALIZING</span>
+    </div>
+    <div class="system-loader__center">
+      <p class="system-loader__title">Assembling system</p>
+      <div class="system-loader__rail">
+        <div class="system-loader__fill" data-loader-fill></div>
+      </div>
+      <span class="system-loader__pct" data-loader-pct>000%</span>
+    </div>
+    <div class="system-loader__bottom">
+      <span>COGNITIVE INTERFACE / 01–05</span>
+      <span>EDITION 2026</span>
+    </div>
   </div>
 
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <!-- Optional desktop crosshair cursor -->
+  <div id="lab-cursor" class="lab-cursor" aria-hidden="true"></div>
+
+  <!-- Continuous background architectural grid rails -->
+  <div class="grid-rails" aria-hidden="true">
+    <div class="grid-rails__line"></div>
+    <div class="grid-rails__line"></div>
+    <div class="grid-rails__line"></div>
+    <div class="grid-rails__line"></div>
+    <div class="grid-rails__line"></div>
+    <div class="grid-rails__line"></div>
+    <div class="grid-rails__line"></div>
+    <div class="grid-rails__line"></div>
+    <div class="grid-rails__line"></div>
+    <div class="grid-rails__line"></div>
+    <div class="grid-rails__line"></div>
+    <div class="grid-rails__line"></div>
+  </div>
+
+  <!-- Vertical fixed progress rail -->
+  <aside id="progress-rail" class="progress-rail" aria-label="Section reading progress">
+    <span class="progress-rail__label" data-progress-label>01 / 05</span>
+    <div class="progress-rail__track" aria-hidden="true">
+      <div class="progress-rail__fill" data-progress-fill></div>
+    </div>
+    <div class="progress-rail__steps">
+      <button type="button" class="progress-rail__step is-active" data-progress-step="origin" aria-label="Jump to 01 Origin"></button>
+      <button type="button" class="progress-rail__step" data-progress-step="cognition" aria-label="Jump to 02 Cognition"></button>
+      <button type="button" class="progress-rail__step" data-progress-step="signals" aria-label="Jump to 03 Signals"></button>
+      <button type="button" class="progress-rail__step" data-progress-step="archive" aria-label="Jump to 04 Archive"></button>
+      <button type="button" class="progress-rail__step" data-progress-step="contact" aria-label="Jump to 05 Contact us"></button>
+    </div>
+  </aside>
+
+  <div class="page-shell">
+    <!-- Shallow top utility strip mirroring reference drafting header -->
+    <div class="utility-strip" role="banner">
+      <a href="#origin" class="utility-strip__brand" aria-label="Synthopsis home">
+        <svg viewBox="0 0 248 56" width="80" height="18" aria-hidden="true">
+          <path d="M10 12h36v10H14c-2 0-3 1-3 2s1 2 3 2h22c6 0 10 4 10 10v4c0 6-4 10-10 10H0V40h32c2 0 3-1 3-2s-1-2-3-2H10C4 36 0 32 0 26v-4c0-6 4-10 10-10z"/>
+          <path d="M58 12h11v20c0 4 2 6 6 6h14V12h11v34c0 6-4 10-10 10H70V47h17c2 0 2-1 2-3v-1H72c-8 0-14-6-14-14V12z"/>
+          <path d="M112 12h30c8 0 14 6 14 14v24h-11V28c0-4-2-6-6-6h-16v28h-11V12z"/>
+          <path d="M174 0h11v12h18v10h-18v14c0 3 2 4 5 4h13v10h-16c-8 0-13-5-13-13V0z"/>
+          <path d="M214 0h11v12h11c7 0 12 5 12 12v26h-11V26c0-3-2-4-5-4h-7v28h-11V0z"/>
+        </svg>
+      </a>
+
+      <div class="utility-strip__meta">
+        <span>FINAL</span>
+        <span>PROJECT</span>
+        <span class="utility-strip__sep">/</span>
+        <span class="utility-strip__optional">COGNITIVE</span>
+        <span>LAB</span>
+        <span>2026</span>
+      </div>
+
+      <div class="utility-strip__brand utility-strip__brand--right">
+        <span class="drafting-ticks" aria-hidden="true"><i></i><i></i></span>
+        <svg viewBox="0 0 248 56" width="80" height="18" aria-hidden="true">
+          <path d="M10 12h36v10H14c-2 0-3 1-3 2s1 2 3 2h22c6 0 10 4 10 10v4c0 6-4 10-10 10H0V40h32c2 0 3-1 3-2s-1-2-3-2H10C4 36 0 32 0 26v-4c0-6 4-10 10-10z"/>
+          <path d="M58 12h11v20c0 4 2 6 6 6h14V12h11v34c0 6-4 10-10 10H70V47h17c2 0 2-1 2-3v-1H72c-8 0-14-6-14-14V12z"/>
+          <path d="M112 12h30c8 0 14 6 14 14v24h-11V28c0-4-2-6-6-6h-16v28h-11V12z"/>
+          <path d="M174 0h11v12h18v10h-18v14c0 3 2 4 5 4h13v10h-16c-8 0-13-5-13-13V0z"/>
+          <path d="M214 0h11v12h11c7 0 12 5 12 12v26h-11V26c0-3-2-4-5-4h-7v28h-11V0z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Levitating rectangular capsule navigation bar -->
+    <nav id="floating-nav" class="floating-nav" aria-label="Primary sections">
+      <div class="floating-nav__bar">
+        <a href="#origin" class="floating-nav__brand" aria-label="Synthopsis — jump to Origin">
+          <svg class="floating-nav__wordmark" viewBox="0 0 1210 220" width="96" height="16" aria-hidden="true">
+            <path d="M26 74h86v26H32c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26H0v-26h80c4 0 6-2 6-5s-2-5-6-5H26C10 136 0 126 0 110v-10c0-16 10-26 26-26z"/>
+            <path d="M132 74h28v54c0 10 6 16 16 16h38V74h28v104c0 22-14 34-36 34h-56v-26h50c10 0 14-4 14-12v-4h-42c-24 0-40-16-40-40V74z"/>
+            <path d="M262 74h76c22 0 36 14 36 36v62h-28v-58c0-10-6-14-16-14h-40v72h-28V74z"/>
+            <path d="M406 18h28v56h50v26h-50v36c0 8 4 12 12 12h34v24h-40c-22 0-34-12-34-34v-38h-16V74h16V18z"/>
+            <path d="M506 18h28v56h46c22 0 36 14 36 36v62h-28v-58c0-10-6-14-16-14h-38v72h-28V18z"/>
+            <path fill-rule="evenodd" d="M668 74h60c22 0 36 14 36 36v26c0 22-14 36-36 36h-60c-22 0-36-14-36-36v-26c0-22 14-36 36-36zm6 26c-8 0-14 6-14 14v18c0 8 6 14 14 14h48c8 0 14-6 14-14v-18c0-8-6-14-14-14h-48z"/>
+            <path fill-rule="evenodd" d="M782 74h78c22 0 36 14 36 36v26c0 22-14 36-36 36h-50v40h-28V74zm28 26v46h44c8 0 14-6 14-14v-18c0-8-6-14-14-14h-44z"/>
+            <path d="M942 74h86v26h-80c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26h-88v-26h80c4 0 6-2 6-5s-2-5-6-5h-54c-16 0-26-10-26-26v-10c0-16 10-26 26-26z"/>
+            <path d="M1048 22h28v26h-28V22zm0 52h28v98h-28V74z"/>
+            <path d="M1120 74h86v26h-80c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26h-88v-26h80c4 0 6-2 6-5s-2-5-6-5h-54c-16 0-26-10-26-26v-10c0-16 10-26 26-26z"/>
+          </svg>
+        </a>
+
+        <!-- Exactly five navigation labels on desktop -->
+        <ul class="floating-nav__links">
+          <li><a href="#origin" class="floating-nav__link is-active" data-nav-target="origin"><span class="floating-nav__idx">01</span>Origin</a></li>
+          <li><a href="#cognition" class="floating-nav__link" data-nav-target="cognition"><span class="floating-nav__idx">02</span>Cognition</a></li>
+          <li><a href="#signals" class="floating-nav__link" data-nav-target="signals"><span class="floating-nav__idx">03</span>Signals</a></li>
+          <li><a href="#archive" class="floating-nav__link" data-nav-target="archive"><span class="floating-nav__idx">04</span>Archive</a></li>
+          <li><a href="#contact" class="floating-nav__link" data-nav-target="contact"><span class="floating-nav__idx">05</span>Contact</a></li>
+        </ul>
+
+        <!-- Mobile current section readout -->
+        <div class="floating-nav__current" aria-live="polite">
+          <b data-nav-current-num>01</b>
+          <span>/</span>
+          <span data-nav-current-label>ORIGIN</span>
+        </div>
+
+        <div class="floating-nav__actions">
+          <a href="#contact" class="floating-nav__signal">
+            <span class="floating-nav__signal-dot" aria-hidden="true"></span>
+            <span class="floating-nav__signal-text">System / Active</span>
+          </a>
+        </div>
+
+        <button id="nav-toggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open section menu">
+          <span>Menu</span>
+          <span class="nav-toggle__bars" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Full-height mobile paper index menu -->
+    <div id="mobile-menu" class="mobile-menu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Section index">
+      <div class="mobile-menu__top">
+        <span class="type-label type-label--void">SYNTHOPSIS / INDEX 01–05</span>
+        <button id="mobile-menu-close" type="button" class="mobile-menu__close">Close ×</button>
+      </div>
+      <ul class="mobile-menu__list">
+        <li class="mobile-menu__item"><a href="#origin" class="mobile-menu__link is-active" data-menu-target="origin"><span>Origin</span><span class="mobile-menu__num">01</span></a></li>
+        <li class="mobile-menu__item"><a href="#cognition" class="mobile-menu__link" data-menu-target="cognition"><span>Cognition</span><span class="mobile-menu__num">02</span></a></li>
+        <li class="mobile-menu__item"><a href="#signals" class="mobile-menu__link" data-menu-target="signals"><span>Signals</span><span class="mobile-menu__num">03</span></a></li>
+        <li class="mobile-menu__item"><a href="#archive" class="mobile-menu__link" data-menu-target="archive"><span>Archive</span><span class="mobile-menu__num">04</span></a></li>
+        <li class="mobile-menu__item"><a href="#contact" class="mobile-menu__link" data-menu-target="contact"><span>Contact us</span><span class="mobile-menu__num">05</span></a></li>
+      </ul>
+      <div class="mobile-menu__footer">
+        <span class="type-label">STATUS / ACTIVE · 29 DECEMBER 2026</span>
+        <button type="button" class="btn-tertiary" data-motion-toggle aria-pressed="false">Motion: Full</button>
+      </div>
+    </div>
+
+    <main id="main-content" class="site-main">
+      <!-- ================================================================ -->
+      <!-- SECTION 01 / ORIGIN — The Home Section                           -->
+      <!-- ================================================================ -->
+      <section id="origin" class="origin-hero lab-section is-active" data-section-id="origin" aria-label="01 Origin">
+        <div class="origin-hero__frame">
+          <div class="origin-matrix">
+            <!-- Row 1: Cropped archival specimen strip mirroring top edge of reference -->
+            <div class="origin-specimen-row">
+              <div class="origin-specimen-slot--left specimen-frame" data-parallax="0.02">
+                <img src="assets/images/origin/human-neuron.jpg" alt="High-contrast dendritic human neuron archival ink specimen" class="specimen-img" width="640" height="360">
+              </div>
+              <div class="origin-specimen-caption--left">
+                <span class="type-coords">01 / SPECIMEN-A</span>
+                <span class="type-label type-label--void">Human Neuron</span>
+              </div>
+              <div class="origin-specimen-caption--mid">
+                <span class="type-coords">GRID / 12-COL · R0</span>
+                <span class="type-label">Archive Plate 01–06</span>
+              </div>
+              <div class="origin-specimen-caption--right">
+                <span class="type-label type-label--void">Monolith</span>
+                <span class="type-coords">Study 02</span>
+              </div>
+              <div class="origin-specimen-slot--right specimen-frame" data-parallax="-0.02">
+                <img src="assets/images/origin/space-monolith.jpg" alt="High-contrast black monolith standing on a rocky lunar horizon" class="specimen-img--dark" width="640" height="360">
+              </div>
+            </div>
+
+            <!-- Row 2: Central oversized wordmark chamber with registration target & side rail -->
+            <div class="origin-wordmark-row">
+              <div class="origin-target-badge" aria-hidden="true"></div>
+              <div class="origin-edge-rail" aria-hidden="true">
+                <div class="origin-edge-rail__notch">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><circle cx="12" cy="12" r="5"/></svg>
+                </div>
+                <span class="origin-edge-rail__code">SYN / 01-2026</span>
+                <div class="origin-edge-rail__mosaic">
+                  <svg viewBox="0 0 40 48" width="32" height="38" fill="#5e5e59">
+                    <rect x="0" y="0" width="8" height="8"/><rect x="16" y="0" width="8" height="8"/><rect x="32" y="0" width="8" height="8"/>
+                    <rect x="8" y="8" width="8" height="8"/><rect x="24" y="8" width="8" height="8"/>
+                    <rect x="0" y="16" width="16" height="8"/><rect x="24" y="16" width="16" height="8"/>
+                    <rect x="8" y="24" width="16" height="8"/><rect x="32" y="24" width="8" height="8"/>
+                    <rect x="0" y="32" width="8" height="8"/><rect x="16" y="32" width="16" height="8"/>
+                    <rect x="0" y="40" width="16" height="8"/><rect x="24" y="40" width="8" height="8"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="origin-wordmark-stage">
+                <div class="origin-wordmark-meta">
+                  <div class="origin-wordmark-meta__left">
+                    <svg class="origin-star" viewBox="0 0 24 24" aria-hidden="true">
+                      <line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/>
+                      <line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/>
+                    </svg>
+                    <span class="type-label type-label--void">Synthetic + Opsis</span>
+                  </div>
+                  <svg class="origin-star" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/>
+                    <line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/>
+                  </svg>
+                </div>
+
+                <h1 class="sr-only">Synthopsis — The reinvention of human cognition through writing as a technology</h1>
+                <svg class="origin-wordmark-svg" viewBox="0 0 1210 220" role="img" aria-hidden="true">
+                  <path class="wm-glyph" d="M26 74h86v26H32c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26H0v-26h80c4 0 6-2 6-5s-2-5-6-5H26C10 136 0 126 0 110v-10c0-16 10-26 26-26z"/>
+                  <path class="wm-glyph" d="M132 74h28v54c0 10 6 16 16 16h38V74h28v104c0 22-14 34-36 34h-56v-26h50c10 0 14-4 14-12v-4h-42c-24 0-40-16-40-40V74z"/>
+                  <path class="wm-glyph" d="M262 74h76c22 0 36 14 36 36v62h-28v-58c0-10-6-14-16-14h-40v72h-28V74z"/>
+                  <path class="wm-glyph" d="M406 18h28v56h50v26h-50v36c0 8 4 12 12 12h34v24h-40c-22 0-34-12-34-34v-38h-16V74h16V18z"/>
+                  <path class="wm-glyph" d="M506 18h28v56h46c22 0 36 14 36 36v62h-28v-58c0-10-6-14-16-14h-38v72h-28V18z"/>
+                  <path class="wm-glyph" fill-rule="evenodd" d="M668 74h60c22 0 36 14 36 36v26c0 22-14 36-36 36h-60c-22 0-36-14-36-36v-26c0-22 14-36 36-36zm6 26c-8 0-14 6-14 14v18c0 8 6 14 14 14h48c8 0 14-6 14-14v-18c0-8-6-14-14-14h-48z"/>
+                  <path class="wm-glyph" fill-rule="evenodd" d="M782 74h78c22 0 36 14 36 36v26c0 22-14 36-36 36h-50v40h-28V74zm28 26v46h44c8 0 14-6 14-14v-18c0-8-6-14-14-14h-44z"/>
+                  <path class="wm-glyph" d="M942 74h86v26h-80c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26h-88v-26h80c4 0 6-2 6-5s-2-5-6-5h-54c-16 0-26-10-26-26v-10c0-16 10-26 26-26z"/>
+                  <path class="wm-glyph" d="M1048 22h28v26h-28V22zm0 52h28v98h-28V74z"/>
+                  <path class="wm-glyph" d="M1120 74h86v26h-80c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26h-88v-26h80c4 0 6-2 6-5s-2-5-6-5h-54c-16 0-26-10-26-26v-10c0-16 10-26 26-26z"/>
+                </svg>
+
+                <div class="origin-wordmark-submeta">
+                  <span class="type-coords">01 / ORIGIN · HOME</span>
+                  <span class="type-coords">LAT 12.97° N · SYSTEM / ACTIVE</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 3: Lower split deck — editorial statement left, ONE Signal Red clipped block right -->
+            <div class="origin-deck-row">
+              <div class="origin-statement-module">
+                <p class="origin-statement-module__title">
+                  The reinvention of human cognition through writing as a technology.
+                </p>
+                <div class="origin-statement-module__sub">
+                  <span class="type-annotation">/a linguistic experiment/</span>
+                  <a href="#cognition" class="btn-secondary" data-scroll-to="cognition">Explore cognition →</a>
+                </div>
+              </div>
+
+              <div class="origin-middle-spacer">
+                <div class="origin-middle-spacer__cell">
+                  <span class="type-label">Instrument</span>
+                  <span class="type-body-sm">A controlled studio where notation, memory and interface mechanics recombine.</span>
+                </div>
+                <div class="origin-middle-spacer__cell">
+                  <span class="type-label">Sequence</span>
+                  <span class="type-coords">01 ORIGIN → 05 CONTACT</span>
+                </div>
+              </div>
+
+              <div class="origin-signal-module">
+                <a href="#cognition" class="origin-red-panel" data-scroll-to="cognition" aria-label="Enter the system — scroll to 02 Cognition">
+                  <svg class="origin-red-panel__glyphs" viewBox="0 0 280 96" aria-hidden="true">
+                    <g transform="translate(14,8)">
+                      <ellipse cx="30" cy="36" rx="16" ry="11"/>
+                      <path d="M30 8v54M14 20h32M18 52h24"/>
+                      <path d="M8 28c4-12 12-18 22-18s18 6 22 18"/>
+                      <path d="M10 48c4 10 12 18 20 18s16-8 20-18"/>
+                      <circle cx="30" cy="36" r="4"/>
+                      <path d="M14 36H4M46 36h10M30 62v10"/>
+                    </g>
+                    <g transform="translate(106,8)">
+                      <path d="M8 20h38M8 32h22M20 44h28M6 60c14 0 24-6 30-16M36 16v28"/>
+                      <path d="M18 12v24c0 8 8 14 18 14s18-6 18-14"/>
+                      <rect x="10" y="24" width="12" height="10" rx="2"/>
+                      <path d="M46 32h12v14"/>
+                      <circle cx="52" cy="54" r="3"/>
+                      <path d="M14 68c16 4 32-2 42-14"/>
+                    </g>
+                    <g transform="translate(194,8)">
+                      <path d="M6 16h28v16H12v16h34V22h16v42"/>
+                      <path d="M22 8v52M6 48h16M38 36h22"/>
+                      <path d="M14 64c8-8 18-12 30-12s20 4 24 14"/>
+                      <path d="M50 12h12v16"/>
+                      <rect x="44" y="42" width="12" height="10"/>
+                      <circle cx="14" cy="24" r="3"/>
+                    </g>
+                  </svg>
+                  <span class="origin-red-panel__cta">
+                    <span>Enter the system</span>
+                    <span aria-hidden="true">→</span>
+                  </span>
+                </a>
+                <p class="origin-signal-module__caption">Human / Expression / Integration</p>
+              </div>
+            </div>
+
+            <!-- Row 4: Lower archival foundation strip -->
+            <div class="origin-base-row">
+              <div class="origin-base-row__gridcorner">
+                <div class="origin-base-row__pixel" aria-hidden="true">
+                  <svg viewBox="0 0 64 64">
+                    <rect x="24" y="0" width="16" height="8"/>
+                    <rect x="16" y="8" width="32" height="8"/>
+                    <rect x="16" y="16" width="8" height="16"/>
+                    <rect x="40" y="16" width="8" height="16"/>
+                    <rect x="16" y="24" width="32" height="8"/>
+                    <rect x="8" y="32" width="16" height="16"/>
+                    <rect x="40" y="32" width="16" height="16"/>
+                    <rect x="0" y="48" width="24" height="16"/>
+                    <rect x="40" y="48" width="24" height="16"/>
+                    <rect x="24" y="56" width="16" height="8"/>
+                  </svg>
+                </div>
+                <div class="graph-patch" aria-hidden="true"></div>
+              </div>
+
+              <div class="origin-base-row__caption">
+                <span class="type-coords">PLATE 03 / ARCHIVAL RUBBING</span>
+                <span class="type-label type-label--void">Ancient Paintings</span>
+              </div>
+
+              <div class="origin-base-row__plate specimen-frame" data-parallax="0.015">
+                <img src="assets/images/origin/ancient-markings.jpg" alt="High-contrast archival rubbing of prehistoric cave paintings and symbolic rock strokes" class="specimen-img--stark" width="640" height="360">
+              </div>
+
+              <div class="origin-base-row__index">
+                <span class="type-label">Progress · 01 / 05</span>
+                <div class="u-flex u-items-center u-justify-between u-gap-2">
+                  <span class="type-num-lg" aria-hidden="true">01</span>
+                  <button type="button" class="btn-tertiary" data-motion-toggle aria-pressed="false" title="Toggle calm reduced-motion mode">Motion: Full</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- SECTION 02 / COGNITION — The Point of View                       -->
+      <!-- ================================================================ -->
+      <section id="cognition" class="lab-section lab-section--tinted" data-section-id="cognition" aria-label="02 Cognition">
+        <div class="lab-section__inner">
+          <header class="section-header">
+            <div class="section-header__index">
+              <span class="section-header__dot" aria-hidden="true"></span>
+              <span class="type-mono">02 / COGNITION</span>
+            </div>
+            <div class="section-header__category">
+              <span class="type-label">Design Thesis &amp; Point of View</span>
+            </div>
+            <div class="section-header__progress">
+              <span class="type-coords">02 / 05</span>
+              <div class="section-progress-bar" aria-hidden="true"><div class="section-progress-bar__fill" style="--section-fill: 40%;"></div></div>
+            </div>
+          </header>
+
+          <div class="cognition-layout">
+            <div class="cognition-thesis">
+              <div class="cognition-thesis__sticky">
+                <span class="type-label type-label--red">CENTRAL THESIS</span>
+                <h2 class="type-section-title">Writing is not a container for thought. It is the tool that builds it.</h2>
+                <p class="type-body">
+                  Most digital interfaces drown attention in ambient chrome, decorative gradients and redundant feeds. Synthopsis strips the workspace back to visible structure: hairline coordinates, legible hierarchy and deliberate moments of signal.
+                </p>
+                <figure class="cognition-thesis__plate specimen-frame reveal-item">
+                  <img data-lazy src="assets/images/cognition/manuscript-plate.jpg" alt="Mid-century linguistic research notebook plate with ruled grids and node graphs" class="specimen-img" width="640" height="480" loading="lazy">
+                  <figcaption class="cognition-thesis__caption">
+                    <span class="type-label type-label--void">Research Object / 04</span>
+                    <span class="type-coords">LINGUISTIC GRAPH</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="cognition-ideas">
+              <div class="cognition-rail" aria-hidden="true">
+                <div class="cognition-rail__track">
+                  <div class="cognition-rail__indicator" data-cognition-indicator></div>
+                </div>
+              </div>
+
+              <div class="cognition-panels" role="list">
+                <article class="cognition-panel is-active" data-cognition-panel role="listitem">
+                  <span class="cognition-panel__num">01</span>
+                  <div class="cognition-panel__body">
+                    <div class="cognition-panel__meta">
+                      <span class="type-label type-label--void">PRINCIPLE / EXTERNALIZATION</span>
+                      <span class="type-coords">ANCHOR 01-A</span>
+                    </div>
+                    <h3 class="cognition-panel__title">Thought becomes material</h3>
+                    <p class="type-body">
+                      From prehistoric tally strokes to structured hypertext, every leap in human intelligence began when an invisible idea was pinned to a flat surface where it could be inspected, edited and shared.
+                    </p>
+                    <div class="cognition-panel__detail">
+                      <div>
+                        <span class="type-label cognition-panel__fact-label">User problem</span>
+                        <span class="cognition-panel__fact-val">Linear text editors hide relationships between concepts.</span>
+                      </div>
+                      <div>
+                        <span class="type-label cognition-panel__fact-label">System response</span>
+                        <span class="cognition-panel__fact-val">Modular grid cells preserve spatial memory across states.</span>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="cognition-panel__trigger" data-cognition-trigger aria-pressed="true" aria-label="Focus idea 01: Thought becomes material"></button>
+                </article>
+
+                <article class="cognition-panel" data-cognition-panel role="listitem">
+                  <span class="cognition-panel__num">02</span>
+                  <div class="cognition-panel__body">
+                    <div class="cognition-panel__meta">
+                      <span class="type-label type-label--void">PRINCIPLE / RESTRAINT</span>
+                      <span class="type-coords">ANCHOR 02-B</span>
+                    </div>
+                    <h3 class="cognition-panel__title">Interfaces shape attention</h3>
+                    <p class="type-body">
+                      Every border, label and color choice steals or returns a fraction of focus. By reserving high-saturation signal red for one meaningful anchor per viewport, reading rhythm stays calm and unambiguous.
+                    </p>
+                    <div class="cognition-panel__detail">
+                      <div>
+                        <span class="type-label cognition-panel__fact-label">User problem</span>
+                        <span class="cognition-panel__fact-val">Competing accents make critical actions invisible.</span>
+                      </div>
+                      <div>
+                        <span class="type-label cognition-panel__fact-label">System response</span>
+                        <span class="cognition-panel__fact-val">Monochrome baseline with disciplined single-signal priority.</span>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="cognition-panel__trigger" data-cognition-trigger aria-pressed="false" aria-label="Focus idea 02: Interfaces shape attention"></button>
+                </article>
+
+                <article class="cognition-panel" data-cognition-panel role="listitem">
+                  <span class="cognition-panel__num">03</span>
+                  <div class="cognition-panel__body">
+                    <div class="cognition-panel__meta">
+                      <span class="type-label type-label--void">PRINCIPLE / CALIBRATION</span>
+                      <span class="type-coords">ANCHOR 03-C</span>
+                    </div>
+                    <h3 class="cognition-panel__title">Systems can feel human</h3>
+                    <p class="type-body">
+                      Engineered rigor should never feel cold or hostile. Warm paper tones, honest status labels and predictable keyboard movement turn complex instruments into quiet, trustworthy companions.
+                    </p>
+                    <div class="cognition-panel__detail">
+                      <div>
+                        <span class="type-label cognition-panel__fact-label">User problem</span>
+                        <span class="cognition-panel__fact-val">Experimental labs often trade legibility for spectacle.</span>
+                      </div>
+                      <div>
+                        <span class="type-label cognition-panel__fact-label">System response</span>
+                        <span class="cognition-panel__fact-val">Semantic landmarks, strong contrast and calm motion defaults.</span>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="cognition-panel__trigger" data-cognition-trigger aria-pressed="false" aria-label="Focus idea 03: Systems can feel human"></button>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- SECTION 03 / SIGNALS — The Living System                         -->
+      <!-- ================================================================ -->
+      <section id="signals" class="lab-section" data-section-id="signals" aria-label="03 Signals">
+        <div class="lab-section__inner">
+          <header class="section-header">
+            <div class="section-header__index">
+              <span class="section-header__dot" aria-hidden="true"></span>
+              <span class="type-mono">03 / SIGNALS</span>
+            </div>
+            <div class="section-header__category">
+              <span class="type-label">The Living System · Interactive Readouts</span>
+            </div>
+            <div class="section-header__progress">
+              <span class="type-coords">03 / 05</span>
+              <div class="section-progress-bar" aria-hidden="true"><div class="section-progress-bar__fill" style="--section-fill: 60%;"></div></div>
+            </div>
+          </header>
+
+          <div class="signals-frame">
+            <div class="signals-intro">
+              <div class="signals-intro__title">
+                <span class="type-label type-label--red">SIGNAL / READY</span>
+                <h2 class="type-section-title">Four operating behaviors, exposed as live readouts.</h2>
+                <p class="type-body">
+                  Select any instrument row to open its second layer, switch sampling density and observe how the system translates human input into structured output.
+                </p>
+              </div>
+              <div class="signals-intro__visual">
+                <div class="specimen-frame">
+                  <img data-lazy src="assets/images/signals/oscillograph-trace.jpg" alt="Analog black-ink oscillograph waveform readout on ruled calibration paper" class="specimen-img" width="800" height="450" loading="lazy">
+                </div>
+                <div class="signals-readout-bar" aria-live="polite">
+                  <div class="signals-readout-metrics">
+                    <span class="signal-metric"><span class="type-label">Active</span><span class="signal-metric__val signal-metric__val--active" data-readout-active>LEXICAL PARSING</span></span>
+                    <span class="signal-metric"><span class="type-label">Freq</span><span class="signal-metric__val" data-readout-freq>42.6 HZ</span></span>
+                    <span class="signal-metric"><span class="type-label">Latency</span><span class="signal-metric__val" data-readout-latency>14 MS</span></span>
+                    <span class="signal-metric"><span class="type-label">Coherence</span><span class="signal-metric__val" data-readout-coherence>96.4%</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="signals-stack">
+              <!-- Signal 01 -->
+              <article class="signal-module is-active" data-signal-module="sig-01">
+                <div class="signal-module__row">
+                  <div class="signal-module__id"><span class="signal-module__dot" aria-hidden="true"></span><span>S-01</span></div>
+                  <div class="signal-module__name">
+                    <h3 class="signal-module__title">Lexical Parsing</h3>
+                    <span class="type-label type-label--red" data-signal-status>LIVE / LOCKED</span>
+                  </div>
+                  <p class="signal-module__desc">Splits raw prose into atomic claims, anchors and transitional syntax markers before layout assignment.</p>
+                  <div class="signal-module__state" aria-hidden="true">
+                    <div class="signal-bars">
+                      <span style="--bar-h:38%"></span><span style="--bar-h:78%"></span><span style="--bar-h:52%"></span><span style="--bar-h:90%"></span>
+                      <span style="--bar-h:44%"></span><span style="--bar-h:68%"></span><span style="--bar-h:35%"></span><span style="--bar-h:82%"></span>
+                    </div>
+                  </div>
+                  <div class="signal-module__control">
+                    <button type="button" class="btn-tertiary" data-signal-open aria-expanded="true" aria-controls="layer-sig-01">Signal open ■</button>
+                  </div>
+                </div>
+                <div id="layer-sig-01" class="signal-module__layer">
+                  <div class="signal-layer__viz">
+                    <span class="type-label type-label--void">Waveform Response · Density Switch</span>
+                    <div class="signal-layer__canvas">
+                      <svg class="signal-layer__svg" viewBox="0 0 400 88" preserveAspectRatio="none" aria-hidden="true">
+                        <line x1="0" y1="44" x2="400" y2="44" stroke="#b3b3ae" stroke-width="1" stroke-dasharray="3 3"/>
+                        <path class="signal-wave-animate" data-signal-path d="M0,44 L36,44 L48,20 L60,68 L72,30 L84,54 L96,44 L156,44 L168,16 L180,72 L192,38 L208,44 L280,44 L292,28 L304,60 L320,44 L400,44" fill="none" stroke="#121210" stroke-width="1.8"/>
+                      </svg>
+                    </div>
+                    <div class="signal-mode-controls" role="group" aria-label="Sampling mode for Lexical Parsing">
+                      <button type="button" class="signal-mode-btn is-selected" data-signal-mode="baseline" aria-pressed="true" data-mode-note="Baseline mode preserves paragraph cadence while indexing key noun phrases.">Baseline</button>
+                      <button type="button" class="signal-mode-btn" data-signal-mode="dense" aria-pressed="false" data-mode-note="Dense mode exposes sub-clause dependencies and cross-reference markers.">Dense</button>
+                      <button type="button" class="signal-mode-btn" data-signal-mode="sparse" aria-pressed="false" data-mode-note="Sparse mode isolates only thesis statements and primary conclusions.">Sparse</button>
+                    </div>
+                  </div>
+                  <div class="signal-layer__notes">
+                    <span class="type-label type-label--void">Layer 02 / Observation</span>
+                    <p class="type-body-sm" data-signal-mode-note>Baseline mode preserves paragraph cadence while indexing key noun phrases.</p>
+                    <p class="type-coords">STATIC STATE RESPECTED WHEN REDUCED MOTION IS ACTIVE.</p>
+                  </div>
+                  <div class="signal-layer__specs">
+                    <span class="type-label type-label--void">Telemetry</span>
+                    <div class="signal-spec-row"><span class="type-label">Token Unit</span><span class="type-mono">CLAUSE</span></div>
+                    <div class="signal-spec-row"><span class="type-label">Pass Rate</span><span class="type-mono">96.4%</span></div>
+                    <div class="signal-spec-row"><span class="type-label">State</span><span class="type-mono">ACTIVE</span></div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Signal 02 -->
+              <article class="signal-module" data-signal-module="sig-02">
+                <div class="signal-module__row">
+                  <div class="signal-module__id"><span class="signal-module__dot" aria-hidden="true"></span><span>S-02</span></div>
+                  <div class="signal-module__name">
+                    <h3 class="signal-module__title">Attention Mapping</h3>
+                    <span class="type-label" data-signal-status>STANDBY</span>
+                  </div>
+                  <p class="signal-module__desc">Balances visual weight across twelve vertical rails so primary evidence reads ahead of metadata.</p>
+                  <div class="signal-module__state" aria-hidden="true">
+                    <div class="signal-bars">
+                      <span style="--bar-h:60%"></span><span style="--bar-h:42%"></span><span style="--bar-h:80%"></span><span style="--bar-h:30%"></span>
+                      <span style="--bar-h:72%"></span><span style="--bar-h:50%"></span><span style="--bar-h:62%"></span><span style="--bar-h:40%"></span>
+                    </div>
+                  </div>
+                  <div class="signal-module__control">
+                    <button type="button" class="btn-tertiary" data-signal-open aria-expanded="false" aria-controls="layer-sig-02">Open signal →</button>
+                  </div>
+                </div>
+                <div id="layer-sig-02" class="signal-module__layer">
+                  <div class="signal-layer__viz">
+                    <span class="type-label type-label--void">Waveform Response · Density Switch</span>
+                    <div class="signal-layer__canvas">
+                      <svg class="signal-layer__svg" viewBox="0 0 400 88" preserveAspectRatio="none" aria-hidden="true">
+                        <line x1="0" y1="62" x2="400" y2="62" stroke="#b3b3ae" stroke-width="1" stroke-dasharray="3 3"/>
+                        <path class="signal-wave-animate" data-signal-path d="M0,62 Q40,10 80,62 T160,62 T240,62 T320,62 T400,62" fill="none" stroke="#121210" stroke-width="1.8"/>
+                      </svg>
+                    </div>
+                    <div class="signal-mode-controls" role="group" aria-label="Sampling mode for Attention Mapping">
+                      <button type="button" class="signal-mode-btn is-selected" data-signal-mode="baseline" aria-pressed="true" data-mode-note="Baseline cadence allocates one focal anchor per desktop viewport height.">Baseline</button>
+                      <button type="button" class="signal-mode-btn" data-signal-mode="dense" aria-pressed="false" data-mode-note="Dense scanning tracks rapid micro-jumps between metadata labels and specimens.">Dense</button>
+                      <button type="button" class="signal-mode-btn" data-signal-mode="sparse" aria-pressed="false" data-mode-note="Sparse cadence extends calm reading intervals with wider negative space.">Sparse</button>
+                    </div>
+                  </div>
+                  <div class="signal-layer__notes">
+                    <span class="type-label type-label--void">Layer 02 / Observation</span>
+                    <p class="type-body-sm" data-signal-mode-note>Baseline cadence allocates one focal anchor per desktop viewport height.</p>
+                    <p class="type-coords">ONE HIGH-SATURATION RED SIGNAL PER VIEWPORT RULE.</p>
+                  </div>
+                  <div class="signal-layer__specs">
+                    <span class="type-label type-label--void">Telemetry</span>
+                    <div class="signal-spec-row"><span class="type-label">Grid Columns</span><span class="type-mono">12 / 8 / 4</span></div>
+                    <div class="signal-spec-row"><span class="type-label">Coherence</span><span class="type-mono">91.8%</span></div>
+                    <div class="signal-spec-row"><span class="type-label">State</span><span class="type-mono">CALIBRATED</span></div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Signal 03 -->
+              <article class="signal-module" data-signal-module="sig-03">
+                <div class="signal-module__row">
+                  <div class="signal-module__id"><span class="signal-module__dot" aria-hidden="true"></span><span>S-03</span></div>
+                  <div class="signal-module__name">
+                    <h3 class="signal-module__title">Semantic Recombination</h3>
+                    <span class="type-label" data-signal-status>STANDBY</span>
+                  </div>
+                  <p class="signal-module__desc">Pairs archival plates with modern statements to surface unexpected structural analogies.</p>
+                  <div class="signal-module__state" aria-hidden="true">
+                    <div class="signal-bars">
+                      <span style="--bar-h:48%"></span><span style="--bar-h:90%"></span><span style="--bar-h:36%"></span><span style="--bar-h:72%"></span>
+                      <span style="--bar-h:84%"></span><span style="--bar-h:42%"></span><span style="--bar-h:66%"></span><span style="--bar-h:58%"></span>
+                    </div>
+                  </div>
+                  <div class="signal-module__control">
+                    <button type="button" class="btn-tertiary" data-signal-open aria-expanded="false" aria-controls="layer-sig-03">Open signal →</button>
+                  </div>
+                </div>
+                <div id="layer-sig-03" class="signal-module__layer">
+                  <div class="signal-layer__viz">
+                    <span class="type-label type-label--void">Waveform Response · Density Switch</span>
+                    <div class="signal-layer__canvas">
+                      <svg class="signal-layer__svg" viewBox="0 0 400 88" preserveAspectRatio="none" aria-hidden="true">
+                        <line x1="0" y1="64" x2="400" y2="64" stroke="#b3b3ae" stroke-width="1" stroke-dasharray="3 3"/>
+                        <path class="signal-wave-animate" data-signal-path d="M0,64 L40,64 L40,22 L100,22 L100,64 L148,64 L148,38 L210,38 L210,16 L260,16 L260,64 L320,64 L320,30 L400,30" fill="none" stroke="#121210" stroke-width="1.8"/>
+                      </svg>
+                    </div>
+                    <div class="signal-mode-controls" role="group" aria-label="Sampling mode for Semantic Recombination">
+                      <button type="button" class="signal-mode-btn is-selected" data-signal-mode="baseline" aria-pressed="true" data-mode-note="Baseline linking bridges one visual plate directly to one core proposition.">Baseline</button>
+                      <button type="button" class="signal-mode-btn" data-signal-mode="dense" aria-pressed="false" data-mode-note="Dense linking maps historical lineages across typography, neurology and code.">Dense</button>
+                      <button type="button" class="signal-mode-btn" data-signal-mode="sparse" aria-pressed="false" data-mode-note="Sparse linking holds a single side-by-side juxtaposition without distraction.">Sparse</button>
+                    </div>
+                  </div>
+                  <div class="signal-layer__notes">
+                    <span class="type-label type-label--void">Layer 02 / Observation</span>
+                    <p class="type-body-sm" data-signal-mode-note>Baseline linking bridges one visual plate directly to one core proposition.</p>
+                    <p class="type-coords">STEPPED DISCRETE MATCHING · NO OPAQUE RANKING.</p>
+                  </div>
+                  <div class="signal-layer__specs">
+                    <span class="type-label type-label--void">Telemetry</span>
+                    <div class="signal-spec-row"><span class="type-label">Plates</span><span class="type-mono">06 INDEXED</span></div>
+                    <div class="signal-spec-row"><span class="type-label">Latency</span><span class="type-mono">21 MS</span></div>
+                    <div class="signal-spec-row"><span class="type-label">State</span><span class="type-mono">READY</span></div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Signal 04 -->
+              <article class="signal-module" data-signal-module="sig-04">
+                <div class="signal-module__row">
+                  <div class="signal-module__id"><span class="signal-module__dot" aria-hidden="true"></span><span>S-04</span></div>
+                  <div class="signal-module__name">
+                    <h3 class="signal-module__title">Memory Archiving</h3>
+                    <span class="type-label" data-signal-status>STANDBY</span>
+                  </div>
+                  <p class="signal-module__desc">Stores specimens with explicit maturity labels—Conceptual, In Prototype or Live—for honest review.</p>
+                  <div class="signal-module__state" aria-hidden="true">
+                    <div class="signal-bars">
+                      <span style="--bar-h:24%"></span><span style="--bar-h:38%"></span><span style="--bar-h:52%"></span><span style="--bar-h:60%"></span>
+                      <span style="--bar-h:68%"></span><span style="--bar-h:76%"></span><span style="--bar-h:84%"></span><span style="--bar-h:94%"></span>
+                    </div>
+                  </div>
+                  <div class="signal-module__control">
+                    <button type="button" class="btn-tertiary" data-signal-open aria-expanded="false" aria-controls="layer-sig-04">Open signal →</button>
+                  </div>
+                </div>
+                <div id="layer-sig-04" class="signal-module__layer">
+                  <div class="signal-layer__viz">
+                    <span class="type-label type-label--void">Waveform Response · Density Switch</span>
+                    <div class="signal-layer__canvas">
+                      <svg class="signal-layer__svg" viewBox="0 0 400 88" preserveAspectRatio="none" aria-hidden="true">
+                        <line x1="0" y1="52" x2="400" y2="52" stroke="#b3b3ae" stroke-width="1" stroke-dasharray="3 3"/>
+                        <path class="signal-wave-animate" data-signal-path d="M0,52 L60,50 L120,42 L180,46 L240,28 L300,32 L360,20 L400,22" fill="none" stroke="#121210" stroke-width="1.8"/>
+                      </svg>
+                    </div>
+                    <div class="signal-mode-controls" role="group" aria-label="Sampling mode for Memory Archiving">
+                      <button type="button" class="signal-mode-btn is-selected" data-signal-mode="baseline" aria-pressed="true" data-mode-note="Baseline retention logs source metadata, year and verification status per plate.">Baseline</button>
+                      <button type="button" class="signal-mode-btn" data-signal-mode="dense" aria-pressed="false" data-mode-note="Dense retention attaches full plate specs and comparative stage indices.">Dense</button>
+                      <button type="button" class="signal-mode-btn" data-signal-mode="sparse" aria-pressed="false" data-mode-note="Sparse retention keeps only confirmed outcomes marked live.">Sparse</button>
+                    </div>
+                  </div>
+                  <div class="signal-layer__notes">
+                    <span class="type-label type-label--void">Layer 02 / Observation</span>
+                    <p class="type-body-sm" data-signal-mode-note>Baseline retention logs source metadata, year and verification status per plate.</p>
+                    <p class="type-coords">HONEST MATURITY TAGS REPLACE EXAGGERATED CLAIMS.</p>
+                  </div>
+                  <div class="signal-layer__specs">
+                    <span class="type-label type-label--void">Telemetry</span>
+                    <div class="signal-spec-row"><span class="type-label">Integrity</span><span class="type-mono">99.2%</span></div>
+                    <div class="signal-spec-row"><span class="type-label">Latency</span><span class="type-mono">06 MS</span></div>
+                    <div class="signal-spec-row"><span class="type-label">State</span><span class="type-mono">VERIFIED</span></div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- SECTION 04 / ARCHIVE — Proof and Material                        -->
+      <!-- ================================================================ -->
+      <section id="archive" class="lab-section lab-section--tinted" data-section-id="archive" aria-label="04 Archive">
+        <div class="lab-section__inner">
+          <header class="section-header">
+            <div class="section-header__index">
+              <span class="section-header__dot" aria-hidden="true"></span>
+              <span class="type-mono">04 / ARCHIVE</span>
+            </div>
+            <div class="section-header__category">
+              <span class="type-label">Proof &amp; Material · Research Wall</span>
+            </div>
+            <div class="section-header__progress">
+              <span class="type-coords">04 / 05</span>
+              <div class="section-progress-bar" aria-hidden="true"><div class="section-progress-bar__fill" style="--section-fill: 80%;"></div></div>
+            </div>
+          </header>
+
+          <div class="archive-frame">
+            <div class="archive-toolbar">
+              <div class="archive-toolbar__heading">
+                <span class="type-label">RESEARCH OBJECTS / 2024–2026</span>
+                <h2 class="type-subhead">Selected evidence across research, prototype and live outcomes.</h2>
+              </div>
+              <div class="archive-toolbar__filters" role="group" aria-label="Filter archive items">
+                <button type="button" class="archive-filter-btn is-active" data-archive-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="archive-filter-btn" data-archive-filter="research" aria-pressed="false">Research</button>
+                <button type="button" class="archive-filter-btn" data-archive-filter="prototype" aria-pressed="false">Prototype</button>
+                <button type="button" class="archive-filter-btn" data-archive-filter="outcome" aria-pressed="false">Outcome</button>
+              </div>
+              <div class="archive-toolbar__count">
+                <span class="type-label">Showing</span>
+                <span class="type-mono" data-archive-count>06 ITEMS</span>
+              </div>
+            </div>
+
+            <div class="archive-wall">
+              <!-- Row 1: 7 + 5 -->
+              <article class="archive-card archive-card--wide reveal-item"
+                data-archive-card
+                data-category="research"
+                data-artifact-id="ARCHIVE / 01"
+                data-status="CONCEPTUAL"
+                data-year="2025"
+                data-source="NEURAL MORPHOLOGY STUDY"
+                data-format="INK MICROSCOPY PLATE"
+                data-title="Dendritic Attention Map"
+                data-desc="Comparative branching diagram translating neural arborization into non-linear note hierarchy."
+                data-detail="Rather than forcing ideas into nested folders, this study maps associative branches across a flat reading plane. Early sketches guided the twelve-rail spacing rules and horizontal metadata strips used throughout Synthopsis.">
+                <div class="archive-card__head">
+                  <span class="type-coords">ARCHIVE / 01 · 2025</span>
+                  <span class="status-tag">Conceptual</span>
+                </div>
+                <div class="archive-card__media specimen-frame">
+                  <img data-lazy src="assets/images/origin/human-neuron.jpg" alt="Dendritic human neuron ink branching study" class="specimen-img" width="800" height="450" loading="lazy">
+                </div>
+                <div class="archive-card__body">
+                  <h3 class="archive-card__title">Dendritic Attention Map</h3>
+                  <p class="type-body-sm">Comparative branching diagram translating neural arborization into non-linear note hierarchy.</p>
+                </div>
+                <div class="archive-card__foot">
+                  <span class="type-label">Research</span>
+                  <button type="button" class="archive-card__open" data-open-artifact>Inspect plate</button>
+                </div>
+              </article>
+
+              <article class="archive-card archive-card--narrow reveal-item"
+                data-archive-card
+                data-category="research"
+                data-artifact-id="ARCHIVE / 02"
+                data-status="CONCEPTUAL"
+                data-year="2025"
+                data-source="CINEMA &amp; SCALE ARCHIVE"
+                data-format="STILL FRAME STUDY"
+                data-title="Monolith Horizon Study"
+                data-desc="Contrast calibration frame analyzing how one pure geometric silhouette anchors a turbulent visual field."
+                data-detail="Tested to establish the proportion ratio between the dark display wordmark, pale warm-gray paper canvas and quiet peripheral metadata. This ratio ensures instant brand recognition in the first two seconds on both desktop and mobile.">
+                <div class="archive-card__head">
+                  <span class="type-coords">ARCHIVE / 02 · 2025</span>
+                  <span class="status-tag">Conceptual</span>
+                </div>
+                <div class="archive-card__media specimen-frame">
+                  <img data-lazy src="assets/images/origin/space-monolith.jpg" alt="Monochrome monolith standing against a rocky lunar sky" class="specimen-img--dark" width="640" height="400" loading="lazy">
+                </div>
+                <div class="archive-card__body">
+                  <h3 class="archive-card__title">Monolith Horizon Study</h3>
+                  <p class="type-body-sm">Contrast calibration frame analyzing how one geometric silhouette anchors a turbulent field.</p>
+                </div>
+                <div class="archive-card__foot">
+                  <span class="type-label">Research</span>
+                  <button type="button" class="archive-card__open" data-open-artifact>Inspect plate</button>
+                </div>
+              </article>
+
+              <!-- Row 2: 5 + 7 -->
+              <article class="archive-card archive-card--narrow reveal-item"
+                data-archive-card
+                data-category="prototype"
+                data-artifact-id="ARCHIVE / 03"
+                data-status="IN PROTOTYPE"
+                data-year="2026"
+                data-source="OPTICAL GEOMETRY LAB"
+                data-format="DRAFTING PLATE"
+                data-title="Optical Reticle Plate"
+                data-desc="Concentric projection arcs defining cursor crosshair behavior and target registration badges."
+                data-detail="Built to unify visual geometry across Origin's upper-left target badge, section dots and the optional desktop precision crosshair. In reduced-motion mode, all moving reticles resolve immediately to static reference marks.">
+                <div class="archive-card__head">
+                  <span class="type-coords">ARCHIVE / 03 · 2026</span>
+                  <span class="status-tag status-tag--prototype">In Prototype</span>
+                </div>
+                <div class="archive-card__media specimen-frame">
+                  <img data-lazy src="assets/images/archive/optical-diagram.jpg" alt="Concentric black-ink optical perception drafting diagram" class="specimen-img" width="640" height="480" loading="lazy">
+                </div>
+                <div class="archive-card__body">
+                  <h3 class="archive-card__title">Optical Reticle Plate</h3>
+                  <p class="type-body-sm">Concentric projection arcs defining cursor crosshair behavior and registration marks.</p>
+                </div>
+                <div class="archive-card__foot">
+                  <span class="type-label">Prototype</span>
+                  <button type="button" class="archive-card__open" data-open-artifact>Inspect plate</button>
+                </div>
+              </article>
+
+              <article class="archive-card archive-card--wide reveal-item"
+                data-archive-card
+                data-category="prototype"
+                data-artifact-id="ARCHIVE / 04"
+                data-status="IN PROTOTYPE"
+                data-year="2026"
+                data-source="LINGUISTIC LAB NOTEBOOK"
+                data-format="GRIDDED NOTE SHEET"
+                data-title="Syntactic Matrix Notebook"
+                data-desc="Ruled notation studies converting hierarchical syntax trees into scannable horizontal instrument rows."
+                data-detail="This working prototype informed Section 03 (Signals): each horizontal readout module exposes state, frequency and a discoverable 'Open signal' button so visitors can expand analytical depth without losing scroll context.">
+                <div class="archive-card__head">
+                  <span class="type-coords">ARCHIVE / 04 · 2026</span>
+                  <span class="status-tag status-tag--prototype">In Prototype</span>
+                </div>
+                <div class="archive-card__media specimen-frame">
+                  <img data-lazy src="assets/images/cognition/manuscript-plate.jpg" alt="Overhead scan of gridded linguistic notation notebook" class="specimen-img" width="800" height="600" loading="lazy">
+                </div>
+                <div class="archive-card__body">
+                  <h3 class="archive-card__title">Syntactic Matrix Notebook</h3>
+                  <p class="type-body-sm">Ruled notation studies converting syntax trees into scannable horizontal readout rows.</p>
+                </div>
+                <div class="archive-card__foot">
+                  <span class="type-label">Prototype</span>
+                  <button type="button" class="archive-card__open" data-open-artifact>Inspect plate</button>
+                </div>
+              </article>
+
+              <!-- Row 3: 6 + 6 -->
+              <article class="archive-card archive-card--half reveal-item"
+                data-archive-card
+                data-category="outcome"
+                data-artifact-id="ARCHIVE / 05"
+                data-status="LIVE"
+                data-year="2026"
+                data-source="SYNTHOPSIS TYPE FOUNDRY"
+                data-format="SVG MASTER SPECIMEN"
+                data-title="Modular Type Proof 04-A"
+                data-desc="Production vector construction rules governing the custom Synthopsis geometric wordmark."
+                data-detail="Every glyph of the Synthopsis wordmark shares unified horizontal bar weight, tight tracking and flat-cut inner terminals. Delivered directly as inline vector geometry so it renders razor-sharp offline or on any retina screen.">
+                <div class="archive-card__head">
+                  <span class="type-coords">ARCHIVE / 05 · 2026</span>
+                  <span class="status-tag status-tag--live">Live</span>
+                </div>
+                <div class="archive-card__media specimen-frame">
+                  <img data-lazy src="assets/images/archive/type-specimen-proof.svg" alt="Vector proof sheet showing modular letterform construction ratios" width="800" height="500" loading="lazy">
+                </div>
+                <div class="archive-card__body">
+                  <h3 class="archive-card__title">Modular Type Proof 04-A</h3>
+                  <p class="type-body-sm">Production vector construction rules governing the custom Synthopsis geometric wordmark.</p>
+                </div>
+                <div class="archive-card__foot">
+                  <span class="type-label">Outcome</span>
+                  <button type="button" class="archive-card__open" data-open-artifact>Inspect plate</button>
+                </div>
+              </article>
+
+              <article class="archive-card archive-card--half reveal-item"
+                data-archive-card
+                data-category="outcome"
+                data-artifact-id="ARCHIVE / 06"
+                data-status="LIVE"
+                data-year="2026"
+                data-source="SYNTHOPSIS CHRONOLOGY"
+                data-format="COMPARATIVE MATRIX"
+                data-title="Ruled Inscription Timeline"
+                data-desc="Historical progression mapping incised wedge tablets, press rules, raster glyphs and synthetic interfaces."
+                data-detail="Demonstrates the core claim of Synthopsis in one frame: interface design descends directly from the history of writing systems. Implemented live inside this system's documentation and components inventory.">
+                <div class="archive-card__head">
+                  <span class="type-coords">ARCHIVE / 06 · 2026</span>
+                  <span class="status-tag status-tag--live">Live</span>
+                </div>
+                <div class="archive-card__media specimen-frame">
+                  <img data-lazy src="assets/images/archive/inscription-matrix.svg" alt="Ruled matrix comparing incised wedge marks to modern synthetic interface tokens" width="800" height="500" loading="lazy">
+                </div>
+                <div class="archive-card__body">
+                  <h3 class="archive-card__title">Ruled Inscription Timeline</h3>
+                  <p class="type-body-sm">Historical progression from incised wedge tablets to cognitive interface tokens.</p>
+                </div>
+                <div class="archive-card__foot">
+                  <span class="type-label">Outcome</span>
+                  <button type="button" class="archive-card__open" data-open-artifact>Inspect plate</button>
+                </div>
+              </article>
+
+              <!-- Empty filter fallback -->
+              <div id="archive-empty" class="archive-empty" hidden>
+                <span class="type-label type-label--red">ARCHIVE / EMPTY</span>
+                <p class="type-statement">No artifacts match the selected filter.</p>
+                <p class="type-body-sm">Reset the view to browse all six research plates, prototypes and live outcomes.</p>
+                <button type="button" id="archive-reset" class="btn-primary" data-archive-reset>
+                  <span>Reset archive view</span>
+                  <span class="btn__arrow">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- SECTION 05 / CONTACT US — The Closing Invitation                 -->
+      <!-- ================================================================ -->
+      <section id="contact" class="lab-section" data-section-id="contact" aria-label="05 Contact us">
+        <div class="lab-section__inner">
+          <header class="section-header">
+            <div class="section-header__index">
+              <span class="section-header__dot" aria-hidden="true"></span>
+              <span class="type-mono">05 / CONTACT US</span>
+            </div>
+            <div class="section-header__category">
+              <span class="type-label">Closing Invitation · Direct Dialogue</span>
+            </div>
+            <div class="section-header__progress">
+              <span class="type-coords">05 / 05</span>
+              <div class="section-progress-bar" aria-hidden="true"><div class="section-progress-bar__fill" style="--section-fill: 100%;"></div></div>
+            </div>
+          </header>
+
+          <div class="contact-layout">
+            <div class="contact-invitation">
+              <div class="u-flex-col u-gap-3">
+                <span class="type-label type-label--red">COLLABORATION / OPEN</span>
+                <h2 class="contact-invitation__heading">Begin a direct dialogue with the lab.</h2>
+                <p class="type-body">
+                  Reach out for research collaborations, technical demonstrations, interface critiques or hackathon evaluation inquiries. Messages are read directly by the project team.
+                </p>
+              </div>
+
+              <div class="contact-invitation__channels">
+                <div class="contact-channel">
+                  <span class="type-label">Electronic mail</span>
+                  <span class="contact-channel__val">lab@synthopsis.org</span>
+                </div>
+                <div class="contact-channel">
+                  <span class="type-label">Studio location</span>
+                  <span class="contact-channel__val">Bengaluru / Remote</span>
+                </div>
+                <div class="contact-channel">
+                  <span class="type-label">Response window</span>
+                  <span class="contact-channel__val">Within 48 hours</span>
+                </div>
+                <div class="contact-channel">
+                  <span class="type-label">System build</span>
+                  <span class="contact-channel__val">HTML / CSS / JS · v1.0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-form-wrap">
+              <form id="contact-form" class="archive-form" novalidate aria-label="Contact Synthopsis form">
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="contact-name" class="form-field__label">
+                      <span>01 / Name</span>
+                      <span class="form-field__req" aria-hidden="true">Required</span>
+                    </label>
+                    <input type="text" id="contact-name" name="name" class="form-field__input" placeholder="Your full name" autocomplete="name" required>
+                    <span class="form-field__message" data-field-msg aria-live="polite"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="contact-email" class="form-field__label">
+                      <span>02 / Email</span>
+                      <span class="form-field__req" aria-hidden="true">Required</span>
+                    </label>
+                    <input type="email" id="contact-email" name="email" class="form-field__input" placeholder="name@domain.com" autocomplete="email" required>
+                    <span class="form-field__message" data-field-msg aria-live="polite"></span>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-reason" class="form-field__label">
+                    <span>03 / Reason for reaching out</span>
+                    <span class="form-field__req" aria-hidden="true">Required</span>
+                  </label>
+                  <select id="contact-reason" name="reason" class="form-field__select" required>
+                    <option value="">Select an inquiry category</option>
+                    <option value="Research Collaboration">Research collaboration</option>
+                    <option value="Live Prototype Demo">Live prototype demonstration</option>
+                    <option value="Hackathon / Press Inquiry">Hackathon or press inquiry</option>
+                    <option value="Design &amp; Engineering Review">Design &amp; engineering review</option>
+                  </select>
+                  <span class="form-field__message" data-field-msg aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-message" class="form-field__label">
+                    <span>04 / Message</span>
+                    <span class="form-field__req" aria-hidden="true">Required</span>
+                  </label>
+                  <textarea id="contact-message" name="message" class="form-field__textarea" placeholder="Share context, questions or how you would like to collaborate." required></textarea>
+                  <span class="form-field__message" data-field-msg aria-live="polite"></span>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn-primary btn-primary--signal">
+                    <span>Start a conversation</span>
+                    <span class="btn__arrow" aria-hidden="true">→</span>
+                  </button>
+                  <span class="form-note">Local demo — no data leaves your browser.</span>
+                </div>
+              </form>
+
+              <!-- Calm confirmation panel replacing the form after submission -->
+              <div id="form-confirmation" class="form-confirmation" tabindex="-1" role="status" aria-live="polite" hidden>
+                <span class="form-confirmation__tag">Entry logged · <span data-confirm-ref>SYN-0000</span></span>
+                <h3 class="type-subhead">Thank you — your note has been recorded.</h3>
+                <p class="type-body">
+                  In this front-end demonstration, your message stays privately inside your browser session. Next step: review our component inventory or send another inquiry whenever you are ready.
+                </p>
+                <div class="form-confirmation__summary">
+                  <div>
+                    <span class="type-label">From</span>
+                    <p class="type-mono" data-confirm-name>—</p>
+                  </div>
+                  <div>
+                    <span class="type-label">Reply address</span>
+                    <p class="type-mono" data-confirm-email>—</p>
+                  </div>
+                  <div>
+                    <span class="type-label">Topic</span>
+                    <p class="type-mono" data-confirm-reason>—</p>
+                  </div>
+                  <div>
+                    <span class="type-label">Expected reply</span>
+                    <p class="type-mono">Within 48 hours</p>
+                  </div>
+                </div>
+                <div>
+                  <button type="button" class="btn-secondary" data-confirm-reset>Send another message →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer repeating wordmark, section index, project links & system note -->
+    <footer class="site-footer" aria-label="Site footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__brand">
+          <svg class="site-footer__wordmark" viewBox="0 0 1210 220" width="280" height="51" role="img" aria-label="Synthopsis">
+            <path d="M26 74h86v26H32c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26H0v-26h80c4 0 6-2 6-5s-2-5-6-5H26C10 136 0 126 0 110v-10c0-16 10-26 26-26z"/>
+            <path d="M132 74h28v54c0 10 6 16 16 16h38V74h28v104c0 22-14 34-36 34h-56v-26h50c10 0 14-4 14-12v-4h-42c-24 0-40-16-40-40V74z"/>
+            <path d="M262 74h76c22 0 36 14 36 36v62h-28v-58c0-10-6-14-16-14h-40v72h-28V74z"/>
+            <path d="M406 18h28v56h50v26h-50v36c0 8 4 12 12 12h34v24h-40c-22 0-34-12-34-34v-38h-16V74h16V18z"/>
+            <path d="M506 18h28v56h46c22 0 36 14 36 36v62h-28v-58c0-10-6-14-16-14h-38v72h-28V18z"/>
+            <path fill-rule="evenodd" d="M668 74h60c22 0 36 14 36 36v26c0 22-14 36-36 36h-60c-22 0-36-14-36-36v-26c0-22 14-36 36-36zm6 26c-8 0-14 6-14 14v18c0 8 6 14 14 14h48c8 0 14-6 14-14v-18c0-8-6-14-14-14h-48z"/>
+            <path fill-rule="evenodd" d="M782 74h78c22 0 36 14 36 36v26c0 22-14 36-36 36h-50v40h-28V74zm28 26v46h44c8 0 14-6 14-14v-18c0-8-6-14-14-14h-44z"/>
+            <path d="M942 74h86v26h-80c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26h-88v-26h80c4 0 6-2 6-5s-2-5-6-5h-54c-16 0-26-10-26-26v-10c0-16 10-26 26-26z"/>
+            <path d="M1048 22h28v26h-28V22zm0 52h28v98h-28V74z"/>
+            <path d="M1120 74h86v26h-80c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26h-88v-26h80c4 0 6-2 6-5s-2-5-6-5h-54c-16 0-26-10-26-26v-10c0-16 10-26 26-26z"/>
+          </svg>
+          <p class="site-footer__note">
+            A laboratory for human cognition, expressed as a living visual system. Built directly with HTML, CSS and JavaScript.
+          </p>
+        </div>
+
+        <div class="site-footer__col">
+          <h3 class="site-footer__heading">Sections</h3>
+          <a href="#origin" class="site-footer__link" data-scroll-to="origin">Origin <span>01</span></a>
+          <a href="#cognition" class="site-footer__link" data-scroll-to="cognition">Cognition <span>02</span></a>
+          <a href="#signals" class="site-footer__link" data-scroll-to="signals">Signals <span>03</span></a>
+          <a href="#archive" class="site-footer__link" data-scroll-to="archive">Archive <span>04</span></a>
+          <a href="#contact" class="site-footer__link" data-scroll-to="contact">Contact us <span>05</span></a>
+        </div>
+
+        <div class="site-footer__col site-footer__col--last">
+          <h3 class="site-footer__heading">System Routes</h3>
+          <a href="html/components.html" class="site-footer__link">Components <span>UI</span></a>
+          <a href="html/loading.html" class="site-footer__link">Loading state <span>SYS</span></a>
+          <a href="html/legal.html" class="site-footer__link">Legal &amp; credits <span>DOC</span></a>
+          <a href="html/404.html" class="site-footer__link">404 utility <span>ERR</span></a>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <span class="site-footer__status">
+          <span class="site-footer__status-dot" aria-hidden="true"></span>
+          <span>System / Active · Five-section architecture</span>
+        </span>
+        <span>Keys 1–5 navigate sections · Esc closes overlays</span>
+        <span>© 2026 Synthopsis</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Wide Archive Inspection Overlay Modal -->
+  <div id="archive-modal" class="archive-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="archive-modal-title">
+    <div class="archive-modal__panel">
+      <div class="archive-modal__topbar">
+        <div class="u-flex u-items-center u-gap-3">
+          <span class="u-red-dot" aria-hidden="true"></span>
+          <span class="type-mono" data-modal-id>ARCHIVE / 01</span>
+          <span class="status-tag" data-modal-status>CONCEPTUAL</span>
+        </div>
+        <button type="button" class="btn-tertiary" data-modal-close aria-label="Close artifact overlay">Close ×</button>
+      </div>
+
+      <div class="archive-modal__body">
+        <div class="archive-modal__media">
+          <img data-modal-img src="assets/images/origin/human-neuron.jpg" alt="" class="specimen-img">
+        </div>
+        <div class="archive-modal__info">
+          <div class="u-flex-col u-gap-3">
+            <h3 id="archive-modal-title" class="type-subhead" data-modal-title>Dendritic Attention Map</h3>
+            <p class="type-body" data-modal-desc></p>
+            <p class="type-body-sm" data-modal-detail></p>
+          </div>
+          <div class="archive-modal__specs">
+            <div class="archive-modal__spec">
+              <span class="type-label">Year</span>
+              <span class="type-mono" data-modal-year>2025</span>
+            </div>
+            <div class="archive-modal__spec">
+              <span class="type-label">Category</span>
+              <span class="type-mono" data-modal-category>RESEARCH</span>
+            </div>
+            <div class="archive-modal__spec">
+              <span class="type-label">Source</span>
+              <span class="type-mono" data-modal-source>LAB</span>
+            </div>
+            <div class="archive-modal__spec">
+              <span class="type-label">Format</span>
+              <span class="type-mono" data-modal-format>PLATE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="archive-modal__controls">
+        <span class="type-coords" data-modal-position>01 / 06</span>
+        <div class="archive-modal__nav">
+          <button type="button" class="btn-tertiary" data-modal-prev>← Previous</button>
+          <button type="button" class="btn-tertiary" data-modal-next>Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Initialization-ordered JavaScript modules (00 -> 20) -->
+  <script src="js/01-dom-cache.js"></script>
+  <script src="js/02-navigation.js"></script>
+  <script src="js/03-menu-controller.js"></script>
+  <script src="js/04-scroll-state.js"></script>
+  <script src="js/05-section-observer.js"></script>
+  <script src="js/06-progress-rail.js"></script>
+  <script src="js/07-hero-sequence.js"></script>
+  <script src="js/08-cognition-panels.js"></script>
+  <script src="js/09-signals-controller.js"></script>
+  <script src="js/10-signal-readout.js"></script>
+  <script src="js/11-archive-filter.js"></script>
+  <script src="js/12-archive-modal.js"></script>
+  <script src="js/13-contact-form.js"></script>
+  <script src="js/14-form-validation.js"></script>
+  <script src="js/15-cursor-system.js"></script>
+  <script src="js/16-motion-preferences.js"></script>
+  <script src="js/17-lazy-media.js"></script>
+  <script src="js/18-keyboard-controls.js"></script>
+  <script src="js/19-loading-state.js"></script>
+  <script src="js/20-analytics-hooks.js"></script>
+  <script src="js/00-app-entry.js"></script>
 </body>
 </html>

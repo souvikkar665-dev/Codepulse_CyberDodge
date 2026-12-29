@@ -1,0 +1,140 @@
+/* 16-motion.css — Controlled mechanical transitions, parallax & one-shot signals */
+
+@keyframes signal-pulse-once {
+  0% {
+    box-shadow: 0 0 0 0 rgba(236, 36, 43, 0.55);
+  }
+  55% {
+    box-shadow: 0 0 0 12px rgba(236, 36, 43, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(236, 36, 43, 0);
+  }
+}
+
+@keyframes draw-rule-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes wave-drift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-24px);
+  }
+}
+
+/* Reveal elements enter cleanly without elastic bounce; preserve legibility immediately */
+.reveal-item {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity var(--dur-slow) var(--ease-mechanical),
+              transform var(--dur-slow) var(--ease-mechanical);
+}
+
+.js-ready .reveal-item:not(.is-revealed) {
+  opacity: 0.92;
+  transform: translateY(8px);
+}
+
+.reveal-item.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Keep content fully readable when JS hasn't run */
+.no-js .reveal-item {
+  opacity: 1;
+  transform: none;
+}
+
+/* Subtle horizontal grid-line draw-in on Origin load */
+.draw-line {
+  transform-origin: left center;
+}
+
+.hero-is-resolving .draw-line,
+.hero-is-settled .draw-line {
+  animation: draw-rule-x var(--dur-reveal) var(--ease-mechanical) both;
+}
+
+/* Active wave micro-motion inside open Signals panel */
+.signal-module.is-active .signal-wave-animate {
+  animation: wave-drift 2.4s linear infinite;
+}
+
+/* Optional desktop precision crosshair cursor */
+.lab-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-cut),
+              width var(--dur-fast) var(--ease-mechanical),
+              height var(--dur-fast) var(--ease-mechanical),
+              margin var(--dur-fast) var(--ease-mechanical);
+}
+
+.lab-cursor::before,
+.lab-cursor::after {
+  content: "";
+  position: absolute;
+  background-color: var(--color-signal-red);
+}
+
+.lab-cursor::before {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+.lab-cursor::after {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.lab-cursor.is-visible {
+  opacity: 0.72;
+}
+
+.lab-cursor.is-hovering {
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  opacity: 0.95;
+}
+
+/* Scroll parallax targets */
+[data-parallax] {
+  will-change: transform;
+}
+
+/* Offline / motion-fallback banner */
+.motion-fallback {
+  padding: var(--space-2) var(--frame-pad);
+  background-color: var(--color-dust);
+  border-bottom: var(--rule-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-void);
+}

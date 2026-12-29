@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03 / Signals — Synthopsis</title>
+  <link rel="stylesheet" href="../css/00-reset.css">
+  <link rel="stylesheet" href="../css/01-tokens.css">
+  <link rel="stylesheet" href="../css/02-fonts.css">
+  <link rel="stylesheet" href="../css/03-typography.css">
+  <link rel="stylesheet" href="../css/04-page-frame.css">
+  <link rel="stylesheet" href="../css/09-signals.css">
+  <link rel="stylesheet" href="../css/12-buttons.css">
+  <link rel="stylesheet" href="../css/15-image-treatment.css">
+  <link rel="stylesheet" href="../css/16-motion.css">
+  <link rel="stylesheet" href="../css/17-responsive.css">
+  <link rel="stylesheet" href="../css/18-accessibility.css">
+</head>
+<body>
+  <div class="standalone-bar">
+    <span class="type-mono">03 / SIGNALS — STANDALONE ROUTE</span>
+    <a href="../index.html#signals" class="standalone-bar__back">← Full sequence</a>
+  </div>
+  <main class="site-main">
+    <section id="signals" class="lab-section is-active" data-section-id="signals">
+      <div class="lab-section__inner">
+        <div class="signals-frame">
+          <div class="signals-intro">
+            <div class="signals-intro__title">
+              <span class="type-label type-label--red">SIGNAL / READY</span>
+              <h1 class="type-section-title">Living system instrument readouts.</h1>
+              <a href="archive.html" class="btn-secondary">Next section: 04 Archive →</a>
+            </div>
+            <div class="signals-intro__visual">
+              <img src="../assets/images/signals/oscillograph-trace.jpg" alt="Oscillograph trace readout" class="specimen-img">
+              <div class="signals-readout-bar">
+                <span class="signal-metric"><span class="type-label">Active</span><span class="signal-metric__val signal-metric__val--active" data-readout-active>LEXICAL PARSING</span></span>
+                <span class="signal-metric"><span class="type-label">Freq</span><span class="signal-metric__val" data-readout-freq>42.6 HZ</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="signals-stack">
+            <article class="signal-module is-active" data-signal-module="sig-01">
+              <div class="signal-module__row">
+                <div class="signal-module__id"><span class="signal-module__dot"></span><span>S-01</span></div>
+                <div class="signal-module__name"><h2 class="signal-module__title">Lexical Parsing</h2><span class="type-label type-label--red" data-signal-status>LIVE / LOCKED</span></div>
+                <p class="signal-module__desc">Splits raw prose into atomic claims before layout assignment.</p>
+                <div class="signal-module__state"><div class="signal-bars"><span style="--bar-h:45%"></span><span style="--bar-h:80%"></span><span style="--bar-h:60%"></span></div></div>
+                <div class="signal-module__control"><button type="button" class="btn-tertiary" data-signal-open aria-expanded="true">Signal open ■</button></div>
+              </div>
+              <div class="signal-module__layer">
+                <div class="signal-layer__viz">
+                  <div class="signal-layer__canvas">
+                    <svg class="signal-layer__svg" viewBox="0 0 400 88" preserveAspectRatio="none">
+                      <path class="signal-wave-animate" data-signal-path d="M0,44 L36,44 L48,20 L60,68 L72,30 L84,54 L96,44 L156,44 L168,16 L180,72 L192,38 L208,44 L280,44 L292,28 L304,60 L320,44 L400,44" fill="none" stroke="#121210" stroke-width="1.8"/>
+                    </svg>
+                  </div>
+                  <div class="signal-mode-controls">
+                    <button type="button" class="signal-mode-btn is-selected" data-signal-mode="baseline" data-mode-note="Baseline cadence.">Baseline</button>
+                    <button type="button" class="signal-mode-btn" data-signal-mode="dense" data-mode-note="Dense sub-clause pass.">Dense</button>
+                    <button type="button" class="signal-mode-btn" data-signal-mode="sparse" data-mode-note="Sparse thesis isolation.">Sparse</button>
+                  </div>
+                </div>
+                <div class="signal-layer__notes"><p class="type-body-sm" data-signal-mode-note>Baseline cadence.</p></div>
+                <div class="signal-layer__specs"><div class="signal-spec-row"><span class="type-label">State</span><span class="type-mono">ACTIVE</span></div></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../js/01-dom-cache.js"></script>
+  <script src="../js/10-signal-readout.js"></script>
+  <script src="../js/09-signals-controller.js"></script>
+  <script src="../js/00-app-entry.js"></script>
+</body>
+</html>

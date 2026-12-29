@@ -1,0 +1,96 @@
+/* 01-tokens.css — Design tokens derived from the Synthopsis visual grammar */
+
+:root {
+  /* Core palette — narrow, warm gray paper, near-black ink, one signal red */
+  --color-void: #121210;
+  --color-void-pure: #0b0b0a;
+  --color-void-soft: #2a2a26;
+  --color-paper: #e4e4e2;
+  --color-paper-light: #ebebea;
+  --color-paper-tint: rgba(228, 228, 226, 0.9);
+  --color-paper-deep: #dcdcd8;
+  --color-grid-gray: #8b8b86;
+  --color-grid-light: #b3b3ae;
+  --color-grid-faint: #cecec9;
+  --color-ink-muted: #52524e;
+  --color-ink-subtle: #666661;
+  --color-dust: #d2d2ce;
+  --color-dust-strong: #c4c4bf;
+  --color-signal-red: #dc1f26;
+  --color-signal-red-vivid: #ec242b;
+  --color-signal-red-dark: #b8191f;
+  --color-white: #f7f7f5;
+
+  /* Borders & drafting rules */
+  --rule-primary: 1px solid var(--color-grid-gray);
+  --rule-secondary: 1px solid var(--color-grid-light);
+  --rule-faint: 1px solid var(--color-grid-faint);
+  --rule-void: 1px solid var(--color-void);
+  --rule-red: 1px solid var(--color-signal-red);
+  --clip-corner-sm: 10px;
+  --clip-corner-md: 16px;
+  --clip-corner-lg: 22px;
+  --radius-none: 0px;
+  --radius-micro: 2px;
+
+  /* Typography roles */
+  --font-display: "Space Grotesk", "Syne", "Helvetica Neue", Arial, sans-serif;
+  --font-interface: "Inter", "Geist", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+
+  /* Type scale */
+  --text-2xs: 0.625rem;   /* 10px */
+  --text-xs: 0.6875rem;   /* 11px */
+  --text-sm: 0.75rem;     /* 12px */
+  --text-base: 1rem;      /* 16px */
+  --text-md: 1.0625rem;   /* 17px */
+  --text-lg: 1.25rem;     /* 20px */
+  --text-xl: 1.625rem;    /* 26px */
+  --text-2xl: clamp(2rem, 3.2vw, 3rem);
+  --text-3xl: clamp(2.5rem, 5vw, 4.5rem);
+  --text-num: clamp(3rem, 6vw, 5.25rem);
+
+  /* Tracking */
+  --tracking-tight: -0.04em;
+  --tracking-snug: -0.02em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.08em;
+  --tracking-wider: 0.14em;
+  --tracking-widest: 0.2em;
+
+  /* Spacing scale — strictly 4, 8, 12, 24, 40, 64, 96 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+  --space-7: 96px;
+
+  /* Layout metrics */
+  --utility-height: 44px;
+  --nav-offset: 24px;
+  --nav-height: 48px;
+  --frame-pad: clamp(16px, 3vw, 48px);
+  --frame-max: 1440px;
+  --rail-width: 1px;
+
+  /* Z-index layers */
+  --z-grid: 1;
+  --z-content: 10;
+  --z-sticky: 20;
+  --z-nav: 100;
+  --z-cursor: 150;
+  --z-menu: 200;
+  --z-modal: 300;
+  --z-loader: 500;
+  --z-skip: 600;
+
+  /* Motion timings */
+  --ease-mechanical: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-cut: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 140ms;
+  --dur-mid: 280ms;
+  --dur-slow: 520ms;
+  --dur-reveal: 760ms;
+}

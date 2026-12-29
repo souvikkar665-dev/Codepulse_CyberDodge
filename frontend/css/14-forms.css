@@ -1,0 +1,131 @@
+/* 14-forms.css — Archive-entry form fields, baselines, focus markers & validation */
+
+.archive-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.form-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.form-field__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-void);
+}
+
+.form-field__req {
+  color: var(--color-signal-red);
+}
+
+.form-field__input,
+.form-field__select,
+.form-field__textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: var(--space-2) var(--space-1);
+  border: 0;
+  border-bottom: 1px solid var(--color-void);
+  background-color: transparent;
+  font-family: var(--font-interface);
+  font-size: var(--text-base);
+  color: var(--color-void);
+  transition: border-color var(--dur-fast) var(--ease-cut),
+              background-color var(--dur-fast) var(--ease-cut);
+}
+
+.form-field__textarea {
+  min-height: 112px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.form-field__input::placeholder,
+.form-field__textarea::placeholder {
+  color: var(--color-ink-subtle);
+  font-size: 0.9375rem;
+}
+
+/* Red rule & corner mark on focus */
+.form-field:focus-within::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid var(--color-signal-red);
+  border-right: 2px solid var(--color-signal-red);
+  pointer-events: none;
+}
+
+.form-field__input:focus,
+.form-field__select:focus,
+.form-field__textarea:focus {
+  outline: none;
+  border-bottom: 2px solid var(--color-signal-red);
+  background-color: rgba(235, 235, 234, 0.55);
+}
+
+/* Validation states */
+.form-field.is-error .form-field__input,
+.form-field.is-error .form-field__select,
+.form-field.is-error .form-field__textarea {
+  border-bottom: 2px solid var(--color-signal-red);
+}
+
+.form-field.is-valid .form-field__input,
+.form-field.is-valid .form-field__select,
+.form-field.is-valid .form-field__textarea {
+  border-bottom-color: var(--color-void);
+}
+
+.form-field__message {
+  min-height: 18px;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.04em;
+  color: var(--color-ink-subtle);
+}
+
+.form-field.is-error .form-field__message {
+  color: var(--color-signal-red);
+}
+
+.form-field__message::before {
+  content: attr(data-prefix);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+.form-note {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-ink-subtle);
+  text-transform: uppercase;
+}

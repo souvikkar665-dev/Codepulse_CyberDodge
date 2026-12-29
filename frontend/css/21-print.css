@@ -1,0 +1,41 @@
+/* 21-print.css — Clean monochrome archival print output */
+
+@media print {
+  * {
+    background: transparent !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .floating-nav,
+  .progress-rail,
+  .grid-rails,
+  .lab-cursor,
+  .system-loader,
+  .mobile-menu,
+  .archive-modal,
+  .nav-toggle {
+    display: none !important;
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  .lab-section {
+    break-inside: avoid-page;
+    border-bottom: 1pt solid #333333;
+  }
+
+  .signal-module__layer {
+    display: grid !important;
+  }
+
+  .archive-card,
+  .cognition-panel {
+    break-inside: avoid;
+    opacity: 1 !important;
+  }
+}
