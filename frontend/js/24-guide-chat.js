@@ -101,10 +101,11 @@
       if (!reply.fixed && wb && wb.aiAvailable && wb.useAi) {
         status.textContent = "Thinking…";
         try {
-          const res = await win.fetch((win.BRIEFREADY_API_URL || "") + "/api/chat", {
-            method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q })
-          });
-          if (res.ok) { reply.a = (await res.json()).answer; reply.suggest = null; }
+          const data = app.post ? await app.post("/api/chat", { question: q }) : null;
+          if (data && data.ok !== false && data.answer) {
+            reply.a = data.answer;
+            reply.suggest = null;
+          }
         } catch (e) { /* keep the built-in answer */ }
         status.textContent = "";
       }

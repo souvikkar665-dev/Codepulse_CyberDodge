@@ -911,8 +911,8 @@
               <div id="form-confirmation" class="form-confirmation" tabindex="-1" role="status" aria-live="polite" hidden>
                 <span class="form-confirmation__tag">Entry logged · <span data-confirm-ref>SYN-0000</span></span>
                 <h3 class="type-subhead">Thank you — your note has been recorded.</h3>
-                <p class="type-body">
-                  In this front-end build, your message remains privately inside your browser session. Next step: return to the BriefReady workbench or submit another inquiry.
+                <p class="type-body" data-confirm-note>
+                  Your message has been logged. Next step: return to the BriefReady workbench or submit another inquiry.
                 </p>
                 <div class="form-confirmation__summary">
                   <div><span class="type-label">From</span><p class="type-mono" data-confirm-name>—</p></div>
@@ -994,7 +994,8 @@
     </div>
   </div>
 
-  <!-- Initialization-ordered JavaScript modules (00 -> 23) -->
+  <!-- Initialization-ordered JavaScript modules (config -> 01 -> 27 -> 00) -->
+  <script src="config.js"></script>
   <script src="js/01-dom-cache.js"></script>
   <script src="js/02-navigation.js"></script>
   <script src="js/03-menu-controller.js"></script>

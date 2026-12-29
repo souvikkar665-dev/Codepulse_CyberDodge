@@ -437,15 +437,25 @@
   $("gate-tab-enter").addEventListener("click", () => { mode = "enter"; render(); });
   $("gate-tab-register").addEventListener("click", () => { mode = "register"; render(); });
 
-  // Resolves to null when there is no backend (static hosting or file://)
+  // Shared API helpers used across auth-gate, contact form, workbench store, and guide chat.
+  // Resolves to null when there is no backend (static hosting or unreachable server).
+  app.apiBase = () => String(win.BRIEFREADY_API_URL || "").replace(/\/$/, "");
+  app.apiGet = async (path, options) => {
+    try {
+      const res = await win.fetch(app.apiBase() + path, options);
+      if ([404, 405, 501].includes(res.status)) return null;
+      const data = await res.json();
+      return res.ok ? data : { ok: false, error: data.detail || `HTTP ${res.status}`, status: res.status };
+    } catch (e) { return null; }
+  };
   app.post = async (path, body) => {
     try {
-      const res = await win.fetch((win.BRIEFREADY_API_URL || "") + path, {
+      const res = await win.fetch(app.apiBase() + path, {
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
       });
       if ([404, 405, 501].includes(res.status)) return null;
       const data = await res.json();
-      return res.ok ? data : { ok: false, error: data.detail };
+      return res.ok ? data : { ok: false, error: data.detail || `HTTP ${res.status}`, status: res.status };
     } catch (e) { return null; }
   };
 

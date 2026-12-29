@@ -39,14 +39,18 @@
         const message = (form.elements.message.value || "").trim();
         const send = app.post ? app.post("/api/contact", { name, email, reason, message }) : Promise.resolve(null);
         send.then((res) => {
-          if (res && !res.ok) {
+          if (res && res.ok === false) {
             if (submitBtn) {
               submitBtn.disabled = false;
               submitBtn.innerHTML = '<span>Not sent. Try again</span><span class="btn__arrow">→</span>';
             }
+            if (app.modules.workbenchStore && res.error) {
+              app.modules.workbenchStore.toast(res.error);
+            }
             return;
           }
-          if (res) refId = res.ref;
+          const savedOnServer = Boolean(res && res.ref);
+          if (savedOnServer) refId = res.ref;
           form.hidden = true;
           if (confirmation) {
             const setField = (sel, val) => {
@@ -57,6 +61,12 @@
             setField("[data-confirm-email]", email);
             setField("[data-confirm-reason]", reason);
             setField("[data-confirm-ref]", refId);
+            setField(
+              "[data-confirm-note]",
+              savedOnServer
+                ? "Your message has been saved on the server under this reference number. Next step: return to the BriefReady workbench or submit another inquiry."
+                : "Backend server was unavailable, so this message was kept in this browser session only and not sent."
+            );
             confirmation.hidden = false;
             confirmation.focus();
           }

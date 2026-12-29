@@ -27,6 +27,8 @@
 
   const wb = (app.workbench = {
     mode: "checking", // "api" | "local" | "checking"
+    serverVersion: "",
+    maxChars: 8000,
     aiAvailable: false,
     aiHost: "",
     useAi: true,
@@ -136,13 +138,14 @@
   }
 
   function apiBase() {
+    if (app.apiBase) return app.apiBase();
     if (win.BRIEFREADY_API_URL) return String(win.BRIEFREADY_API_URL).replace(/\/$/, "");
-    if (win.location.protocol === "file:") return "";
     return "";
   }
 
   async function checkHealth() {
-    if (win.location.protocol === "file:") {
+    const base = apiBase();
+    if (win.location.protocol === "file:" && !base) {
       wb.mode = "local";
       wb.aiAvailable = false;
       wb.healthNote = "LOCAL / OFFLINE RULES";
@@ -152,12 +155,14 @@
     try {
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), 1600);
-      const res = await fetch(`${apiBase()}/api/health`, { signal: ctrl.signal });
+      const res = await fetch(`${base}/api/health`, { signal: ctrl.signal });
       clearTimeout(t);
       if (res.ok) {
         const info = await res.json();
         if (info && info.status === "ok") {
           wb.mode = "api";
+          wb.serverVersion = info.version || "";
+          wb.maxChars = Number(info.max_chars) || 8000;
           wb.aiAvailable = Boolean(info.ai_enabled);
           wb.aiHost = info.ai_host || "";
           wb.healthNote = wb.aiAvailable ? `API / AI + RULES` : "API / RULES ENGINE";
@@ -405,9 +410,9 @@
         });
         if (res.ok) {
           const apiBrief = await res.json();
-          // Preserve our enriched draft header/date/human-log markdown while keeping backend checklist/client_message synced
-          wb.lastReport.client_message = apiBrief.client_message || wb.lastReport.client_message;
-          wb.lastReport.checklist = apiBrief.checklist || wb.lastReport.checklist;
+          if (apiBrief && apiBrief.markdown) wb.lastReport.markdown = apiBrief.markdown;
+          wb.lastReport.client_message = (apiBrief && apiBrief.client_message) || wb.lastReport.client_message;
+          wb.lastReport.checklist = (apiBrief && apiBrief.checklist) || wb.lastReport.checklist;
         }
       } catch (e) { /* use localBuilt */ }
     }

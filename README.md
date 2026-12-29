@@ -67,5 +67,6 @@ Any Python host: install `requirements.txt`, start with
 environment variables. This serves the frontend too. A public copy lets visitors use your
 AI quota (there is only a per-address rate limit).
 
-A static host such as Netlify serves the frontend only: it runs the browser rules. Connecting it to
-a separately hosted backend is not set up.
+A static host such as Netlify serves the frontend only (browser rules fallback by default).
+To connect a separately hosted frontend to this backend, set `window.BRIEFREADY_API_URL` in
+`frontend/config.js` to the backend URL and set `ALLOWED_ORIGINS` in `.env` to the frontend origin.

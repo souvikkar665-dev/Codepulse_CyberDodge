@@ -79,7 +79,7 @@ def create_app() -> FastAPI:
         response.headers["Referrer-Policy"] = "no-referrer"
         response.headers["X-Frame-Options"] = "DENY"
         if not request.url.path.startswith(("/docs", "/openapi")):
-            response.headers["Content-Security-Policy"] = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'"
+            response.headers["Content-Security-Policy"] = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"
         response.headers["Cache-Control"] = "no-store" if request.url.path.startswith("/api/") else "no-cache"
         return response
 
@@ -134,7 +134,7 @@ def create_app() -> FastAPI:
         if not settings.ai_enabled:
             return JSONResponse({"detail": "AI is not configured."}, status_code=503)
         try:
-            return {"answer": llm.guide(settings, body.question)}
+            return {"ok": True, "answer": llm.guide(settings, body.question)}
         except llm.AIError as exc:
             return JSONResponse({"detail": str(exc)}, status_code=503)
 
