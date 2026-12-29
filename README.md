@@ -5,14 +5,15 @@ AI suggests, deterministic checks verify, a human decides.
 
 ## Run it (needs Python 3.10 or newer)
 
-- **Windows:** double-click `run.bat`
-- **Linux / macOS:** `sh run.sh`
+- **Windows:** double-click `start.bat`
+- **Linux / macOS:** `sh start.sh`
 
 The first run installs the packages (needs internet). Then open http://localhost:8000.
 
-**Android phone:** run it on a computer, connect the phone to the same Wi-Fi and open the
+**Android phone:** the start scripts allow this computer only. After one run, start with
+`python start.py` using the `.venv` Python, connect the phone to the same Wi-Fi and open the
 "Phone" address printed in the window. Allow Python through the firewall if asked.
-There is no login, so anyone on that network can open it. Use `--local` to block that.
+The name-ID login has no password, so anyone on that network can use it.
 
 ## Turn on the AI (optional)
 
@@ -32,8 +33,8 @@ the app says why and falls back to the rules.
 | Scope Copilot (answers checked against the request) | `outputs.py` |
 | Editable brief, checklist, client message, copy / download / share | `outputs.py`, `frontend/` |
 
-Files are in `backend/app/`. "Future" features (client portal, version history, change
-guardian, integrations, pricing) are not built, as in the proposal.
+Files are in `backend/app/`. "Future" features (client portal, version history, full
+change guardian, integrations, pricing) are not built, as in the proposal.
 
 Question ranking: `score = 3*cost + 2*timing + 1*complexity`, each 1 to 3 per field
 (table in `analysis.py`). Conflicts get one extra point.
@@ -47,13 +48,17 @@ they share no words with their quotation.
 - The checks prove the quoted words exist. They cannot prove the AI understood them.
 - The rule engine reads English only and matches known phrases, so it will miss some.
 - Conflict detection covers common cases (counts, dates, ruled-out features), not all.
-- Work is saved in one browser only. The server stores nothing.
+- Drafts and approved copies are saved in one browser only. The server stores name IDs, emails,
+  update choices and contact messages in `data/briefready.db`.
+- Change detection compares only what the English rules extract.
 - With AI on, the request text goes to the provider you chose.
 
 ## Test
 
     pip install -r requirements.txt pytest
     python -m pytest
+    node --test tests/*.test.js
+    python accuracy.py
 
 ## Host online
 
@@ -62,5 +67,5 @@ Any Python host: install `requirements.txt`, start with
 environment variables. This serves the frontend too. A public copy lets visitors use your
 AI quota (there is only a per-address rate limit).
 
-To put the frontend on Netlify separately: set the backend URL in `frontend/config.js`
-and set `ALLOWED_ORIGINS` on the backend to the Netlify URL.
+A static host such as Netlify serves the frontend only: it runs the browser rules. Connecting it to
+a separately hosted backend is not set up.

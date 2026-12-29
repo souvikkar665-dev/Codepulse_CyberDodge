@@ -28,7 +28,7 @@
         const name = (form.elements.name.value || "").trim();
         const email = (form.elements.email.value || "").trim();
         const reason = form.elements.reason.value || "Collaboration";
-        const refId = "SYN-" + String(Math.floor(1000 + Math.random() * 9000));
+        let refId = "kept in this browser only, not sent";
 
         const submitBtn = form.querySelector('button[type="submit"]');
         if (submitBtn) {
@@ -36,7 +36,17 @@
           submitBtn.innerHTML = '<span>Logging inquiry</span><span class="btn__arrow">→</span>';
         }
 
-        setTimeout(() => {
+        const message = (form.elements.message.value || "").trim();
+        const send = app.post ? app.post("/api/contact", { name, email, reason, message }) : Promise.resolve(null);
+        send.then((res) => {
+          if (res && !res.ok) {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = '<span>Not sent. Try again</span><span class="btn__arrow">→</span>';
+            }
+            return;
+          }
+          if (res) refId = res.ref;
           form.hidden = true;
           if (confirmation) {
             const setField = (sel, val) => {
@@ -59,7 +69,7 @@
           if (app.modules.analyticsHooks) {
             app.modules.analyticsHooks.track("contact_submit", { reason, refId });
           }
-        }, 280);
+        });
       });
 
       const resetBtn = confirmation && confirmation.querySelector("[data-confirm-reset]");

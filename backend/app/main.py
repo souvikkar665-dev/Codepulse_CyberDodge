@@ -11,13 +11,18 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
 
-from . import __version__, analysis, llm, outputs
+from . import __version__, accounts, analysis, llm, outputs
 from .config import FRONTEND_DIR, MAX_BODY_BYTES, MAX_REQUEST_CHARS, get_settings, load_env_file
 from .schemas import (Analysis, AnalyzeRequest, BriefRequest, BriefResponse, CopilotRequest,
                       CopilotResponse, ReviewRequest)
 
 log = logging.getLogger("briefready")
+
+
+class ChatRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=500)
 
 
 class BodyLimit:
@@ -74,7 +79,7 @@ def create_app() -> FastAPI:
         response.headers["Referrer-Policy"] = "no-referrer"
         response.headers["X-Frame-Options"] = "DENY"
         if not request.url.path.startswith(("/docs", "/openapi")):
-            response.headers["Content-Security-Policy"] = "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'"
+            response.headers["Content-Security-Policy"] = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'"
         response.headers["Cache-Control"] = "no-store" if request.url.path.startswith("/api/") else "no-cache"
         return response
 
@@ -123,6 +128,23 @@ def create_app() -> FastAPI:
     def ask(body: CopilotRequest):
         checked = analysis.review(body.text, body.items, body.ai_issues)
         return outputs.copilot(settings, body.text, checked, body.question, body.use_ai)
+
+    @app.post("/api/chat")
+    def chat(body: ChatRequest):
+        if not settings.ai_enabled:
+            return JSONResponse({"detail": "AI is not configured."}, status_code=503)
+        try:
+            return {"answer": llm.guide(settings, body.question)}
+        except llm.AIError as exc:
+            return JSONResponse({"detail": str(exc)}, status_code=503)
+
+    @app.post("/api/account")
+    def account(body: accounts.AccountRequest):
+        return accounts.account(body)
+
+    @app.post("/api/contact")
+    def contact(body: accounts.ContactRequest):
+        return accounts.contact(body)
 
     if FRONTEND_DIR.is_dir():
         app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

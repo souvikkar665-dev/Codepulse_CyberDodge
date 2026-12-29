@@ -1,0 +1,149 @@
+[
+ {
+  "reviewed": false,
+  "text": "We need a website with a contact form and a photo gallery.",
+  "expected": [
+   [
+    "deliverable",
+    "website"
+   ],
+   [
+    "feature",
+    "contact form"
+   ],
+   [
+    "feature",
+    "gallery"
+   ]
+  ]
+ },
+ {
+  "reviewed": false,
+  "text": "Build an Android app with user login. Budget is ₹80,000.",
+  "expected": [
+   [
+    "deliverable",
+    "android app"
+   ],
+   [
+    "feature",
+    "login"
+   ],
+   [
+    "budget",
+    "80,000"
+   ]
+  ]
+ },
+ {
+  "reviewed": false,
+  "text": "Please make a 6-page website and deliver it by 10 March 2027.",
+  "expected": [
+   [
+    "deliverable",
+    "website"
+   ],
+   [
+    "page_count",
+    "6-page"
+   ],
+   [
+    "deadline",
+    "10 March 2027"
+   ]
+  ]
+ },
+ {
+  "reviewed": false,
+  "text": "We want an online shop with payments. No blog.",
+  "expected": [
+   [
+    "deliverable",
+    "shop"
+   ],
+   [
+    "feature",
+    "payments"
+   ],
+   [
+    "feature",
+    "blog"
+   ]
+  ]
+ },
+ {
+  "reviewed": false,
+  "text": "Design a landing page using our brand colours. We will send the text.",
+  "expected": [
+   [
+    "deliverable",
+    "landing page"
+   ],
+   [
+    "design",
+    "brand colours"
+   ],
+   [
+    "content_ownership",
+    "send the text"
+   ]
+  ]
+ },
+ {
+  "reviewed": false,
+  "text": "Target delivery is 30 January 2027 for the booking site.",
+  "expected": [
+   [
+    "deadline",
+    "30 January 2027"
+   ],
+   [
+    "feature",
+    "booking"
+   ]
+  ]
+ },
+ {
+  "reviewed": false,
+  "text": "We already have hosting on Netlify and a domain name.",
+  "expected": [
+   [
+    "hosting",
+    "Netlify"
+   ]
+  ]
+ },
+ {
+  "reviewed": false,
+  "text": "Done when every page loads under 2 seconds on mobile.",
+  "expected": [
+   [
+    "acceptance",
+    "loads under 2 seconds"
+   ],
+   [
+    "feature",
+    "mobile"
+   ]
+  ]
+ },
+ {
+  "reviewed": false,
+  "text": "Make it modern and fast, something like our competitor.",
+  "expected": [
+   [
+    "design",
+    "modern"
+   ],
+   [
+    "quality",
+    "fast"
+   ]
+  ]
+ },
+ {
+  "reviewed": false,
+  "text": "Hi, can we talk next week about an idea?",
+  "expected": []
+ }
+]

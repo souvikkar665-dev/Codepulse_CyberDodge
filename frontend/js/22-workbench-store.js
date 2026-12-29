@@ -6,7 +6,9 @@
   const app = (win.Synthopsis = win.Synthopsis || {});
   app.modules = app.modules || {};
 
-  const STORAGE_KEY = "synthopsis_briefready_state_v1";
+  // One saved workspace per name ID
+  const storageKey = () =>
+    "synthopsis_briefready_state_v1" + (app.gate ? "::" + app.gate.userKey() : "");
 
   const SAMPLES = {
     vague: {
@@ -78,7 +80,7 @@
         analysisDate: wb.analysisDate,
         draftVersion: wb.draftVersion
       };
-      win.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      win.localStorage.setItem(storageKey(), JSON.stringify(payload));
     } catch (e) {
       /* localStorage unavailable in private mode */
     }
@@ -86,7 +88,7 @@
 
   function load() {
     try {
-      const raw = win.localStorage.getItem(STORAGE_KEY);
+      const raw = win.localStorage.getItem(storageKey());
       if (!raw) return;
       const d = JSON.parse(raw);
       if (d && typeof d === "object") {

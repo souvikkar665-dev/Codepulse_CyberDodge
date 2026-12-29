@@ -11,6 +11,6 @@
 | Signals expand & mode | `Open signal` / mode buttons | `09-signals-controller.js`, `10-signal-readout.js` | Opens layer 2, swaps SVG waveform path & live metrics |
 | Archive filter | `All` / `Research` / `Prototype` / `Outcome` | `11-archive-filter.js` | Filters editorial wall, updates count, shows empty state if 0 |
 | Archive modal overlay | `Inspect plate` / Prev / Next / `Esc` | `12-archive-modal.js` | Wide clipped overlay with keyboard arrows & focus return |
-| Contact form validation | Blur / Input / Submit | `13-contact-form.js`, `14-form-validation.js` | Inline errors beside fields; replaces form with confirmation panel |
+| Contact form validation | Blur / Input / Submit | `13-contact-form.js`, `14-form-validation.js` | Inline errors beside fields; replaces form with confirmation panel; stored on the server when it runs |
 | Calm motion toggle | `Motion: Full` button | `16-motion-preferences.js` | Persists preference in `localStorage`, disables transforms/loops |
 | Section shortcuts | Keys `1`–`5` | `18-keyboard-controls.js` | Jumps directly to matching section (ignored inside form inputs) |

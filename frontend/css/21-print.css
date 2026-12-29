@@ -39,3 +39,10 @@
     opacity: 1 !important;
   }
 }
+
+#print-sheet { display: none; }
+@media print {
+  body.is-printing-report { height: auto !important; overflow: visible !important; }
+  body.is-printing-report > :not(#print-sheet) { display: none !important; }
+  body.is-printing-report #print-sheet { display: block; overflow-wrap: anywhere; }
+}

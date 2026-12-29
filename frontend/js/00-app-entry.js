@@ -77,9 +77,12 @@
     }
   }
 
+  // On the main page, wait until a name ID has signed in
+  const start = () => (app.gate ? app.gate.ready.then(init) : init());
+
   if (doc.readyState === "loading") {
-    doc.addEventListener("DOMContentLoaded", init);
+    doc.addEventListener("DOMContentLoaded", start);
   } else {
-    init();
+    start();
   }
 })(window, document);

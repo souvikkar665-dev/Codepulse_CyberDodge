@@ -11,7 +11,8 @@
       const loader = app.dom.loader;
       if (!loader || loader.classList.contains("system-loader--inline")) return;
 
-      if (app.state.reducedMotion || (win.location.hash && win.location.hash.length > 1)) {
+      // The opening transition already covers start-up
+      if ((app.gate && app.gate.cinematic) || app.state.reducedMotion || (win.location.hash && win.location.hash.length > 1)) {
         loader.classList.add("is-done");
         loader.setAttribute("aria-hidden", "true");
         loader.hidden = true;
