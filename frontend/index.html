@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BriefReady</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>BriefReady</h1>
+  <p>Paste one client request. AI may suggest, checks verify, you decide.</p>
+
+  <textarea id="text" rows="7" maxlength="8000" placeholder="Example: Build a modern website quickly."></textarea>
+  <p id="aiRow" hidden>
+    <label><input type="checkbox" id="useAi" checked> Use AI. The request text is sent to <b id="aiHost"></b>.</label>
+  </p>
+  <p>
+    <button id="analyze">Analyze</button>
+    <button id="clear">Clear</button>
+    <span id="mode"></span>
+  </p>
+  <p id="msg" role="status"></p>
+
+  <div id="results" hidden>
+    <h2>Readiness</h2>
+    <div id="readiness"></div>
+
+    <h2>Original request</h2>
+    <pre id="original"></pre>
+
+    <h2>Requirements</h2>
+    <div id="items"></div>
+
+    <h2>Conflicts and flags</h2>
+    <div id="issues"></div>
+
+    <h2>Questions for the client (ranked)</h2>
+    <ol id="questions"></ol>
+
+    <h2>Scope Copilot</h2>
+    <p>
+      <input id="ask" maxlength="500" placeholder="What is unclear? What should I ask next?">
+      <button id="askBtn">Ask</button>
+    </p>
+    <pre id="answer"></pre>
+
+    <h2>Traceability</h2>
+    <div class="scroll"><table id="trace"></table></div>
+
+    <h2>Brief</h2>
+    <p><input id="title" maxlength="120" placeholder="Project title"></p>
+    <p>
+      <button id="makeBrief">Create / refresh brief</button>
+      <button id="copyBrief">Copy brief</button>
+      <button id="copyQuestions">Copy client message</button>
+      <button id="download">Download .md</button>
+      <button id="share" hidden>Share</button>
+    </p>
+    <textarea id="brief" rows="16" placeholder="Create the brief, then edit it here."></textarea>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
