@@ -1,30 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 96" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <!-- Abstract monoline glyphs: HUMAN / EXPRESSION / INTEGRATION -->
-  <!-- Glyph 1: Human -->
-  <g transform="translate(14,8)">
-    <ellipse cx="30" cy="36" rx="16" ry="11"/>
-    <path d="M30 8v54M14 20h32M18 52h24"/>
-    <path d="M8 28c4-12 12-18 22-18s18 6 22 18"/>
-    <path d="M10 48c4 10 12 18 20 18s16-8 20-18"/>
-    <circle cx="30" cy="36" r="4"/>
-    <path d="M14 36H4M46 36h10M30 62v10"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 96" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- Abstract monoline glyphs matching reference red panel: HUMAN / EXPRESSION / INTEGRATION -->
+  <g transform="translate(18,8)">
+    <path d="M28 8v64"/>
+    <ellipse cx="28" cy="34" rx="15" ry="11"/>
+    <path d="M14 20h28M16 52h24"/>
+    <path d="M6 28c4-12 12-18 22-18s18 6 22 18"/>
+    <path d="M9 49c4 10 11 17 19 17s15-7 19-17"/>
+    <circle cx="28" cy="34" r="3.5"/>
+    <path d="M13 34H2M43 34h11M22 72h12"/>
   </g>
-  <!-- Glyph 2: Expression -->
-  <g transform="translate(106,8)">
-    <path d="M8 20h38M8 32h22M20 44h28M6 60c14 0 24-6 30-16M36 16v28"/>
-    <path d="M18 12v24c0 8 8 14 18 14s18-6 18-14"/>
-    <rect x="10" y="24" width="12" height="10" rx="2"/>
-    <path d="M46 32h12v14"/>
-    <circle cx="52" cy="54" r="3"/>
-    <path d="M14 68c16 4 32-2 42-14"/>
+  <g transform="translate(116,8)">
+    <path d="M8 20h38M8 32h22M20 44h28"/>
+    <path d="M18 11v25c0 8 8 14 18 14s18-6 18-14"/>
+    <path d="M6 61c14 0 24-6 30-16"/>
+    <rect x="9" y="24" width="12" height="10" rx="2"/>
+    <path d="M44 32h14v15"/>
+    <circle cx="51" cy="55" r="3"/>
+    <path d="M14 68c17 4 33-2 43-14"/>
   </g>
-  <!-- Glyph 3: Integration -->
-  <g transform="translate(194,8)">
-    <path d="M6 16h28v16H12v16h34V22h16v42"/>
-    <path d="M22 8v52M6 48h16M38 36h22"/>
-    <path d="M14 64c8-8 18-12 30-12s20 4 24 14"/>
-    <path d="M50 12h12v16"/>
+  <g transform="translate(212,8)">
+    <path d="M6 15h28v16H12v16h34V21h16v44"/>
+    <path d="M22 8v54M6 47h16M38 35h24"/>
+    <path d="M13 65c9-8 19-12 31-12s20 4 24 14"/>
+    <path d="M50 11h12v16"/>
     <rect x="44" y="42" width="12" height="10"/>
-    <circle cx="14" cy="24" r="3"/>
+    <circle cx="14" cy="23" r="3"/>
   </g>
 </svg>

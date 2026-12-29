@@ -1,4 +1,4 @@
-/* 07-hero-origin.css — Section 01 / Origin hero micro-layout matching reference composition */
+/* 07-hero-origin.css — Section 01 / Origin hero (outside workbench — editorial introduction) */
 
 .origin-hero {
   position: relative;
@@ -31,7 +31,8 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   border-bottom: var(--rule-primary);
-  min-height: 92px;
+  height: 98px;
+  overflow: hidden;
 }
 
 .origin-specimen-slot--left {
@@ -39,16 +40,17 @@
   border-right: var(--rule-primary);
   overflow: hidden;
   position: relative;
-  background-color: var(--color-paper-light);
+  background-color: var(--color-paper-bright);
+  height: 100%;
 }
 
 .origin-specimen-slot--left img {
   width: 100%;
   height: 100%;
-  min-height: 92px;
-  max-height: 112px;
+  display: block;
   object-fit: cover;
-  object-position: center;
+  object-position: left center;
+  transform: scale(1.06);
 }
 
 .origin-specimen-caption--left {
@@ -72,10 +74,10 @@
 .origin-specimen-caption--right {
   grid-column: 10 / 11;
   border-right: var(--rule-primary);
-  padding: var(--space-2) var(--space-2);
+  padding: var(--space-2);
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: space-between;
   align-items: flex-end;
   text-align: right;
 }
@@ -85,49 +87,50 @@
   overflow: hidden;
   position: relative;
   background-color: var(--color-void);
+  height: 100%;
 }
 
 .origin-specimen-slot--right img {
   width: 100%;
   height: 100%;
-  min-height: 92px;
-  max-height: 112px;
+  display: block;
   object-fit: cover;
-  object-position: center;
+  object-position: center 44%;
+  transform: scale(1.06);
 }
 
-/* Row 2: Central hero wordmark chamber */
+/* Row 2: Central hero wordmark chamber — tuned so complete deck + Signal Red CTA fit above 1440x900 fold */
 .origin-wordmark-row {
   grid-column: 1 / -1;
   position: relative;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   border-bottom: var(--rule-primary);
-  min-height: clamp(230px, 34vw, 390px);
+  min-height: clamp(200px, 26vw, 296px);
 }
 
-/* Faint construction lines crossing behind the wordmark */
+/* Faint architectural construction rails crossing behind wordmark */
 .origin-wordmark-row::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, transparent calc(25% - 0.5px), rgba(139, 139, 134, 0.25) 25%, transparent calc(25% + 0.5px)),
-    linear-gradient(to right, transparent calc(50% - 0.5px), rgba(139, 139, 134, 0.25) 50%, transparent calc(50% + 0.5px)),
-    linear-gradient(to right, transparent calc(75% - 0.5px), rgba(139, 139, 134, 0.25) 75%, transparent calc(75% + 0.5px)),
-    linear-gradient(to bottom, transparent calc(50% - 0.5px), rgba(139, 139, 134, 0.2) 50%, transparent calc(50% + 0.5px));
+    linear-gradient(to right, transparent calc(25% - 0.5px), rgba(132, 132, 126, 0.28) 25%, transparent calc(25% + 0.5px)),
+    linear-gradient(to right, transparent calc(50% - 0.5px), rgba(132, 132, 126, 0.28) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(to right, transparent calc(75% - 0.5px), rgba(132, 132, 126, 0.28) 75%, transparent calc(75% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(50% - 0.5px), rgba(132, 132, 126, 0.2) 50%, transparent calc(50% + 0.5px));
 }
 
-/* Protruding concentric registration target box (upper left of wordmark chamber) */
+/* Concentric registration target badge seated cleanly on upper-left inner corner */
 .origin-target-badge {
   position: absolute;
   top: 0;
-  left: -46px;
-  width: 46px;
-  height: 46px;
-  border: var(--rule-primary);
-  border-right: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border-right: var(--rule-primary);
+  border-bottom: var(--rule-primary);
   background-color: var(--color-paper-light);
   display: grid;
   place-items: center;
@@ -136,8 +139,8 @@
 
 .origin-target-badge::before {
   content: "";
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   border: 1px solid var(--color-grid-gray);
   border-radius: 50%;
 }
@@ -145,41 +148,39 @@
 .origin-target-badge::after {
   content: "";
   position: absolute;
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border: 1px solid var(--color-grid-gray);
   border-radius: 50%;
 }
 
-/* Protruding right vertical rail + pixel mosaic block (mirrors reference right frame) */
+/* Right vertical technical rail integrated flush inside the chamber */
 .origin-edge-rail {
   position: absolute;
-  top: -36px;
-  right: -46px;
+  top: 0;
+  right: 0;
   bottom: 0;
-  width: 46px;
-  border: var(--rule-primary);
-  border-left: 0;
+  width: 40px;
+  border-left: var(--rule-primary);
   background-color: var(--color-paper-light);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  padding-block: 0;
   z-index: 3;
 }
 
 .origin-edge-rail__notch {
   width: 100%;
-  height: 36px;
+  height: 40px;
   border-bottom: var(--rule-primary);
   display: grid;
   place-items: center;
 }
 
 .origin-edge-rail__notch svg {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   stroke: var(--color-grid-gray);
   fill: none;
 }
@@ -196,7 +197,7 @@
 
 .origin-edge-rail__mosaic {
   width: 100%;
-  height: 60px;
+  height: 52px;
   border-top: var(--rule-primary);
   background-color: var(--color-paper);
   display: grid;
@@ -211,14 +212,14 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(24px, 4vw, 48px) clamp(16px, 3vw, 40px);
+  padding: clamp(20px, 2.8vw, 36px) clamp(24px, 5vw, 72px);
 }
 
 .origin-wordmark-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: clamp(16px, 2.5vw, 32px);
+  margin-bottom: clamp(12px, 1.8vw, 20px);
 }
 
 .origin-wordmark-meta__left {
@@ -238,6 +239,7 @@
 .origin-wordmark-svg {
   width: 100%;
   height: auto;
+  display: block;
   overflow: visible;
 }
 
@@ -247,25 +249,25 @@
               opacity var(--dur-slow) var(--ease-cut);
 }
 
-/* Wordmark 3-state choreography (readable even without JS because base is settled) */
+/* Three-state wordmark assembly choreography (always settled & readable without JS) */
 .hero-is-fragment .wm-glyph:nth-child(odd) {
   transform: translateY(-10px);
-  opacity: 0.28;
+  opacity: 0.24;
 }
 
 .hero-is-fragment .wm-glyph:nth-child(even) {
   transform: translateY(10px);
-  opacity: 0.28;
+  opacity: 0.24;
 }
 
 .hero-is-resolving .wm-glyph:nth-child(odd) {
   transform: translateY(-2px);
-  opacity: 0.85;
+  opacity: 0.86;
 }
 
 .hero-is-resolving .wm-glyph:nth-child(even) {
   transform: translateY(2px);
-  opacity: 0.85;
+  opacity: 0.86;
 }
 
 .hero-is-settled .wm-glyph {
@@ -277,10 +279,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: clamp(12px, 2vw, 24px);
+  gap: var(--space-3);
+  margin-top: clamp(12px, 1.6vw, 20px);
 }
 
-/* Row 3: Lower split deck — statement left, single clipped Signal Red action block right */
+/* Row 3: Lower split deck — editorial framing left, workbench map center, ONE Signal Red CTA right */
 .origin-deck-row {
   grid-column: 1 / -1;
   display: grid;
@@ -291,21 +294,30 @@
 .origin-statement-module {
   grid-column: 1 / 7;
   border-right: var(--rule-primary);
-  padding: clamp(20px, 3vw, 40px);
+  padding: clamp(20px, 2.4vw, 32px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
 .origin-statement-module__title {
-  font-family: var(--font-interface);
-  font-size: clamp(1.3rem, 2.3vw, 1.95rem);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.18;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.35vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
   color: var(--color-void);
   max-width: 24ch;
+  text-wrap: balance;
+}
+
+.origin-statement-module__lead {
+  font-family: var(--font-interface);
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+  max-width: 48ch;
 }
 
 .origin-statement-module__sub {
@@ -314,6 +326,8 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: var(--rule-faint);
 }
 
 .origin-middle-spacer {
@@ -324,17 +338,39 @@
 }
 
 .origin-middle-spacer__cell {
-  padding: var(--space-3);
+  padding: var(--space-3) var(--space-4);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: var(--space-2);
 }
 
 .origin-middle-spacer__cell:first-child {
   border-bottom: var(--rule-primary);
 }
 
-/* Single high-saturation Signal Red clipped panel — exact reference interruption */
+.origin-flow-map {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.origin-flow-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-void);
+}
+
+.origin-flow-item span:last-child {
+  color: var(--color-ink-subtle);
+}
+
+/* Single high-saturation Signal Red clipped panel — ONLY major red anchor in Origin viewport */
 .origin-signal-module {
   grid-column: 10 / 13;
   display: flex;
@@ -347,8 +383,8 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-3) var(--space-4);
+  gap: var(--space-2);
+  padding: var(--space-3);
   background-color: var(--color-signal-red-vivid);
   color: var(--color-white);
   clip-path: polygon(
@@ -358,9 +394,9 @@
     calc(100% - var(--clip-corner-md)) 100%,
     0 100%
   );
-  min-height: 154px;
-  transition: background-color var(--dur-fast) var(--ease-cut),
-              transform var(--dur-fast) var(--ease-mechanical);
+  flex: 1;
+  min-height: 148px;
+  transition: background-color var(--dur-fast) var(--ease-cut);
 }
 
 .origin-red-panel:hover {
@@ -374,12 +410,8 @@
 .origin-red-panel__glyphs {
   width: 100%;
   height: auto;
-  max-height: 82px;
-  stroke: var(--color-white);
-  fill: none;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  max-height: 84px;
+  display: block;
 }
 
 .origin-red-panel__cta {
@@ -388,11 +420,19 @@
   justify-content: space-between;
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
   padding-top: var(--space-2);
   border-top: 1px solid rgba(255, 255, 255, 0.36);
+}
+
+.origin-red-panel__cta span:last-child {
+  transition: transform var(--dur-fast) var(--ease-mechanical);
+}
+
+.origin-red-panel:hover .origin-red-panel__cta span:last-child {
+  transform: translateX(4px);
 }
 
 .origin-signal-module__caption {
@@ -400,19 +440,19 @@
   border-top: var(--rule-primary);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
   color: var(--color-void);
   text-align: center;
 }
 
-/* Row 4: Lower archival foundation strip (pixel motif + graph patch + ancient cave paintings) */
+/* Row 4: Lower archival foundation strip (pixel motif + graph patch + ancient cave rubbing) */
 .origin-base-row {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  min-height: 148px;
+  min-height: 156px;
 }
 
 .origin-base-row__gridcorner {
@@ -432,15 +472,16 @@
 }
 
 .origin-base-row__pixel svg {
-  width: 68px;
-  height: 68px;
+  width: 64px;
+  height: 64px;
   fill: var(--color-grid-gray);
+  display: block;
 }
 
 .origin-base-row__caption {
   grid-column: 4 / 7;
   border-right: var(--rule-primary);
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-3);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -457,15 +498,15 @@
 .origin-base-row__plate img {
   width: 100%;
   height: 100%;
-  min-height: 148px;
-  max-height: 184px;
+  min-height: 156px;
+  display: block;
   object-fit: cover;
-  object-position: center;
+  object-position: center 48%;
 }
 
 .origin-base-row__index {
   grid-column: 10 / 13;
-  padding: var(--space-3);
+  padding: var(--space-3) var(--space-4);
   display: flex;
   flex-direction: column;
   justify-content: space-between;

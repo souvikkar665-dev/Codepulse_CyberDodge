@@ -3,15 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Synthopsis — Cognitive Interface System</title>
-  <meta name="description" content="Synthopsis is an experimental cognitive-technology laboratory exploring human thought, visual language and writing as a living interface system.">
+  <title>Synthopsis — BriefReady Cognitive Scope Workbench</title>
+  <meta name="description" content="Synthopsis turns one informal client request into an evidence-linked, editable scope draft. AI proposes, deterministic checks verify, humans decide.">
 
-  <!-- Non-blocking typography enhancement with system fallbacks in css/02-fonts.css -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-
-  <!-- Dependency-ordered stylesheets (00 -> 21) -->
+  <!-- CSP-safe local dependency-ordered stylesheets (00 -> 21) -->
   <link rel="stylesheet" href="css/00-reset.css">
   <link rel="stylesheet" href="css/01-tokens.css">
   <link rel="stylesheet" href="css/02-fonts.css">
@@ -40,14 +35,14 @@
 
   <noscript>
     <div class="motion-fallback">
-      JavaScript is disabled — Synthopsis is displayed in static archival reading mode. All five sections remain legible below.
+      JavaScript is disabled — Synthopsis is displayed in static archival reading mode. Enable JavaScript to run the BriefReady workbench across Sections 02–04.
     </div>
   </noscript>
 
   <!-- Brief non-blocking "assembling system" progress rail -->
   <div id="system-loader" class="system-loader" role="status" aria-live="polite" aria-label="Assembling Synthopsis interface">
     <div class="system-loader__top">
-      <span>SYNTHOPSIS / FRONT-END SYSTEM</span>
+      <span>SYNTHOPSIS / BRIEFREADY WORKBENCH</span>
       <span data-loader-status>INITIALIZING</span>
     </div>
     <div class="system-loader__center">
@@ -58,7 +53,7 @@
       <span class="system-loader__pct" data-loader-pct>000%</span>
     </div>
     <div class="system-loader__bottom">
-      <span>COGNITIVE INTERFACE / 01–05</span>
+      <span>FIVE-SECTION ARCHITECTURE / 01–05</span>
       <span>EDITION 2026</span>
     </div>
   </div>
@@ -68,26 +63,15 @@
 
   <!-- Continuous background architectural grid rails -->
   <div class="grid-rails" aria-hidden="true">
-    <div class="grid-rails__line"></div>
-    <div class="grid-rails__line"></div>
-    <div class="grid-rails__line"></div>
-    <div class="grid-rails__line"></div>
-    <div class="grid-rails__line"></div>
-    <div class="grid-rails__line"></div>
-    <div class="grid-rails__line"></div>
-    <div class="grid-rails__line"></div>
-    <div class="grid-rails__line"></div>
-    <div class="grid-rails__line"></div>
-    <div class="grid-rails__line"></div>
-    <div class="grid-rails__line"></div>
+    <div class="grid-rails__line"></div><div class="grid-rails__line"></div><div class="grid-rails__line"></div><div class="grid-rails__line"></div>
+    <div class="grid-rails__line"></div><div class="grid-rails__line"></div><div class="grid-rails__line"></div><div class="grid-rails__line"></div>
+    <div class="grid-rails__line"></div><div class="grid-rails__line"></div><div class="grid-rails__line"></div><div class="grid-rails__line"></div>
   </div>
 
-  <!-- Vertical fixed progress rail -->
+  <!-- Fixed right-edge vertical reading progress rail -->
   <aside id="progress-rail" class="progress-rail" aria-label="Section reading progress">
     <span class="progress-rail__label" data-progress-label>01 / 05</span>
-    <div class="progress-rail__track" aria-hidden="true">
-      <div class="progress-rail__fill" data-progress-fill></div>
-    </div>
+    <div class="progress-rail__track" aria-hidden="true"><div class="progress-rail__fill" data-progress-fill></div></div>
     <div class="progress-rail__steps">
       <button type="button" class="progress-rail__step is-active" data-progress-step="origin" aria-label="Jump to 01 Origin"></button>
       <button type="button" class="progress-rail__step" data-progress-step="cognition" aria-label="Jump to 02 Cognition"></button>
@@ -101,55 +85,29 @@
     <!-- Shallow top utility strip mirroring reference drafting header -->
     <div class="utility-strip" role="banner">
       <a href="#origin" class="utility-strip__brand" aria-label="Synthopsis home">
-        <svg viewBox="0 0 248 56" width="80" height="18" aria-hidden="true">
-          <path d="M10 12h36v10H14c-2 0-3 1-3 2s1 2 3 2h22c6 0 10 4 10 10v4c0 6-4 10-10 10H0V40h32c2 0 3-1 3-2s-1-2-3-2H10C4 36 0 32 0 26v-4c0-6 4-10 10-10z"/>
-          <path d="M58 12h11v20c0 4 2 6 6 6h14V12h11v34c0 6-4 10-10 10H70V47h17c2 0 2-1 2-3v-1H72c-8 0-14-6-14-14V12z"/>
-          <path d="M112 12h30c8 0 14 6 14 14v24h-11V28c0-4-2-6-6-6h-16v28h-11V12z"/>
-          <path d="M174 0h11v12h18v10h-18v14c0 3 2 4 5 4h13v10h-16c-8 0-13-5-13-13V0z"/>
-          <path d="M214 0h11v12h11c7 0 12 5 12 12v26h-11V26c0-3-2-4-5-4h-7v28h-11V0z"/>
-        </svg>
+        <img src="assets/logos/synthopsis-mark.svg" alt="" width="79" height="18">
       </a>
-
       <div class="utility-strip__meta">
         <span>FINAL</span>
         <span>PROJECT</span>
         <span class="utility-strip__sep">/</span>
-        <span class="utility-strip__optional">COGNITIVE</span>
+        <span class="utility-strip__optional">BRIEFREADY</span>
         <span>LAB</span>
         <span>2026</span>
       </div>
-
       <div class="utility-strip__brand utility-strip__brand--right">
         <span class="drafting-ticks" aria-hidden="true"><i></i><i></i></span>
-        <svg viewBox="0 0 248 56" width="80" height="18" aria-hidden="true">
-          <path d="M10 12h36v10H14c-2 0-3 1-3 2s1 2 3 2h22c6 0 10 4 10 10v4c0 6-4 10-10 10H0V40h32c2 0 3-1 3-2s-1-2-3-2H10C4 36 0 32 0 26v-4c0-6 4-10 10-10z"/>
-          <path d="M58 12h11v20c0 4 2 6 6 6h14V12h11v34c0 6-4 10-10 10H70V47h17c2 0 2-1 2-3v-1H72c-8 0-14-6-14-14V12z"/>
-          <path d="M112 12h30c8 0 14 6 14 14v24h-11V28c0-4-2-6-6-6h-16v28h-11V12z"/>
-          <path d="M174 0h11v12h18v10h-18v14c0 3 2 4 5 4h13v10h-16c-8 0-13-5-13-13V0z"/>
-          <path d="M214 0h11v12h11c7 0 12 5 12 12v26h-11V26c0-3-2-4-5-4h-7v28h-11V0z"/>
-        </svg>
+        <img src="assets/logos/synthopsis-mark.svg" alt="" width="79" height="18">
       </div>
     </div>
 
-    <!-- Levitating rectangular capsule navigation bar -->
+    <!-- Levitating rectangular capsule navigation bar — exactly five sections -->
     <nav id="floating-nav" class="floating-nav" aria-label="Primary sections">
       <div class="floating-nav__bar">
         <a href="#origin" class="floating-nav__brand" aria-label="Synthopsis — jump to Origin">
-          <svg class="floating-nav__wordmark" viewBox="0 0 1210 220" width="96" height="16" aria-hidden="true">
-            <path d="M26 74h86v26H32c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26H0v-26h80c4 0 6-2 6-5s-2-5-6-5H26C10 136 0 126 0 110v-10c0-16 10-26 26-26z"/>
-            <path d="M132 74h28v54c0 10 6 16 16 16h38V74h28v104c0 22-14 34-36 34h-56v-26h50c10 0 14-4 14-12v-4h-42c-24 0-40-16-40-40V74z"/>
-            <path d="M262 74h76c22 0 36 14 36 36v62h-28v-58c0-10-6-14-16-14h-40v72h-28V74z"/>
-            <path d="M406 18h28v56h50v26h-50v36c0 8 4 12 12 12h34v24h-40c-22 0-34-12-34-34v-38h-16V74h16V18z"/>
-            <path d="M506 18h28v56h46c22 0 36 14 36 36v62h-28v-58c0-10-6-14-16-14h-38v72h-28V18z"/>
-            <path fill-rule="evenodd" d="M668 74h60c22 0 36 14 36 36v26c0 22-14 36-36 36h-60c-22 0-36-14-36-36v-26c0-22 14-36 36-36zm6 26c-8 0-14 6-14 14v18c0 8 6 14 14 14h48c8 0 14-6 14-14v-18c0-8-6-14-14-14h-48z"/>
-            <path fill-rule="evenodd" d="M782 74h78c22 0 36 14 36 36v26c0 22-14 36-36 36h-50v40h-28V74zm28 26v46h44c8 0 14-6 14-14v-18c0-8-6-14-14-14h-44z"/>
-            <path d="M942 74h86v26h-80c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26h-88v-26h80c4 0 6-2 6-5s-2-5-6-5h-54c-16 0-26-10-26-26v-10c0-16 10-26 26-26z"/>
-            <path d="M1048 22h28v26h-28V22zm0 52h28v98h-28V74z"/>
-            <path d="M1120 74h86v26h-80c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26h-88v-26h80c4 0 6-2 6-5s-2-5-6-5h-54c-16 0-26-10-26-26v-10c0-16 10-26 26-26z"/>
-          </svg>
+          <img class="floating-nav__wordmark" src="assets/logos/synthopsis-wordmark.svg" alt="" width="88" height="16">
         </a>
 
-        <!-- Exactly five navigation labels on desktop -->
         <ul class="floating-nav__links">
           <li><a href="#origin" class="floating-nav__link is-active" data-nav-target="origin"><span class="floating-nav__idx">01</span>Origin</a></li>
           <li><a href="#cognition" class="floating-nav__link" data-nav-target="cognition"><span class="floating-nav__idx">02</span>Cognition</a></li>
@@ -158,17 +116,14 @@
           <li><a href="#contact" class="floating-nav__link" data-nav-target="contact"><span class="floating-nav__idx">05</span>Contact</a></li>
         </ul>
 
-        <!-- Mobile current section readout -->
         <div class="floating-nav__current" aria-live="polite">
-          <b data-nav-current-num>01</b>
-          <span>/</span>
-          <span data-nav-current-label>ORIGIN</span>
+          <b data-nav-current-num>01</b><span>/</span><span data-nav-current-label>ORIGIN</span>
         </div>
 
         <div class="floating-nav__actions">
-          <a href="#contact" class="floating-nav__signal">
+          <a href="#cognition" class="floating-nav__signal">
             <span class="floating-nav__signal-dot" aria-hidden="true"></span>
-            <span class="floating-nav__signal-text">System / Active</span>
+            <span class="floating-nav__signal-text">Workbench / 02–04</span>
           </a>
         </div>
 
@@ -187,9 +142,9 @@
       </div>
       <ul class="mobile-menu__list">
         <li class="mobile-menu__item"><a href="#origin" class="mobile-menu__link is-active" data-menu-target="origin"><span>Origin</span><span class="mobile-menu__num">01</span></a></li>
-        <li class="mobile-menu__item"><a href="#cognition" class="mobile-menu__link" data-menu-target="cognition"><span>Cognition</span><span class="mobile-menu__num">02</span></a></li>
-        <li class="mobile-menu__item"><a href="#signals" class="mobile-menu__link" data-menu-target="signals"><span>Signals</span><span class="mobile-menu__num">03</span></a></li>
-        <li class="mobile-menu__item"><a href="#archive" class="mobile-menu__link" data-menu-target="archive"><span>Archive</span><span class="mobile-menu__num">04</span></a></li>
+        <li class="mobile-menu__item"><a href="#cognition" class="mobile-menu__link" data-menu-target="cognition"><span>Cognition</span><span class="mobile-menu__num">02 · WB</span></a></li>
+        <li class="mobile-menu__item"><a href="#signals" class="mobile-menu__link" data-menu-target="signals"><span>Signals</span><span class="mobile-menu__num">03 · WB</span></a></li>
+        <li class="mobile-menu__item"><a href="#archive" class="mobile-menu__link" data-menu-target="archive"><span>Archive</span><span class="mobile-menu__num">04 · WB</span></a></li>
         <li class="mobile-menu__item"><a href="#contact" class="mobile-menu__link" data-menu-target="contact"><span>Contact us</span><span class="mobile-menu__num">05</span></a></li>
       </ul>
       <div class="mobile-menu__footer">
@@ -200,14 +155,14 @@
 
     <main id="main-content" class="site-main">
       <!-- ================================================================ -->
-      <!-- SECTION 01 / ORIGIN — The Home Section                           -->
+      <!-- SECTION 01 / ORIGIN — Editorial Entry (OUTSIDE Workbench)        -->
       <!-- ================================================================ -->
       <section id="origin" class="origin-hero lab-section is-active" data-section-id="origin" aria-label="01 Origin">
         <div class="origin-hero__frame">
           <div class="origin-matrix">
             <!-- Row 1: Cropped archival specimen strip mirroring top edge of reference -->
             <div class="origin-specimen-row">
-              <div class="origin-specimen-slot--left specimen-frame" data-parallax="0.02">
+              <div class="origin-specimen-slot--left specimen-frame">
                 <img src="assets/images/origin/human-neuron.jpg" alt="High-contrast dendritic human neuron archival ink specimen" class="specimen-img" width="640" height="360">
               </div>
               <div class="origin-specimen-caption--left">
@@ -215,19 +170,19 @@
                 <span class="type-label type-label--void">Human Neuron</span>
               </div>
               <div class="origin-specimen-caption--mid">
-                <span class="type-coords">GRID / 12-COL · R0</span>
-                <span class="type-label">Archive Plate 01–06</span>
+                <span class="type-coords">WORKBENCH / 02 → 04</span>
+                <span class="type-label">BriefReady Scope System</span>
               </div>
               <div class="origin-specimen-caption--right">
                 <span class="type-label type-label--void">Monolith</span>
                 <span class="type-coords">Study 02</span>
               </div>
-              <div class="origin-specimen-slot--right specimen-frame" data-parallax="-0.02">
+              <div class="origin-specimen-slot--right specimen-frame">
                 <img src="assets/images/origin/space-monolith.jpg" alt="High-contrast black monolith standing on a rocky lunar horizon" class="specimen-img--dark" width="640" height="360">
               </div>
             </div>
 
-            <!-- Row 2: Central oversized wordmark chamber with registration target & side rail -->
+            <!-- Row 2: Central oversized sculpted wordmark chamber -->
             <div class="origin-wordmark-row">
               <div class="origin-target-badge" aria-hidden="true"></div>
               <div class="origin-edge-rail" aria-hidden="true">
@@ -236,7 +191,7 @@
                 </div>
                 <span class="origin-edge-rail__code">SYN / 01-2026</span>
                 <div class="origin-edge-rail__mosaic">
-                  <svg viewBox="0 0 40 48" width="32" height="38" fill="#5e5e59">
+                  <svg viewBox="0 0 40 48" width="28" height="34" fill="#5e5e59">
                     <rect x="0" y="0" width="8" height="8"/><rect x="16" y="0" width="8" height="8"/><rect x="32" y="0" width="8" height="8"/>
                     <rect x="8" y="8" width="8" height="8"/><rect x="24" y="8" width="8" height="8"/>
                     <rect x="0" y="16" width="16" height="8"/><rect x="24" y="16" width="16" height="8"/>
@@ -250,92 +205,71 @@
               <div class="origin-wordmark-stage">
                 <div class="origin-wordmark-meta">
                   <div class="origin-wordmark-meta__left">
-                    <svg class="origin-star" viewBox="0 0 24 24" aria-hidden="true">
-                      <line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/>
-                      <line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/>
-                    </svg>
-                    <span class="type-label type-label--void">Synthetic + Opsis</span>
+                    <img class="origin-star" src="assets/icons/signal-star.svg" alt="" width="18" height="18">
+                    <span class="type-label type-label--void">Synthetic + Opsis · BriefReady</span>
                   </div>
-                  <svg class="origin-star" viewBox="0 0 24 24" aria-hidden="true">
-                    <line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/>
-                    <line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/>
-                  </svg>
+                  <img class="origin-star" src="assets/icons/signal-star.svg" alt="" width="18" height="18">
                 </div>
 
-                <h1 class="sr-only">Synthopsis — The reinvention of human cognition through writing as a technology</h1>
-                <svg class="origin-wordmark-svg" viewBox="0 0 1210 220" role="img" aria-hidden="true">
-                  <path class="wm-glyph" d="M26 74h86v26H32c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26H0v-26h80c4 0 6-2 6-5s-2-5-6-5H26C10 136 0 126 0 110v-10c0-16 10-26 26-26z"/>
-                  <path class="wm-glyph" d="M132 74h28v54c0 10 6 16 16 16h38V74h28v104c0 22-14 34-36 34h-56v-26h50c10 0 14-4 14-12v-4h-42c-24 0-40-16-40-40V74z"/>
-                  <path class="wm-glyph" d="M262 74h76c22 0 36 14 36 36v62h-28v-58c0-10-6-14-16-14h-40v72h-28V74z"/>
-                  <path class="wm-glyph" d="M406 18h28v56h50v26h-50v36c0 8 4 12 12 12h34v24h-40c-22 0-34-12-34-34v-38h-16V74h16V18z"/>
-                  <path class="wm-glyph" d="M506 18h28v56h46c22 0 36 14 36 36v62h-28v-58c0-10-6-14-16-14h-38v72h-28V18z"/>
-                  <path class="wm-glyph" fill-rule="evenodd" d="M668 74h60c22 0 36 14 36 36v26c0 22-14 36-36 36h-60c-22 0-36-14-36-36v-26c0-22 14-36 36-36zm6 26c-8 0-14 6-14 14v18c0 8 6 14 14 14h48c8 0 14-6 14-14v-18c0-8-6-14-14-14h-48z"/>
-                  <path class="wm-glyph" fill-rule="evenodd" d="M782 74h78c22 0 36 14 36 36v26c0 22-14 36-36 36h-50v40h-28V74zm28 26v46h44c8 0 14-6 14-14v-18c0-8-6-14-14-14h-44z"/>
-                  <path class="wm-glyph" d="M942 74h86v26h-80c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26h-88v-26h80c4 0 6-2 6-5s-2-5-6-5h-54c-16 0-26-10-26-26v-10c0-16 10-26 26-26z"/>
-                  <path class="wm-glyph" d="M1048 22h28v26h-28V22zm0 52h28v98h-28V74z"/>
-                  <path class="wm-glyph" d="M1120 74h86v26h-80c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26h-88v-26h80c4 0 6-2 6-5s-2-5-6-5h-54c-16 0-26-10-26-26v-10c0-16 10-26 26-26z"/>
+                <h1 class="sr-only">Synthopsis — BriefReady project scope intelligence and requirement verification</h1>
+                <!-- Sculpted modular inline wordmark (3-state assembly choreography) -->
+                <svg class="origin-wordmark-svg" viewBox="0 0 1280 232" role="img" aria-hidden="true">
+                  <path class="wm-glyph" d="M26 70h74c14 0 22 8 22 18v8H42c-6 0-10 3-10 8s4 8 10 8h58c18 0 30 11 30 28v10c0 17-12 28-30 28H24c-14 0-22-8-22-18v-8h84c6 0 10-3 10-8s-4-8-10-8H28C11 136 0 125 0 108V98c0-17 11-28 26-28z"/>
+                  <path class="wm-glyph" d="M142 70h30v58c0 12 7 18 19 18h36V70h30v114c0 24-15 38-40 38h-58c-12 0-18-7-18-17v-11h54c11 0 16-5 16-14v-6h-41c-25 0-40-15-40-40V70h12z"/>
+                  <path class="wm-glyph" d="M280 70h78c24 0 39 15 39 39v69h-30v-63c0-11-6-17-17-17h-40v80h-30V70z"/>
+                  <path class="wm-glyph" d="M430 16h30v54h44v26h-44v38c0 10 5 15 15 15h30v29h-38c-24 0-37-13-37-37V96h-18V70h18V16z"/>
+                  <path class="wm-glyph" d="M526 16h30v54h46c24 0 39 15 39 39v69h-30v-63c0-11-6-17-17-17h-38v80h-30V16z"/>
+                  <path class="wm-glyph" fill-rule="evenodd" d="M698 70h58c24 0 39 15 39 39v30c0 24-15 39-39 39h-58c-24 0-39-15-39-39v-30c0-24 15-39 39-39zm4 28c-8 0-13 5-13 13v26c0 8 5 13 13 13h50c8 0 13-5 13-13v-26c0-8-5-13-13-13h-50z"/>
+                  <path class="wm-glyph" fill-rule="evenodd" d="M816 70h78c24 0 39 15 39 39v30c0 24-15 39-39 39h-48v44h-30V70zm30 28v52h44c8 0 13-5 13-13v-26c0-8-5-13-13-13h-44z"/>
+                  <path class="wm-glyph" d="M976 70h74c14 0 22 8 22 18v8h-80c-6 0-10 3-10 8s4 8 10 8h58c18 0 30 11 30 28v10c0 17-12 28-30 28h-76c-14 0-22-8-22-18v-8h84c6 0 10-3 10-8s-4-8-10-8h-58c-17 0-28-11-28-28V98c0-17 11-28 26-28z"/>
+                  <path class="wm-glyph" d="M1098 18h30v30h-30V18zm0 52h30v108h-30V70z"/>
+                  <path class="wm-glyph" d="M1174 70h74c14 0 22 8 22 18v8h-80c-6 0-10 3-10 8s4 8 10 8h58c18 0 30 11 30 28v10c0 17-12 28-30 28h-76c-14 0-22-8-22-18v-8h84c6 0 10-3 10-8s-4-8-10-8h-58c-17 0-28-11-28-28V98c0-17 11-28 26-28z"/>
                 </svg>
 
                 <div class="origin-wordmark-submeta">
-                  <span class="type-coords">01 / ORIGIN · HOME</span>
-                  <span class="type-coords">LAT 12.97° N · SYSTEM / ACTIVE</span>
+                  <span class="type-coords">01 / ORIGIN · ENTRY</span>
+                  <span class="type-coords">AI PROPOSES · CHECKS VERIFY · HUMAN DECIDES</span>
                 </div>
               </div>
             </div>
 
-            <!-- Row 3: Lower split deck — editorial statement left, ONE Signal Red clipped block right -->
+            <!-- Row 3: Lower split deck — editorial framing + workbench sequence + ONE Signal Red action panel -->
             <div class="origin-deck-row">
               <div class="origin-statement-module">
-                <p class="origin-statement-module__title">
-                  The reinvention of human cognition through writing as a technology.
-                </p>
+                <div class="u-flex-col u-gap-3">
+                  <p class="origin-statement-module__title">
+                    Turn one informal client request into an evidence-linked, editable scope draft.
+                  </p>
+                  <p class="origin-statement-module__lead">
+                    Requests like “build a modern website quickly” hide unresolved decisions. Synthopsis preserves the original text verbatim, verifies every quotation deterministically, flags vague language and conflicts, and lets a human decide what is confirmed.
+                  </p>
+                </div>
                 <div class="origin-statement-module__sub">
-                  <span class="type-annotation">/a linguistic experiment/</span>
-                  <a href="#cognition" class="btn-secondary" data-scroll-to="cognition">Explore cognition →</a>
+                  <span class="type-annotation">/scope intelligence &amp; verification/</span>
+                  <a href="#cognition" class="btn-secondary" data-scroll-to="cognition">Open workbench →</a>
                 </div>
               </div>
 
               <div class="origin-middle-spacer">
                 <div class="origin-middle-spacer__cell">
-                  <span class="type-label">Instrument</span>
-                  <span class="type-body-sm">A controlled studio where notation, memory and interface mechanics recombine.</span>
+                  <span class="type-label">Workbench Architecture</span>
+                  <div class="origin-flow-map">
+                    <div class="origin-flow-item"><span>02 Cognition</span><span>Intake</span></div>
+                    <div class="origin-flow-item"><span>03 Signals</span><span>Evidence</span></div>
+                    <div class="origin-flow-item"><span>04 Archive</span><span>Scope Draft</span></div>
+                  </div>
                 </div>
                 <div class="origin-middle-spacer__cell">
-                  <span class="type-label">Sequence</span>
-                  <span class="type-coords">01 ORIGIN → 05 CONTACT</span>
+                  <span class="type-label">Core Principle</span>
+                  <span class="type-body-sm">Clarify project scope — never invent deliverables, dates or facts.</span>
                 </div>
               </div>
 
               <div class="origin-signal-module">
-                <a href="#cognition" class="origin-red-panel" data-scroll-to="cognition" aria-label="Enter the system — scroll to 02 Cognition">
-                  <svg class="origin-red-panel__glyphs" viewBox="0 0 280 96" aria-hidden="true">
-                    <g transform="translate(14,8)">
-                      <ellipse cx="30" cy="36" rx="16" ry="11"/>
-                      <path d="M30 8v54M14 20h32M18 52h24"/>
-                      <path d="M8 28c4-12 12-18 22-18s18 6 22 18"/>
-                      <path d="M10 48c4 10 12 18 20 18s16-8 20-18"/>
-                      <circle cx="30" cy="36" r="4"/>
-                      <path d="M14 36H4M46 36h10M30 62v10"/>
-                    </g>
-                    <g transform="translate(106,8)">
-                      <path d="M8 20h38M8 32h22M20 44h28M6 60c14 0 24-6 30-16M36 16v28"/>
-                      <path d="M18 12v24c0 8 8 14 18 14s18-6 18-14"/>
-                      <rect x="10" y="24" width="12" height="10" rx="2"/>
-                      <path d="M46 32h12v14"/>
-                      <circle cx="52" cy="54" r="3"/>
-                      <path d="M14 68c16 4 32-2 42-14"/>
-                    </g>
-                    <g transform="translate(194,8)">
-                      <path d="M6 16h28v16H12v16h34V22h16v42"/>
-                      <path d="M22 8v52M6 48h16M38 36h22"/>
-                      <path d="M14 64c8-8 18-12 30-12s20 4 24 14"/>
-                      <path d="M50 12h12v16"/>
-                      <rect x="44" y="42" width="12" height="10"/>
-                      <circle cx="14" cy="24" r="3"/>
-                    </g>
-                  </svg>
+                <a href="#cognition" class="origin-red-panel" data-scroll-to="cognition" aria-label="Analyse a request — jump to 02 Cognition workbench">
+                  <img class="origin-red-panel__glyphs" src="assets/icons/signal-glyphs.svg" alt="" width="300" height="96">
                   <span class="origin-red-panel__cta">
-                    <span>Enter the system</span>
+                    <span>Analyse a request</span>
                     <span aria-hidden="true">→</span>
                   </span>
                 </a>
@@ -347,18 +281,7 @@
             <div class="origin-base-row">
               <div class="origin-base-row__gridcorner">
                 <div class="origin-base-row__pixel" aria-hidden="true">
-                  <svg viewBox="0 0 64 64">
-                    <rect x="24" y="0" width="16" height="8"/>
-                    <rect x="16" y="8" width="32" height="8"/>
-                    <rect x="16" y="16" width="8" height="16"/>
-                    <rect x="40" y="16" width="8" height="16"/>
-                    <rect x="16" y="24" width="32" height="8"/>
-                    <rect x="8" y="32" width="16" height="16"/>
-                    <rect x="40" y="32" width="16" height="16"/>
-                    <rect x="0" y="48" width="24" height="16"/>
-                    <rect x="40" y="48" width="24" height="16"/>
-                    <rect x="24" y="56" width="16" height="8"/>
-                  </svg>
+                  <img src="assets/icons/pixel-motif.svg" alt="" width="64" height="64">
                 </div>
                 <div class="graph-patch" aria-hidden="true"></div>
               </div>
@@ -368,7 +291,7 @@
                 <span class="type-label type-label--void">Ancient Paintings</span>
               </div>
 
-              <div class="origin-base-row__plate specimen-frame" data-parallax="0.015">
+              <div class="origin-base-row__plate specimen-frame">
                 <img src="assets/images/origin/ancient-markings.jpg" alt="High-contrast archival rubbing of prehistoric cave paintings and symbolic rock strokes" class="specimen-img--stark" width="640" height="360">
               </div>
 
@@ -385,9 +308,9 @@
       </section>
 
       <!-- ================================================================ -->
-      <!-- SECTION 02 / COGNITION — The Point of View                       -->
+      <!-- SECTION 02 / COGNITION — WORKBENCH 1/3: Intake & Analysis Setup  -->
       <!-- ================================================================ -->
-      <section id="cognition" class="lab-section lab-section--tinted" data-section-id="cognition" aria-label="02 Cognition">
+      <section id="cognition" class="lab-section lab-section--tinted" data-section-id="cognition" aria-label="02 Cognition — BriefReady Intake">
         <div class="lab-section__inner">
           <header class="section-header">
             <div class="section-header__index">
@@ -395,7 +318,7 @@
               <span class="type-mono">02 / COGNITION</span>
             </div>
             <div class="section-header__category">
-              <span class="type-label">Design Thesis &amp; Point of View</span>
+              <span class="type-label">BriefReady Workbench · Intake &amp; Analysis Setup</span>
             </div>
             <div class="section-header__progress">
               <span class="type-coords">02 / 05</span>
@@ -403,106 +326,124 @@
             </div>
           </header>
 
-          <div class="cognition-layout">
-            <div class="cognition-thesis">
-              <div class="cognition-thesis__sticky">
-                <span class="type-label type-label--red">CENTRAL THESIS</span>
-                <h2 class="type-section-title">Writing is not a container for thought. It is the tool that builds it.</h2>
-                <p class="type-body">
-                  Most digital interfaces drown attention in ambient chrome, decorative gradients and redundant feeds. Synthopsis strips the workspace back to visible structure: hairline coordinates, legible hierarchy and deliberate moments of signal.
-                </p>
-                <figure class="cognition-thesis__plate specimen-frame reveal-item">
-                  <img data-lazy src="assets/images/cognition/manuscript-plate.jpg" alt="Mid-century linguistic research notebook plate with ruled grids and node graphs" class="specimen-img" width="640" height="480" loading="lazy">
-                  <figcaption class="cognition-thesis__caption">
-                    <span class="type-label type-label--void">Research Object / 04</span>
-                    <span class="type-coords">LINGUISTIC GRAPH</span>
-                  </figcaption>
-                </figure>
+          <!-- Workbench ribbon strictly spans Sections 02 -> 03 -> 04 -->
+          <div class="wb-ribbon">
+            <span class="wb-ribbon__tag">Workbench · 1 of 3</span>
+            <div class="wb-ribbon__steps">
+              <a href="#cognition" class="wb-ribbon__step is-current" data-scroll-to="cognition">02 Intake</a>
+              <span class="wb-ribbon__arrow" aria-hidden="true">→</span>
+              <a href="#signals" class="wb-ribbon__step" data-scroll-to="signals">03 Evidence &amp; Signals</a>
+              <span class="wb-ribbon__arrow" aria-hidden="true">→</span>
+              <a href="#archive" class="wb-ribbon__step" data-scroll-to="archive">04 Scope &amp; Export</a>
+            </div>
+            <div class="wb-ribbon__engine">
+              <span class="wb-engine-dot" data-wb-engine-dot aria-hidden="true"></span>
+              <span data-wb-engine-label>CHECKING ENGINE</span>
+            </div>
+          </div>
+
+          <div class="cognition-intro-strip">
+            <div class="cognition-intro-strip__copy">
+              <span class="type-label type-label--red">STEP 01 / PROVIDE SOURCE MATERIAL</span>
+              <h2 class="type-subhead">Paste one informal client request. Original wording is preserved verbatim.</h2>
+              <p class="type-body-sm">BriefReady never rewrites your source behind the scenes. Edit freely before running; once analysis begins, the submitted text locks as the immutable record for that run.</p>
+            </div>
+            <div class="cognition-intro-strip__plate specimen-frame">
+              <img src="assets/images/cognition/manuscript-plate.jpg" alt="Mid-century linguistic research notebook plate with ruled drafting grids" class="specimen-img" width="640" height="480" loading="lazy">
+              <div class="cognition-intro-strip__plate-cap">
+                <span class="type-label type-label--void">Research Plate</span>
+                <span class="type-coords">VERBATIM INPUT</span>
               </div>
             </div>
+          </div>
 
-            <div class="cognition-ideas">
-              <div class="cognition-rail" aria-hidden="true">
-                <div class="cognition-rail__track">
-                  <div class="cognition-rail__indicator" data-cognition-indicator></div>
+          <!-- Three functional Cognition zones: Source Panel | Analysis Panel + Run Panel -->
+          <div class="cognition-layout">
+            <!-- Zone 1: Source panel -->
+            <div class="intake-source">
+              <div class="intake-source__head">
+                <span class="type-label type-label--void">Zone 01 / Original client request</span>
+                <div class="intake-samples" role="group" aria-label="Load sample client request">
+                  <span class="type-coords" style="margin-right: 4px;">Samples:</span>
+                  <button type="button" class="intake-sample-btn" data-sample-key="vague">Vague brief</button>
+                  <button type="button" class="intake-sample-btn" data-sample-key="conflict">Conflicting brief</button>
+                  <button type="button" class="intake-sample-btn" data-sample-key="detailed">Detailed brief</button>
                 </div>
               </div>
 
-              <div class="cognition-panels" role="list">
-                <article class="cognition-panel is-active" data-cognition-panel role="listitem">
-                  <span class="cognition-panel__num">01</span>
-                  <div class="cognition-panel__body">
-                    <div class="cognition-panel__meta">
-                      <span class="type-label type-label--void">PRINCIPLE / EXTERNALIZATION</span>
-                      <span class="type-coords">ANCHOR 01-A</span>
-                    </div>
-                    <h3 class="cognition-panel__title">Thought becomes material</h3>
-                    <p class="type-body">
-                      From prehistoric tally strokes to structured hypertext, every leap in human intelligence began when an invisible idea was pinned to a flat surface where it could be inspected, edited and shared.
-                    </p>
-                    <div class="cognition-panel__detail">
-                      <div>
-                        <span class="type-label cognition-panel__fact-label">User problem</span>
-                        <span class="cognition-panel__fact-val">Linear text editors hide relationships between concepts.</span>
-                      </div>
-                      <div>
-                        <span class="type-label cognition-panel__fact-label">System response</span>
-                        <span class="cognition-panel__fact-val">Modular grid cells preserve spatial memory across states.</span>
-                      </div>
-                    </div>
-                  </div>
-                  <button type="button" class="cognition-panel__trigger" data-cognition-trigger aria-pressed="true" aria-label="Focus idea 01: Thought becomes material"></button>
-                </article>
+              <div id="intake-lock-banner" class="intake-lock-banner" hidden>
+                <span class="type-label type-label--ok">Submitted source locked verbatim for this run</span>
+                <button type="button" id="intake-unlock-btn" class="micro-btn">Edit / New Run</button>
+              </div>
 
-                <article class="cognition-panel" data-cognition-panel role="listitem">
-                  <span class="cognition-panel__num">02</span>
-                  <div class="cognition-panel__body">
-                    <div class="cognition-panel__meta">
-                      <span class="type-label type-label--void">PRINCIPLE / RESTRAINT</span>
-                      <span class="type-coords">ANCHOR 02-B</span>
-                    </div>
-                    <h3 class="cognition-panel__title">Interfaces shape attention</h3>
-                    <p class="type-body">
-                      Every border, label and color choice steals or returns a fraction of focus. By reserving high-saturation signal red for one meaningful anchor per viewport, reading rhythm stays calm and unambiguous.
-                    </p>
-                    <div class="cognition-panel__detail">
-                      <div>
-                        <span class="type-label cognition-panel__fact-label">User problem</span>
-                        <span class="cognition-panel__fact-val">Competing accents make critical actions invisible.</span>
-                      </div>
-                      <div>
-                        <span class="type-label cognition-panel__fact-label">System response</span>
-                        <span class="cognition-panel__fact-val">Monochrome baseline with disciplined single-signal priority.</span>
-                      </div>
-                    </div>
-                  </div>
-                  <button type="button" class="cognition-panel__trigger" data-cognition-trigger aria-pressed="false" aria-label="Focus idea 02: Interfaces shape attention"></button>
-                </article>
+              <div class="intake-editor-wrap">
+                <div class="intake-title-row">
+                  <label for="intake-project-title" class="type-label">Draft label</label>
+                  <input id="intake-project-title" type="text" class="intake-title-input" value="Project scope draft" placeholder="e.g. Studio Website Redesign" maxlength="120">
+                </div>
 
-                <article class="cognition-panel" data-cognition-panel role="listitem">
-                  <span class="cognition-panel__num">03</span>
-                  <div class="cognition-panel__body">
-                    <div class="cognition-panel__meta">
-                      <span class="type-label type-label--void">PRINCIPLE / CALIBRATION</span>
-                      <span class="type-coords">ANCHOR 03-C</span>
-                    </div>
-                    <h3 class="cognition-panel__title">Systems can feel human</h3>
-                    <p class="type-body">
-                      Engineered rigor should never feel cold or hostile. Warm paper tones, honest status labels and predictable keyboard movement turn complex instruments into quiet, trustworthy companions.
-                    </p>
-                    <div class="cognition-panel__detail">
-                      <div>
-                        <span class="type-label cognition-panel__fact-label">User problem</span>
-                        <span class="cognition-panel__fact-val">Experimental labs often trade legibility for spectacle.</span>
-                      </div>
-                      <div>
-                        <span class="type-label cognition-panel__fact-label">System response</span>
-                        <span class="cognition-panel__fact-val">Semantic landmarks, strong contrast and calm motion defaults.</span>
-                      </div>
-                    </div>
+                <label for="intake-request-text" class="type-label" style="margin-top: 6px;">Client message (exact original text)</label>
+                <textarea id="intake-request-text" class="intake-textarea" placeholder="Example: Build a modern website quickly with a contact form and gallery. We will send the logo later."></textarea>
+
+                <div id="intake-warning-bar" class="intake-warning-bar" role="alert" hidden>
+                  <span>Replace your current unsaved request with the selected sample?</span>
+                  <div class="u-flex u-gap-1">
+                    <button type="button" id="intake-replace-yes" class="micro-btn micro-btn--danger">Replace</button>
+                    <button type="button" id="intake-replace-no" class="micro-btn">Keep mine</button>
                   </div>
-                  <button type="button" class="cognition-panel__trigger" data-cognition-trigger aria-pressed="false" aria-label="Focus idea 03: Systems can feel human"></button>
-                </article>
+                </div>
+
+                <div id="intake-error" class="intake-error" role="alert" aria-live="polite" hidden></div>
+              </div>
+
+              <div class="intake-source__foot">
+                <div class="intake-counters">
+                  <span class="type-coords"><strong data-intake-chars>0</strong> CHARS</span>
+                  <span class="type-coords"><strong data-intake-words>0</strong> WORDS</span>
+                </div>
+                <span class="intake-preserved-pill">Source preserved verbatim</span>
+              </div>
+            </div>
+
+            <!-- Right stack: Zone 2 (Analysis panel) + Zone 3 (Run panel) -->
+            <div class="intake-side">
+              <div class="intake-analysis">
+                <span class="type-label type-label--void">Zone 02 / What BriefReady checks</span>
+                <div class="intake-caps">
+                  <div class="intake-cap"><span class="intake-cap__num">01</span><p class="intake-cap__text"><strong>Understand:</strong> extracts deliverables, features, page counts, dates, constraints and responsibilities.</p></div>
+                  <div class="intake-cap"><span class="intake-cap__num">02</span><p class="intake-cap__text"><strong>Verify:</strong> checks every quotation exists word-for-word in the original request.</p></div>
+                  <div class="intake-cap"><span class="intake-cap__num">03</span><p class="intake-cap__text"><strong>Detect:</strong> flags vague terms (“modern”, “quickly”), missing decisions, duplicates and conflicts.</p></div>
+                  <div class="intake-cap"><span class="intake-cap__num">04</span><p class="intake-cap__text"><strong>Clarify:</strong> ranks client questions transparently using fixed cost, timing and complexity weights.</p></div>
+                  <div class="intake-cap"><span class="intake-cap__num">05</span><p class="intake-cap__text"><strong>Agree:</strong> human edits, confirms or defers before exporting a traceable draft report.</p></div>
+                </div>
+                <p class="type-body-sm" data-intake-engine-note>Detecting backend availability...</p>
+              </div>
+
+              <div class="intake-run">
+                <span class="type-label type-label--void">Zone 03 / Run summary</span>
+                <div class="intake-run__metrics">
+                  <div class="intake-run__cell">
+                    <span class="type-label">Pipeline State</span>
+                    <span class="type-mono" data-intake-state>IDLE</span>
+                  </div>
+                  <div class="intake-run__cell">
+                    <span class="type-label">Engine</span>
+                    <span class="type-mono" data-wb-engine-label>CHECKING</span>
+                  </div>
+                </div>
+
+                <label id="intake-ai-row" class="intake-ai-row" hidden>
+                  <span>Use AI extraction + deterministic checks</span>
+                  <input id="intake-ai-toggle" type="checkbox" checked>
+                </label>
+
+                <div class="intake-run__actions">
+                  <button type="button" id="intake-run-btn" class="btn-primary btn-primary--signal">
+                    <span>Analyse request</span>
+                    <span class="btn__arrow" aria-hidden="true">→</span>
+                  </button>
+                </div>
+                <span class="type-coords">Minimum 12 characters · Saved locally in this browser on refresh.</span>
               </div>
             </div>
           </div>
@@ -510,9 +451,9 @@
       </section>
 
       <!-- ================================================================ -->
-      <!-- SECTION 03 / SIGNALS — The Living System                         -->
+      <!-- SECTION 03 / SIGNALS — WORKBENCH 2/3: Evidence & Clarification   -->
       <!-- ================================================================ -->
-      <section id="signals" class="lab-section" data-section-id="signals" aria-label="03 Signals">
+      <section id="signals" class="lab-section" data-section-id="signals" aria-label="03 Signals — Evidence and Clarification Workspace">
         <div class="lab-section__inner">
           <header class="section-header">
             <div class="section-header__index">
@@ -520,7 +461,7 @@
               <span class="type-mono">03 / SIGNALS</span>
             </div>
             <div class="section-header__category">
-              <span class="type-label">The Living System · Interactive Readouts</span>
+              <span class="type-label">BriefReady Workbench · Evidence Gate &amp; Clarification</span>
             </div>
             <div class="section-header__progress">
               <span class="type-coords">03 / 05</span>
@@ -528,231 +469,155 @@
             </div>
           </header>
 
+          <div class="wb-ribbon">
+            <span class="wb-ribbon__tag">Workbench · 2 of 3</span>
+            <div class="wb-ribbon__steps">
+              <a href="#cognition" class="wb-ribbon__step" data-scroll-to="cognition">02 Intake</a>
+              <span class="wb-ribbon__arrow" aria-hidden="true">→</span>
+              <a href="#signals" class="wb-ribbon__step is-current" data-scroll-to="signals">03 Evidence &amp; Signals</a>
+              <span class="wb-ribbon__arrow" aria-hidden="true">→</span>
+              <a href="#archive" class="wb-ribbon__step" data-scroll-to="archive">04 Scope &amp; Export</a>
+            </div>
+            <div class="wb-ribbon__engine">
+              <span class="wb-engine-dot" data-wb-engine-dot aria-hidden="true"></span>
+              <span data-sig-state-label>WAITING FOR RUN</span>
+            </div>
+          </div>
+
           <div class="signals-frame">
-            <div class="signals-intro">
-              <div class="signals-intro__title">
-                <span class="type-label type-label--red">SIGNAL / READY</span>
-                <h2 class="type-section-title">Four operating behaviors, exposed as live readouts.</h2>
-                <p class="type-body">
-                  Select any instrument row to open its second layer, switch sampling density and observe how the system translates human input into structured output.
-                </p>
+            <!-- Status & KPI Strip -->
+            <div class="signals-status-bar">
+              <div class="signals-kpi-row" aria-live="polite">
+                <div class="signal-kpi"><span class="signal-kpi__val signal-kpi__val--ok" data-sig-confirmed>0</span><span class="type-label">Confirmed</span></div>
+                <div class="signal-kpi"><span class="signal-kpi__val signal-kpi__val--warn" data-sig-unclear>0</span><span class="type-label">Unclear</span></div>
+                <div class="signal-kpi"><span class="signal-kpi__val signal-kpi__val--red" data-sig-missing>0</span><span class="type-label">Missing</span></div>
+                <div class="signal-kpi"><span class="signal-kpi__val" data-sig-flags>0</span><span class="type-label">Flags</span></div>
               </div>
-              <div class="signals-intro__visual">
-                <div class="specimen-frame">
-                  <img data-lazy src="assets/images/signals/oscillograph-trace.jpg" alt="Analog black-ink oscillograph waveform readout on ruled calibration paper" class="specimen-img" width="800" height="450" loading="lazy">
+              <span class="type-coords">RED MARK = SELECTED FOR ATTENTION (NOT AUTO-APPROVED)</span>
+            </div>
+
+            <div id="signals-notice" class="signals-notice" role="status" hidden></div>
+
+            <!-- Empty state prior to running analysis -->
+            <div id="signals-empty" class="signals-empty">
+              <div class="signals-empty__copy">
+                <span class="type-label type-label--red">SIGNAL / STANDBY</span>
+                <h2 class="type-subhead">Evidence workspace unlocks once a request is analysed.</h2>
+                <p class="type-body-sm">Go to Section 02 / Cognition, paste a client message (or click a sample brief), and run <strong>Analyse request</strong> to inspect verbatim highlights, candidate requirements, the Evidence Gate, Scope Copilot and ranked clarification questions.</p>
+                <div><a href="#cognition" class="btn-primary"><span>Go to 02 Cognition</span><span class="btn__arrow">→</span></a></div>
+              </div>
+              <div class="signals-empty__visual specimen-frame">
+                <img src="assets/images/signals/oscillograph-trace.jpg" alt="Analog black-ink oscillograph waveform readout on calibration paper" class="specimen-img" width="800" height="450" loading="lazy">
+              </div>
+            </div>
+
+            <!-- Mobile controlled sequence tabs: Source -> Candidates -> Evidence -->
+            <div id="signals-mobile-tabs" class="signals-mobile-tabs" role="tablist" aria-label="Evidence workspace panes" hidden>
+              <button type="button" class="signals-mobile-tab is-active" data-mobile-pane="source" role="tab" aria-selected="true">A · Source</button>
+              <button type="button" class="signals-mobile-tab" data-mobile-pane="candidates" role="tab" aria-selected="false">B · Candidates</button>
+              <button type="button" class="signals-mobile-tab" data-mobile-pane="evidence" role="tab" aria-selected="false">C · Evidence</button>
+            </div>
+
+            <!-- Exact 3-column Desktop Workspace -->
+            <div id="signals-workspace" class="signals-workspace" hidden>
+              <!-- Column A: Preserved original request with live highlight spans -->
+              <div class="sig-col is-mobile-active" data-sig-col="source">
+                <div class="sig-col__head">
+                  <span class="type-label type-label--void">Col A / Original request</span>
+                  <span class="type-coords">VERBATIM</span>
                 </div>
-                <div class="signals-readout-bar" aria-live="polite">
-                  <div class="signals-readout-metrics">
-                    <span class="signal-metric"><span class="type-label">Active</span><span class="signal-metric__val signal-metric__val--active" data-readout-active>LEXICAL PARSING</span></span>
-                    <span class="signal-metric"><span class="type-label">Freq</span><span class="signal-metric__val" data-readout-freq>42.6 HZ</span></span>
-                    <span class="signal-metric"><span class="type-label">Latency</span><span class="signal-metric__val" data-readout-latency>14 MS</span></span>
-                    <span class="signal-metric"><span class="type-label">Coherence</span><span class="signal-metric__val" data-readout-coherence>96.4%</span></span>
+                <div class="sig-col__scroll">
+                  <div id="signals-source-viewer" class="source-viewer" aria-label="Highlighted original request"></div>
+                  <div class="source-legend">
+                    <span class="source-legend__item"><i class="source-legend__swatch source-legend__swatch--active"></i>Selected</span>
+                    <span class="source-legend__item"><i class="source-legend__swatch source-legend__swatch--unclear"></i>Unclear</span>
+                    <span class="source-legend__item"><i class="source-legend__swatch"></i>Quoted</span>
                   </div>
+                </div>
+              </div>
+
+              <!-- Column B: Candidate requirement cards -->
+              <div class="sig-col" data-sig-col="candidates">
+                <div class="sig-col__head">
+                  <span class="type-label type-label--void">Col B / Candidate requirements</span>
+                  <span class="type-coords">CLICK TO VERIFY</span>
+                </div>
+                <div class="cand-filter-bar" role="group" aria-label="Filter candidate requirements">
+                  <button type="button" class="cand-filter-btn is-active" data-cand-filter="all" aria-pressed="true">All</button>
+                  <button type="button" class="cand-filter-btn" data-cand-filter="confirmed" aria-pressed="false">Confirmed</button>
+                  <button type="button" class="cand-filter-btn" data-cand-filter="unclear" aria-pressed="false">Unclear</button>
+                  <button type="button" class="cand-filter-btn" data-cand-filter="missing" aria-pressed="false">Missing</button>
+                  <button type="button" class="cand-filter-btn" data-cand-filter="flagged" aria-pressed="false">Flagged</button>
+                </div>
+                <div class="sig-col__scroll">
+                  <div id="signals-cand-list" class="cand-list"></div>
+                </div>
+              </div>
+
+              <!-- Column C: Evidence Gate inspector & issue flags + AT-07 tester -->
+              <div class="sig-col" data-sig-col="evidence">
+                <div class="sig-col__head">
+                  <span class="type-label type-label--void">Col C / Evidence gate &amp; issues</span>
+                  <span class="type-coords">DETERMINISTIC</span>
+                </div>
+                <div class="sig-col__scroll">
+                  <div id="signals-evidence-panel" class="evidence-panel"></div>
+
+                  <details class="gate-tester">
+                    <summary><span>Verify custom claim (Gate test)</span><span>+</span></summary>
+                    <form id="gate-test-form" class="gate-tester__body">
+                      <span class="type-coords">Introduce a claim with or without a real quotation from the request.</span>
+                      <input id="gate-claim-input" type="text" class="gate-input" placeholder="Claim e.g. Includes iOS app in 2 weeks">
+                      <input id="gate-quote-input" type="text" class="gate-input" placeholder="Quoted phrase from original request">
+                      <button type="submit" class="btn-tertiary">Run evidence gate</button>
+                      <span id="gate-test-result" hidden></span>
+                    </form>
+                  </details>
                 </div>
               </div>
             </div>
 
-            <div class="signals-stack">
-              <!-- Signal 01 -->
-              <article class="signal-module is-active" data-signal-module="sig-01">
-                <div class="signal-module__row">
-                  <div class="signal-module__id"><span class="signal-module__dot" aria-hidden="true"></span><span>S-01</span></div>
-                  <div class="signal-module__name">
-                    <h3 class="signal-module__title">Lexical Parsing</h3>
-                    <span class="type-label type-label--red" data-signal-status>LIVE / LOCKED</span>
-                  </div>
-                  <p class="signal-module__desc">Splits raw prose into atomic claims, anchors and transitional syntax markers before layout assignment.</p>
-                  <div class="signal-module__state" aria-hidden="true">
-                    <div class="signal-bars">
-                      <span style="--bar-h:38%"></span><span style="--bar-h:78%"></span><span style="--bar-h:52%"></span><span style="--bar-h:90%"></span>
-                      <span style="--bar-h:44%"></span><span style="--bar-h:68%"></span><span style="--bar-h:35%"></span><span style="--bar-h:82%"></span>
-                    </div>
-                  </div>
-                  <div class="signal-module__control">
-                    <button type="button" class="btn-tertiary" data-signal-open aria-expanded="true" aria-controls="layer-sig-01">Signal open ■</button>
-                  </div>
+            <!-- Lower Split: Scope Copilot (left) + Prioritised Clarification Queue (right) -->
+            <div id="signals-lower" class="signals-lower" hidden>
+              <div class="copilot-pane">
+                <div class="sig-col__head">
+                  <span class="type-label type-label--void">Scope Copilot · Grounded Q&amp;A</span>
+                  <span class="type-coords">COPILOT / GROUNDED</span>
                 </div>
-                <div id="layer-sig-01" class="signal-module__layer">
-                  <div class="signal-layer__viz">
-                    <span class="type-label type-label--void">Waveform Response · Density Switch</span>
-                    <div class="signal-layer__canvas">
-                      <svg class="signal-layer__svg" viewBox="0 0 400 88" preserveAspectRatio="none" aria-hidden="true">
-                        <line x1="0" y1="44" x2="400" y2="44" stroke="#b3b3ae" stroke-width="1" stroke-dasharray="3 3"/>
-                        <path class="signal-wave-animate" data-signal-path d="M0,44 L36,44 L48,20 L60,68 L72,30 L84,54 L96,44 L156,44 L168,16 L180,72 L192,38 L208,44 L280,44 L292,28 L304,60 L320,44 L400,44" fill="none" stroke="#121210" stroke-width="1.8"/>
-                      </svg>
-                    </div>
-                    <div class="signal-mode-controls" role="group" aria-label="Sampling mode for Lexical Parsing">
-                      <button type="button" class="signal-mode-btn is-selected" data-signal-mode="baseline" aria-pressed="true" data-mode-note="Baseline mode preserves paragraph cadence while indexing key noun phrases.">Baseline</button>
-                      <button type="button" class="signal-mode-btn" data-signal-mode="dense" aria-pressed="false" data-mode-note="Dense mode exposes sub-clause dependencies and cross-reference markers.">Dense</button>
-                      <button type="button" class="signal-mode-btn" data-signal-mode="sparse" aria-pressed="false" data-mode-note="Sparse mode isolates only thesis statements and primary conclusions.">Sparse</button>
-                    </div>
+                <div class="copilot-pane__body">
+                  <div class="copilot-chips" role="group" aria-label="Suggested Scope Copilot prompts">
+                    <button type="button" class="copilot-chip" data-copilot-chip="Why is this requirement unclear?">Why unclear?</button>
+                    <button type="button" class="copilot-chip" data-copilot-chip="What should I ask the client next?">Ask next?</button>
+                    <button type="button" class="copilot-chip" data-copilot-chip="Are there any conflicts?">Conflicts?</button>
+                    <button type="button" class="copilot-chip" data-copilot-chip="What is missing?">Missing?</button>
                   </div>
-                  <div class="signal-layer__notes">
-                    <span class="type-label type-label--void">Layer 02 / Observation</span>
-                    <p class="type-body-sm" data-signal-mode-note>Baseline mode preserves paragraph cadence while indexing key noun phrases.</p>
-                    <p class="type-coords">STATIC STATE RESPECTED WHEN REDUCED MOTION IS ACTIVE.</p>
-                  </div>
-                  <div class="signal-layer__specs">
-                    <span class="type-label type-label--void">Telemetry</span>
-                    <div class="signal-spec-row"><span class="type-label">Token Unit</span><span class="type-mono">CLAUSE</span></div>
-                    <div class="signal-spec-row"><span class="type-label">Pass Rate</span><span class="type-mono">96.4%</span></div>
-                    <div class="signal-spec-row"><span class="type-label">State</span><span class="type-mono">ACTIVE</span></div>
-                  </div>
+                  <div id="copilot-thread" class="copilot-thread" aria-live="polite"></div>
+                  <form id="copilot-form" class="copilot-form">
+                    <label for="copilot-input" class="sr-only">Ask Scope Copilot</label>
+                    <input id="copilot-input" type="text" class="copilot-input" placeholder="Ask only from this request...">
+                    <button type="submit" class="btn-primary"><span>Ask</span><span class="btn__arrow">→</span></button>
+                  </form>
                 </div>
-              </article>
+              </div>
 
-              <!-- Signal 02 -->
-              <article class="signal-module" data-signal-module="sig-02">
-                <div class="signal-module__row">
-                  <div class="signal-module__id"><span class="signal-module__dot" aria-hidden="true"></span><span>S-02</span></div>
-                  <div class="signal-module__name">
-                    <h3 class="signal-module__title">Attention Mapping</h3>
-                    <span class="type-label" data-signal-status>STANDBY</span>
-                  </div>
-                  <p class="signal-module__desc">Balances visual weight across twelve vertical rails so primary evidence reads ahead of metadata.</p>
-                  <div class="signal-module__state" aria-hidden="true">
-                    <div class="signal-bars">
-                      <span style="--bar-h:60%"></span><span style="--bar-h:42%"></span><span style="--bar-h:80%"></span><span style="--bar-h:30%"></span>
-                      <span style="--bar-h:72%"></span><span style="--bar-h:50%"></span><span style="--bar-h:62%"></span><span style="--bar-h:40%"></span>
-                    </div>
-                  </div>
-                  <div class="signal-module__control">
-                    <button type="button" class="btn-tertiary" data-signal-open aria-expanded="false" aria-controls="layer-sig-02">Open signal →</button>
-                  </div>
+              <div class="queue-pane">
+                <div class="sig-col__head">
+                  <span class="type-label type-label--void">Prioritised Clarification Queue</span>
+                  <span class="type-coords">SCORE = 3×COST + 2×TIMING + 1×COMPLEXITY</span>
                 </div>
-                <div id="layer-sig-02" class="signal-module__layer">
-                  <div class="signal-layer__viz">
-                    <span class="type-label type-label--void">Waveform Response · Density Switch</span>
-                    <div class="signal-layer__canvas">
-                      <svg class="signal-layer__svg" viewBox="0 0 400 88" preserveAspectRatio="none" aria-hidden="true">
-                        <line x1="0" y1="62" x2="400" y2="62" stroke="#b3b3ae" stroke-width="1" stroke-dasharray="3 3"/>
-                        <path class="signal-wave-animate" data-signal-path d="M0,62 Q40,10 80,62 T160,62 T240,62 T320,62 T400,62" fill="none" stroke="#121210" stroke-width="1.8"/>
-                      </svg>
-                    </div>
-                    <div class="signal-mode-controls" role="group" aria-label="Sampling mode for Attention Mapping">
-                      <button type="button" class="signal-mode-btn is-selected" data-signal-mode="baseline" aria-pressed="true" data-mode-note="Baseline cadence allocates one focal anchor per desktop viewport height.">Baseline</button>
-                      <button type="button" class="signal-mode-btn" data-signal-mode="dense" aria-pressed="false" data-mode-note="Dense scanning tracks rapid micro-jumps between metadata labels and specimens.">Dense</button>
-                      <button type="button" class="signal-mode-btn" data-signal-mode="sparse" aria-pressed="false" data-mode-note="Sparse cadence extends calm reading intervals with wider negative space.">Sparse</button>
-                    </div>
-                  </div>
-                  <div class="signal-layer__notes">
-                    <span class="type-label type-label--void">Layer 02 / Observation</span>
-                    <p class="type-body-sm" data-signal-mode-note>Baseline cadence allocates one focal anchor per desktop viewport height.</p>
-                    <p class="type-coords">ONE HIGH-SATURATION RED SIGNAL PER VIEWPORT RULE.</p>
-                  </div>
-                  <div class="signal-layer__specs">
-                    <span class="type-label type-label--void">Telemetry</span>
-                    <div class="signal-spec-row"><span class="type-label">Grid Columns</span><span class="type-mono">12 / 8 / 4</span></div>
-                    <div class="signal-spec-row"><span class="type-label">Coherence</span><span class="type-mono">91.8%</span></div>
-                    <div class="signal-spec-row"><span class="type-label">State</span><span class="type-mono">CALIBRATED</span></div>
-                  </div>
+                <div class="queue-pane__body">
+                  <div id="signals-queue-list" class="u-flex-col u-gap-2"></div>
                 </div>
-              </article>
-
-              <!-- Signal 03 -->
-              <article class="signal-module" data-signal-module="sig-03">
-                <div class="signal-module__row">
-                  <div class="signal-module__id"><span class="signal-module__dot" aria-hidden="true"></span><span>S-03</span></div>
-                  <div class="signal-module__name">
-                    <h3 class="signal-module__title">Semantic Recombination</h3>
-                    <span class="type-label" data-signal-status>STANDBY</span>
-                  </div>
-                  <p class="signal-module__desc">Pairs archival plates with modern statements to surface unexpected structural analogies.</p>
-                  <div class="signal-module__state" aria-hidden="true">
-                    <div class="signal-bars">
-                      <span style="--bar-h:48%"></span><span style="--bar-h:90%"></span><span style="--bar-h:36%"></span><span style="--bar-h:72%"></span>
-                      <span style="--bar-h:84%"></span><span style="--bar-h:42%"></span><span style="--bar-h:66%"></span><span style="--bar-h:58%"></span>
-                    </div>
-                  </div>
-                  <div class="signal-module__control">
-                    <button type="button" class="btn-tertiary" data-signal-open aria-expanded="false" aria-controls="layer-sig-03">Open signal →</button>
-                  </div>
-                </div>
-                <div id="layer-sig-03" class="signal-module__layer">
-                  <div class="signal-layer__viz">
-                    <span class="type-label type-label--void">Waveform Response · Density Switch</span>
-                    <div class="signal-layer__canvas">
-                      <svg class="signal-layer__svg" viewBox="0 0 400 88" preserveAspectRatio="none" aria-hidden="true">
-                        <line x1="0" y1="64" x2="400" y2="64" stroke="#b3b3ae" stroke-width="1" stroke-dasharray="3 3"/>
-                        <path class="signal-wave-animate" data-signal-path d="M0,64 L40,64 L40,22 L100,22 L100,64 L148,64 L148,38 L210,38 L210,16 L260,16 L260,64 L320,64 L320,30 L400,30" fill="none" stroke="#121210" stroke-width="1.8"/>
-                      </svg>
-                    </div>
-                    <div class="signal-mode-controls" role="group" aria-label="Sampling mode for Semantic Recombination">
-                      <button type="button" class="signal-mode-btn is-selected" data-signal-mode="baseline" aria-pressed="true" data-mode-note="Baseline linking bridges one visual plate directly to one core proposition.">Baseline</button>
-                      <button type="button" class="signal-mode-btn" data-signal-mode="dense" aria-pressed="false" data-mode-note="Dense linking maps historical lineages across typography, neurology and code.">Dense</button>
-                      <button type="button" class="signal-mode-btn" data-signal-mode="sparse" aria-pressed="false" data-mode-note="Sparse linking holds a single side-by-side juxtaposition without distraction.">Sparse</button>
-                    </div>
-                  </div>
-                  <div class="signal-layer__notes">
-                    <span class="type-label type-label--void">Layer 02 / Observation</span>
-                    <p class="type-body-sm" data-signal-mode-note>Baseline linking bridges one visual plate directly to one core proposition.</p>
-                    <p class="type-coords">STEPPED DISCRETE MATCHING · NO OPAQUE RANKING.</p>
-                  </div>
-                  <div class="signal-layer__specs">
-                    <span class="type-label type-label--void">Telemetry</span>
-                    <div class="signal-spec-row"><span class="type-label">Plates</span><span class="type-mono">06 INDEXED</span></div>
-                    <div class="signal-spec-row"><span class="type-label">Latency</span><span class="type-mono">21 MS</span></div>
-                    <div class="signal-spec-row"><span class="type-label">State</span><span class="type-mono">READY</span></div>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Signal 04 -->
-              <article class="signal-module" data-signal-module="sig-04">
-                <div class="signal-module__row">
-                  <div class="signal-module__id"><span class="signal-module__dot" aria-hidden="true"></span><span>S-04</span></div>
-                  <div class="signal-module__name">
-                    <h3 class="signal-module__title">Memory Archiving</h3>
-                    <span class="type-label" data-signal-status>STANDBY</span>
-                  </div>
-                  <p class="signal-module__desc">Stores specimens with explicit maturity labels—Conceptual, In Prototype or Live—for honest review.</p>
-                  <div class="signal-module__state" aria-hidden="true">
-                    <div class="signal-bars">
-                      <span style="--bar-h:24%"></span><span style="--bar-h:38%"></span><span style="--bar-h:52%"></span><span style="--bar-h:60%"></span>
-                      <span style="--bar-h:68%"></span><span style="--bar-h:76%"></span><span style="--bar-h:84%"></span><span style="--bar-h:94%"></span>
-                    </div>
-                  </div>
-                  <div class="signal-module__control">
-                    <button type="button" class="btn-tertiary" data-signal-open aria-expanded="false" aria-controls="layer-sig-04">Open signal →</button>
-                  </div>
-                </div>
-                <div id="layer-sig-04" class="signal-module__layer">
-                  <div class="signal-layer__viz">
-                    <span class="type-label type-label--void">Waveform Response · Density Switch</span>
-                    <div class="signal-layer__canvas">
-                      <svg class="signal-layer__svg" viewBox="0 0 400 88" preserveAspectRatio="none" aria-hidden="true">
-                        <line x1="0" y1="52" x2="400" y2="52" stroke="#b3b3ae" stroke-width="1" stroke-dasharray="3 3"/>
-                        <path class="signal-wave-animate" data-signal-path d="M0,52 L60,50 L120,42 L180,46 L240,28 L300,32 L360,20 L400,22" fill="none" stroke="#121210" stroke-width="1.8"/>
-                      </svg>
-                    </div>
-                    <div class="signal-mode-controls" role="group" aria-label="Sampling mode for Memory Archiving">
-                      <button type="button" class="signal-mode-btn is-selected" data-signal-mode="baseline" aria-pressed="true" data-mode-note="Baseline retention logs source metadata, year and verification status per plate.">Baseline</button>
-                      <button type="button" class="signal-mode-btn" data-signal-mode="dense" aria-pressed="false" data-mode-note="Dense retention attaches full plate specs and comparative stage indices.">Dense</button>
-                      <button type="button" class="signal-mode-btn" data-signal-mode="sparse" aria-pressed="false" data-mode-note="Sparse retention keeps only confirmed outcomes marked live.">Sparse</button>
-                    </div>
-                  </div>
-                  <div class="signal-layer__notes">
-                    <span class="type-label type-label--void">Layer 02 / Observation</span>
-                    <p class="type-body-sm" data-signal-mode-note>Baseline retention logs source metadata, year and verification status per plate.</p>
-                    <p class="type-coords">HONEST MATURITY TAGS REPLACE EXAGGERATED CLAIMS.</p>
-                  </div>
-                  <div class="signal-layer__specs">
-                    <span class="type-label type-label--void">Telemetry</span>
-                    <div class="signal-spec-row"><span class="type-label">Integrity</span><span class="type-mono">99.2%</span></div>
-                    <div class="signal-spec-row"><span class="type-label">Latency</span><span class="type-mono">06 MS</span></div>
-                    <div class="signal-spec-row"><span class="type-label">State</span><span class="type-mono">VERIFIED</span></div>
-                  </div>
-                </div>
-              </article>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ================================================================ -->
-      <!-- SECTION 04 / ARCHIVE — Proof and Material                        -->
+      <!-- SECTION 04 / ARCHIVE — WORKBENCH 3/3: Scope Draft & Traceability -->
       <!-- ================================================================ -->
-      <section id="archive" class="lab-section lab-section--tinted" data-section-id="archive" aria-label="04 Archive">
+      <section id="archive" class="lab-section lab-section--tinted" data-section-id="archive" aria-label="04 Archive — Editable Scope Draft and Traceability">
         <div class="lab-section__inner">
           <header class="section-header">
             <div class="section-header__index">
@@ -760,7 +625,7 @@
               <span class="type-mono">04 / ARCHIVE</span>
             </div>
             <div class="section-header__category">
-              <span class="type-label">Proof &amp; Material · Research Wall</span>
+              <span class="type-label">BriefReady Workbench · Editable Scope, Traceability &amp; Report</span>
             </div>
             <div class="section-header__progress">
               <span class="type-coords">04 / 05</span>
@@ -768,205 +633,62 @@
             </div>
           </header>
 
+          <div class="wb-ribbon">
+            <span class="wb-ribbon__tag">Workbench · 3 of 3</span>
+            <div class="wb-ribbon__steps">
+              <a href="#cognition" class="wb-ribbon__step" data-scroll-to="cognition">02 Intake</a>
+              <span class="wb-ribbon__arrow" aria-hidden="true">→</span>
+              <a href="#signals" class="wb-ribbon__step" data-scroll-to="signals">03 Evidence &amp; Signals</a>
+              <span class="wb-ribbon__arrow" aria-hidden="true">→</span>
+              <a href="#archive" class="wb-ribbon__step is-current" data-scroll-to="archive">04 Scope &amp; Export</a>
+            </div>
+            <div class="wb-ribbon__engine">
+              <span class="wb-engine-dot is-api" aria-hidden="true"></span>
+              <span>HUMAN DECIDES</span>
+            </div>
+          </div>
+
           <div class="archive-frame">
-            <div class="archive-toolbar">
-              <div class="archive-toolbar__heading">
-                <span class="type-label">RESEARCH OBJECTS / 2024–2026</span>
-                <h2 class="type-subhead">Selected evidence across research, prototype and live outcomes.</h2>
-              </div>
-              <div class="archive-toolbar__filters" role="group" aria-label="Filter archive items">
-                <button type="button" class="archive-filter-btn is-active" data-archive-filter="all" aria-pressed="true">All</button>
-                <button type="button" class="archive-filter-btn" data-archive-filter="research" aria-pressed="false">Research</button>
-                <button type="button" class="archive-filter-btn" data-archive-filter="prototype" aria-pressed="false">Prototype</button>
-                <button type="button" class="archive-filter-btn" data-archive-filter="outcome" aria-pressed="false">Outcome</button>
-              </div>
-              <div class="archive-toolbar__count">
-                <span class="type-label">Showing</span>
-                <span class="type-mono" data-archive-count>06 ITEMS</span>
-              </div>
+            <!-- Four Functional Views -->
+            <div class="archive-tabs" role="tablist" aria-label="Archive workbench views">
+              <button type="button" class="archive-tab is-active" data-archive-tab="scope" role="tab" aria-selected="true">
+                <span>Scope draft</span><span class="archive-tab__count" data-tab-cnt-scope>00</span>
+              </button>
+              <button type="button" class="archive-tab" data-archive-tab="questions" role="tab" aria-selected="false">
+                <span>Question list</span><span class="archive-tab__count" data-tab-cnt-questions>00</span>
+              </button>
+              <button type="button" class="archive-tab" data-archive-tab="readiness" role="tab" aria-selected="false">
+                <span>Readiness view</span><span class="archive-tab__count" data-tab-cnt-readiness>00</span>
+              </button>
+              <button type="button" class="archive-tab" data-archive-tab="traceability" role="tab" aria-selected="false">
+                <span>Traceability</span><span class="archive-tab__count" data-tab-cnt-trace>00</span>
+              </button>
             </div>
 
-            <div class="archive-wall">
-              <!-- Row 1: 7 + 5 -->
-              <article class="archive-card archive-card--wide reveal-item"
-                data-archive-card
-                data-category="research"
-                data-artifact-id="ARCHIVE / 01"
-                data-status="CONCEPTUAL"
-                data-year="2025"
-                data-source="NEURAL MORPHOLOGY STUDY"
-                data-format="INK MICROSCOPY PLATE"
-                data-title="Dendritic Attention Map"
-                data-desc="Comparative branching diagram translating neural arborization into non-linear note hierarchy."
-                data-detail="Rather than forcing ideas into nested folders, this study maps associative branches across a flat reading plane. Early sketches guided the twelve-rail spacing rules and horizontal metadata strips used throughout Synthopsis.">
-                <div class="archive-card__head">
-                  <span class="type-coords">ARCHIVE / 01 · 2025</span>
-                  <span class="status-tag">Conceptual</span>
-                </div>
-                <div class="archive-card__media specimen-frame">
-                  <img data-lazy src="assets/images/origin/human-neuron.jpg" alt="Dendritic human neuron ink branching study" class="specimen-img" width="800" height="450" loading="lazy">
-                </div>
-                <div class="archive-card__body">
-                  <h3 class="archive-card__title">Dendritic Attention Map</h3>
-                  <p class="type-body-sm">Comparative branching diagram translating neural arborization into non-linear note hierarchy.</p>
-                </div>
-                <div class="archive-card__foot">
-                  <span class="type-label">Research</span>
-                  <button type="button" class="archive-card__open" data-open-artifact>Inspect plate</button>
-                </div>
-              </article>
+            <div id="archive-view" class="archive-view" aria-live="polite"></div>
 
-              <article class="archive-card archive-card--narrow reveal-item"
-                data-archive-card
-                data-category="research"
-                data-artifact-id="ARCHIVE / 02"
-                data-status="CONCEPTUAL"
-                data-year="2025"
-                data-source="CINEMA &amp; SCALE ARCHIVE"
-                data-format="STILL FRAME STUDY"
-                data-title="Monolith Horizon Study"
-                data-desc="Contrast calibration frame analyzing how one pure geometric silhouette anchors a turbulent visual field."
-                data-detail="Tested to establish the proportion ratio between the dark display wordmark, pale warm-gray paper canvas and quiet peripheral metadata. This ratio ensures instant brand recognition in the first two seconds on both desktop and mobile.">
-                <div class="archive-card__head">
-                  <span class="type-coords">ARCHIVE / 02 · 2025</span>
-                  <span class="status-tag">Conceptual</span>
+            <!-- Required Download Draft Report Chamber -->
+            <div class="report-chamber">
+              <div class="report-chamber__info">
+                <span class="report-state-chip report-state-chip--warn" data-report-state>No confirmed scope yet</span>
+                <h3 class="type-statement">Export editable draft report</h3>
+                <p class="type-body-sm" data-report-note>Analyse a request in Cognition first. Exported files remain labelled Draft — human review required.</p>
+                <span class="type-coords">NOT AN APPROVED CONTRACT, QUOTE OR GUARANTEED PROJECT PLAN.</span>
+              </div>
+              <div class="report-chamber__actions">
+                <div class="report-btn-row">
+                  <button type="button" id="report-download-btn" class="btn-primary btn-primary--signal">
+                    <span>Download draft report</span>
+                    <span class="btn__arrow" aria-hidden="true">→</span>
+                  </button>
+                  <button type="button" id="report-preview-btn" class="btn-tertiary">Preview report</button>
+                  <button type="button" id="report-copy-btn" class="btn-tertiary">Copy report content</button>
+                  <button type="button" id="report-retry-btn" class="btn-tertiary" hidden>Retry download</button>
                 </div>
-                <div class="archive-card__media specimen-frame">
-                  <img data-lazy src="assets/images/origin/space-monolith.jpg" alt="Monochrome monolith standing against a rocky lunar sky" class="specimen-img--dark" width="640" height="400" loading="lazy">
-                </div>
-                <div class="archive-card__body">
-                  <h3 class="archive-card__title">Monolith Horizon Study</h3>
-                  <p class="type-body-sm">Contrast calibration frame analyzing how one geometric silhouette anchors a turbulent field.</p>
-                </div>
-                <div class="archive-card__foot">
-                  <span class="type-label">Research</span>
-                  <button type="button" class="archive-card__open" data-open-artifact>Inspect plate</button>
-                </div>
-              </article>
-
-              <!-- Row 2: 5 + 7 -->
-              <article class="archive-card archive-card--narrow reveal-item"
-                data-archive-card
-                data-category="prototype"
-                data-artifact-id="ARCHIVE / 03"
-                data-status="IN PROTOTYPE"
-                data-year="2026"
-                data-source="OPTICAL GEOMETRY LAB"
-                data-format="DRAFTING PLATE"
-                data-title="Optical Reticle Plate"
-                data-desc="Concentric projection arcs defining cursor crosshair behavior and target registration badges."
-                data-detail="Built to unify visual geometry across Origin's upper-left target badge, section dots and the optional desktop precision crosshair. In reduced-motion mode, all moving reticles resolve immediately to static reference marks.">
-                <div class="archive-card__head">
-                  <span class="type-coords">ARCHIVE / 03 · 2026</span>
-                  <span class="status-tag status-tag--prototype">In Prototype</span>
-                </div>
-                <div class="archive-card__media specimen-frame">
-                  <img data-lazy src="assets/images/archive/optical-diagram.jpg" alt="Concentric black-ink optical perception drafting diagram" class="specimen-img" width="640" height="480" loading="lazy">
-                </div>
-                <div class="archive-card__body">
-                  <h3 class="archive-card__title">Optical Reticle Plate</h3>
-                  <p class="type-body-sm">Concentric projection arcs defining cursor crosshair behavior and registration marks.</p>
-                </div>
-                <div class="archive-card__foot">
-                  <span class="type-label">Prototype</span>
-                  <button type="button" class="archive-card__open" data-open-artifact>Inspect plate</button>
-                </div>
-              </article>
-
-              <article class="archive-card archive-card--wide reveal-item"
-                data-archive-card
-                data-category="prototype"
-                data-artifact-id="ARCHIVE / 04"
-                data-status="IN PROTOTYPE"
-                data-year="2026"
-                data-source="LINGUISTIC LAB NOTEBOOK"
-                data-format="GRIDDED NOTE SHEET"
-                data-title="Syntactic Matrix Notebook"
-                data-desc="Ruled notation studies converting hierarchical syntax trees into scannable horizontal instrument rows."
-                data-detail="This working prototype informed Section 03 (Signals): each horizontal readout module exposes state, frequency and a discoverable 'Open signal' button so visitors can expand analytical depth without losing scroll context.">
-                <div class="archive-card__head">
-                  <span class="type-coords">ARCHIVE / 04 · 2026</span>
-                  <span class="status-tag status-tag--prototype">In Prototype</span>
-                </div>
-                <div class="archive-card__media specimen-frame">
-                  <img data-lazy src="assets/images/cognition/manuscript-plate.jpg" alt="Overhead scan of gridded linguistic notation notebook" class="specimen-img" width="800" height="600" loading="lazy">
-                </div>
-                <div class="archive-card__body">
-                  <h3 class="archive-card__title">Syntactic Matrix Notebook</h3>
-                  <p class="type-body-sm">Ruled notation studies converting syntax trees into scannable horizontal readout rows.</p>
-                </div>
-                <div class="archive-card__foot">
-                  <span class="type-label">Prototype</span>
-                  <button type="button" class="archive-card__open" data-open-artifact>Inspect plate</button>
-                </div>
-              </article>
-
-              <!-- Row 3: 6 + 6 -->
-              <article class="archive-card archive-card--half reveal-item"
-                data-archive-card
-                data-category="outcome"
-                data-artifact-id="ARCHIVE / 05"
-                data-status="LIVE"
-                data-year="2026"
-                data-source="SYNTHOPSIS TYPE FOUNDRY"
-                data-format="SVG MASTER SPECIMEN"
-                data-title="Modular Type Proof 04-A"
-                data-desc="Production vector construction rules governing the custom Synthopsis geometric wordmark."
-                data-detail="Every glyph of the Synthopsis wordmark shares unified horizontal bar weight, tight tracking and flat-cut inner terminals. Delivered directly as inline vector geometry so it renders razor-sharp offline or on any retina screen.">
-                <div class="archive-card__head">
-                  <span class="type-coords">ARCHIVE / 05 · 2026</span>
-                  <span class="status-tag status-tag--live">Live</span>
-                </div>
-                <div class="archive-card__media specimen-frame">
-                  <img data-lazy src="assets/images/archive/type-specimen-proof.svg" alt="Vector proof sheet showing modular letterform construction ratios" width="800" height="500" loading="lazy">
-                </div>
-                <div class="archive-card__body">
-                  <h3 class="archive-card__title">Modular Type Proof 04-A</h3>
-                  <p class="type-body-sm">Production vector construction rules governing the custom Synthopsis geometric wordmark.</p>
-                </div>
-                <div class="archive-card__foot">
-                  <span class="type-label">Outcome</span>
-                  <button type="button" class="archive-card__open" data-open-artifact>Inspect plate</button>
-                </div>
-              </article>
-
-              <article class="archive-card archive-card--half reveal-item"
-                data-archive-card
-                data-category="outcome"
-                data-artifact-id="ARCHIVE / 06"
-                data-status="LIVE"
-                data-year="2026"
-                data-source="SYNTHOPSIS CHRONOLOGY"
-                data-format="COMPARATIVE MATRIX"
-                data-title="Ruled Inscription Timeline"
-                data-desc="Historical progression mapping incised wedge tablets, press rules, raster glyphs and synthetic interfaces."
-                data-detail="Demonstrates the core claim of Synthopsis in one frame: interface design descends directly from the history of writing systems. Implemented live inside this system's documentation and components inventory.">
-                <div class="archive-card__head">
-                  <span class="type-coords">ARCHIVE / 06 · 2026</span>
-                  <span class="status-tag status-tag--live">Live</span>
-                </div>
-                <div class="archive-card__media specimen-frame">
-                  <img data-lazy src="assets/images/archive/inscription-matrix.svg" alt="Ruled matrix comparing incised wedge marks to modern synthetic interface tokens" width="800" height="500" loading="lazy">
-                </div>
-                <div class="archive-card__body">
-                  <h3 class="archive-card__title">Ruled Inscription Timeline</h3>
-                  <p class="type-body-sm">Historical progression from incised wedge tablets to cognitive interface tokens.</p>
-                </div>
-                <div class="archive-card__foot">
-                  <span class="type-label">Outcome</span>
-                  <button type="button" class="archive-card__open" data-open-artifact>Inspect plate</button>
-                </div>
-              </article>
-
-              <!-- Empty filter fallback -->
-              <div id="archive-empty" class="archive-empty" hidden>
-                <span class="type-label type-label--red">ARCHIVE / EMPTY</span>
-                <p class="type-statement">No artifacts match the selected filter.</p>
-                <p class="type-body-sm">Reset the view to browse all six research plates, prototypes and live outcomes.</p>
-                <button type="button" id="archive-reset" class="btn-primary" data-archive-reset>
-                  <span>Reset archive view</span>
-                  <span class="btn__arrow">→</span>
-                </button>
+                <label class="report-sim-toggle">
+                  <input id="report-sim-fail" type="checkbox">
+                  <span>Simulate failed download (test Retry &amp; Copy fallback)</span>
+                </label>
               </div>
             </div>
           </div>
@@ -974,7 +696,7 @@
       </section>
 
       <!-- ================================================================ -->
-      <!-- SECTION 05 / CONTACT US — The Closing Invitation                 -->
+      <!-- SECTION 05 / CONTACT US — Closing Invitation (OUTSIDE Workbench) -->
       <!-- ================================================================ -->
       <section id="contact" class="lab-section" data-section-id="contact" aria-label="05 Contact us">
         <div class="lab-section__inner">
@@ -984,7 +706,7 @@
               <span class="type-mono">05 / CONTACT US</span>
             </div>
             <div class="section-header__category">
-              <span class="type-label">Closing Invitation · Direct Dialogue</span>
+              <span class="type-label">Closing Invitation · Feedback, Support &amp; Collaboration</span>
             </div>
             <div class="section-header__progress">
               <span class="type-coords">05 / 05</span>
@@ -998,7 +720,7 @@
                 <span class="type-label type-label--red">COLLABORATION / OPEN</span>
                 <h2 class="contact-invitation__heading">Begin a direct dialogue with the lab.</h2>
                 <p class="type-body">
-                  Reach out for research collaborations, technical demonstrations, interface critiques or hackathon evaluation inquiries. Messages are read directly by the project team.
+                  Share feedback on a scope analysis, report a verification issue, request a live demonstration or discuss research collaboration with Team CyberDodge.
                 </p>
               </div>
 
@@ -1008,16 +730,16 @@
                   <span class="contact-channel__val">lab@synthopsis.org</span>
                 </div>
                 <div class="contact-channel">
-                  <span class="type-label">Studio location</span>
-                  <span class="contact-channel__val">Bengaluru / Remote</span>
+                  <span class="type-label">Workbench scope</span>
+                  <span class="contact-channel__val">Sections 02 → 03 → 04</span>
                 </div>
                 <div class="contact-channel">
                   <span class="type-label">Response window</span>
                   <span class="contact-channel__val">Within 48 hours</span>
                 </div>
                 <div class="contact-channel">
-                  <span class="type-label">System build</span>
-                  <span class="contact-channel__val">HTML / CSS / JS · v1.0</span>
+                  <span class="type-label">System edition</span>
+                  <span class="contact-channel__val">BriefReady · 2026</span>
                 </div>
               </div>
             </div>
@@ -1051,10 +773,10 @@
                   </label>
                   <select id="contact-reason" name="reason" class="form-field__select" required>
                     <option value="">Select an inquiry category</option>
-                    <option value="Research Collaboration">Research collaboration</option>
+                    <option value="Analysis Feedback / Issue Report">Analysis feedback or issue report</option>
                     <option value="Live Prototype Demo">Live prototype demonstration</option>
+                    <option value="Research Collaboration">Research collaboration</option>
                     <option value="Hackathon / Press Inquiry">Hackathon or press inquiry</option>
-                    <option value="Design &amp; Engineering Review">Design &amp; engineering review</option>
                   </select>
                   <span class="form-field__message" data-field-msg aria-live="polite"></span>
                 </div>
@@ -1064,7 +786,7 @@
                     <span>04 / Message</span>
                     <span class="form-field__req" aria-hidden="true">Required</span>
                   </label>
-                  <textarea id="contact-message" name="message" class="form-field__textarea" placeholder="Share context, questions or how you would like to collaborate." required></textarea>
+                  <textarea id="contact-message" name="message" class="form-field__textarea" placeholder="Share feedback, questions or collaboration context." required></textarea>
                   <span class="form-field__message" data-field-msg aria-live="polite"></span>
                 </div>
 
@@ -1077,30 +799,17 @@
                 </div>
               </form>
 
-              <!-- Calm confirmation panel replacing the form after submission -->
               <div id="form-confirmation" class="form-confirmation" tabindex="-1" role="status" aria-live="polite" hidden>
                 <span class="form-confirmation__tag">Entry logged · <span data-confirm-ref>SYN-0000</span></span>
                 <h3 class="type-subhead">Thank you — your note has been recorded.</h3>
                 <p class="type-body">
-                  In this front-end demonstration, your message stays privately inside your browser session. Next step: review our component inventory or send another inquiry whenever you are ready.
+                  In this front-end build, your message remains privately inside your browser session. Next step: return to the BriefReady workbench or submit another inquiry.
                 </p>
                 <div class="form-confirmation__summary">
-                  <div>
-                    <span class="type-label">From</span>
-                    <p class="type-mono" data-confirm-name>—</p>
-                  </div>
-                  <div>
-                    <span class="type-label">Reply address</span>
-                    <p class="type-mono" data-confirm-email>—</p>
-                  </div>
-                  <div>
-                    <span class="type-label">Topic</span>
-                    <p class="type-mono" data-confirm-reason>—</p>
-                  </div>
-                  <div>
-                    <span class="type-label">Expected reply</span>
-                    <p class="type-mono">Within 48 hours</p>
-                  </div>
+                  <div><span class="type-label">From</span><p class="type-mono" data-confirm-name>—</p></div>
+                  <div><span class="type-label">Reply address</span><p class="type-mono" data-confirm-email>—</p></div>
+                  <div><span class="type-label">Topic</span><p class="type-mono" data-confirm-reason>—</p></div>
+                  <div><span class="type-label">Expected reply</span><p class="type-mono">Within 48 hours</p></div>
                 </div>
                 <div>
                   <button type="button" class="btn-secondary" data-confirm-reset>Send another message →</button>
@@ -1112,24 +821,26 @@
       </section>
     </main>
 
-    <!-- Footer repeating wordmark, section index, project links & system note -->
+    <!-- Footer -->
     <footer class="site-footer" aria-label="Site footer">
       <div class="site-footer__inner">
         <div class="site-footer__brand">
-          <svg class="site-footer__wordmark" viewBox="0 0 1210 220" width="280" height="51" role="img" aria-label="Synthopsis">
-            <path d="M26 74h86v26H32c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26H0v-26h80c4 0 6-2 6-5s-2-5-6-5H26C10 136 0 126 0 110v-10c0-16 10-26 26-26z"/>
-            <path d="M132 74h28v54c0 10 6 16 16 16h38V74h28v104c0 22-14 34-36 34h-56v-26h50c10 0 14-4 14-12v-4h-42c-24 0-40-16-40-40V74z"/>
-            <path d="M262 74h76c22 0 36 14 36 36v62h-28v-58c0-10-6-14-16-14h-40v72h-28V74z"/>
-            <path d="M406 18h28v56h50v26h-50v36c0 8 4 12 12 12h34v24h-40c-22 0-34-12-34-34v-38h-16V74h16V18z"/>
-            <path d="M506 18h28v56h46c22 0 36 14 36 36v62h-28v-58c0-10-6-14-16-14h-38v72h-28V18z"/>
-            <path fill-rule="evenodd" d="M668 74h60c22 0 36 14 36 36v26c0 22-14 36-36 36h-60c-22 0-36-14-36-36v-26c0-22 14-36 36-36zm6 26c-8 0-14 6-14 14v18c0 8 6 14 14 14h48c8 0 14-6 14-14v-18c0-8-6-14-14-14h-48z"/>
-            <path fill-rule="evenodd" d="M782 74h78c22 0 36 14 36 36v26c0 22-14 36-36 36h-50v40h-28V74zm28 26v46h44c8 0 14-6 14-14v-18c0-8-6-14-14-14h-44z"/>
-            <path d="M942 74h86v26h-80c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26h-88v-26h80c4 0 6-2 6-5s-2-5-6-5h-54c-16 0-26-10-26-26v-10c0-16 10-26 26-26z"/>
-            <path d="M1048 22h28v26h-28V22zm0 52h28v98h-28V74z"/>
-            <path d="M1120 74h86v26h-80c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26h-88v-26h80c4 0 6-2 6-5s-2-5-6-5h-54c-16 0-26-10-26-26v-10c0-16 10-26 26-26z"/>
+          <svg class="site-footer__wordmark" viewBox="0 0 1280 232" width="280" height="51" role="img" aria-label="Synthopsis">
+            <g fill="#e3e3e0">
+              <path d="M26 70h74c14 0 22 8 22 18v8H42c-6 0-10 3-10 8s4 8 10 8h58c18 0 30 11 30 28v10c0 17-12 28-30 28H24c-14 0-22-8-22-18v-8h84c6 0 10-3 10-8s-4-8-10-8H28C11 136 0 125 0 108V98c0-17 11-28 26-28z"/>
+              <path d="M142 70h30v58c0 12 7 18 19 18h36V70h30v114c0 24-15 38-40 38h-58c-12 0-18-7-18-17v-11h54c11 0 16-5 16-14v-6h-41c-25 0-40-15-40-40V70h12z"/>
+              <path d="M280 70h78c24 0 39 15 39 39v69h-30v-63c0-11-6-17-17-17h-40v80h-30V70z"/>
+              <path d="M430 16h30v54h44v26h-44v38c0 10 5 15 15 15h30v29h-38c-24 0-37-13-37-37V96h-18V70h18V16z"/>
+              <path d="M526 16h30v54h46c24 0 39 15 39 39v69h-30v-63c0-11-6-17-17-17h-38v80h-30V16z"/>
+              <path fill-rule="evenodd" d="M698 70h58c24 0 39 15 39 39v30c0 24-15 39-39 39h-58c-24 0-39-15-39-39v-30c0-24 15-39 39-39zm4 28c-8 0-13 5-13 13v26c0 8 5 13 13 13h50c8 0 13-5 13-13v-26c0-8-5-13-13-13h-50z"/>
+              <path fill-rule="evenodd" d="M816 70h78c24 0 39 15 39 39v30c0 24-15 39-39 39h-48v44h-30V70zm30 28v52h44c8 0 13-5 13-13v-26c0-8-5-13-13-13h-44z"/>
+              <path d="M976 70h74c14 0 22 8 22 18v8h-80c-6 0-10 3-10 8s4 8 10 8h58c18 0 30 11 30 28v10c0 17-12 28-30 28h-76c-14 0-22-8-22-18v-8h84c6 0 10-3 10-8s-4-8-10-8h-58c-17 0-28-11-28-28V98c0-17 11-28 26-28z"/>
+              <path d="M1098 18h30v30h-30V18zm0 52h30v108h-30V70z"/>
+              <path d="M1174 70h74c14 0 22 8 22 18v8h-80c-6 0-10 3-10 8s4 8 10 8h58c18 0 30 11 30 28v10c0 17-12 28-30 28h-76c-14 0-22-8-22-18v-8h84c6 0 10-3 10-8s-4-8-10-8h-58c-17 0-28-11-28-28V98c0-17 11-28 26-28z"/>
+            </g>
           </svg>
           <p class="site-footer__note">
-            A laboratory for human cognition, expressed as a living visual system. Built directly with HTML, CSS and JavaScript.
+            BriefReady cognitive scope workbench by Team CyberDodge. AI suggests, deterministic checks verify evidence, and a human decides what is confirmed.
           </p>
         </div>
 
@@ -1146,7 +857,7 @@
           <h3 class="site-footer__heading">System Routes</h3>
           <a href="html/components.html" class="site-footer__link">Components <span>UI</span></a>
           <a href="html/loading.html" class="site-footer__link">Loading state <span>SYS</span></a>
-          <a href="html/legal.html" class="site-footer__link">Legal &amp; credits <span>DOC</span></a>
+          <a href="html/legal.html" class="site-footer__link">Legal &amp; limits <span>DOC</span></a>
           <a href="html/404.html" class="site-footer__link">404 utility <span>ERR</span></a>
         </div>
       </div>
@@ -1154,68 +865,40 @@
       <div class="site-footer__bottom">
         <span class="site-footer__status">
           <span class="site-footer__status-dot" aria-hidden="true"></span>
-          <span>System / Active · Five-section architecture</span>
+          <span>Workbench / Sections 02–04 · Five-section architecture</span>
         </span>
-        <span>Keys 1–5 navigate sections · Esc closes overlays</span>
-        <span>© 2026 Synthopsis</span>
+        <span>Keys 1–5 navigate sections · Esc closes modals</span>
+        <span>© 2026 Synthopsis · Team CyberDodge</span>
       </div>
     </footer>
   </div>
 
-  <!-- Wide Archive Inspection Overlay Modal -->
-  <div id="archive-modal" class="archive-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="archive-modal-title">
+  <!-- Wide Draft Report Preview Modal -->
+  <div id="report-modal" class="archive-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="report-modal-title">
     <div class="archive-modal__panel">
       <div class="archive-modal__topbar">
         <div class="u-flex u-items-center u-gap-3">
           <span class="u-red-dot" aria-hidden="true"></span>
-          <span class="type-mono" data-modal-id>ARCHIVE / 01</span>
-          <span class="status-tag" data-modal-status>CONCEPTUAL</span>
+          <span id="report-modal-title" class="type-mono">PREVIEW REPORT · DRAFT — HUMAN REVIEW REQUIRED</span>
         </div>
-        <button type="button" class="btn-tertiary" data-modal-close aria-label="Close artifact overlay">Close ×</button>
+        <button type="button" id="report-modal-close" class="btn-tertiary" aria-label="Close report preview">Close ×</button>
       </div>
-
-      <div class="archive-modal__body">
-        <div class="archive-modal__media">
-          <img data-modal-img src="assets/images/origin/human-neuron.jpg" alt="" class="specimen-img">
-        </div>
-        <div class="archive-modal__info">
-          <div class="u-flex-col u-gap-3">
-            <h3 id="archive-modal-title" class="type-subhead" data-modal-title>Dendritic Attention Map</h3>
-            <p class="type-body" data-modal-desc></p>
-            <p class="type-body-sm" data-modal-detail></p>
-          </div>
-          <div class="archive-modal__specs">
-            <div class="archive-modal__spec">
-              <span class="type-label">Year</span>
-              <span class="type-mono" data-modal-year>2025</span>
-            </div>
-            <div class="archive-modal__spec">
-              <span class="type-label">Category</span>
-              <span class="type-mono" data-modal-category>RESEARCH</span>
-            </div>
-            <div class="archive-modal__spec">
-              <span class="type-label">Source</span>
-              <span class="type-mono" data-modal-source>LAB</span>
-            </div>
-            <div class="archive-modal__spec">
-              <span class="type-label">Format</span>
-              <span class="type-mono" data-modal-format>PLATE</span>
-            </div>
-          </div>
-        </div>
+      <div class="archive-modal__scroll">
+        <pre id="report-preview-pre" class="report-preview-pre"></pre>
       </div>
-
       <div class="archive-modal__controls">
-        <span class="type-coords" data-modal-position>01 / 06</span>
-        <div class="archive-modal__nav">
-          <button type="button" class="btn-tertiary" data-modal-prev>← Previous</button>
-          <button type="button" class="btn-tertiary" data-modal-next>Next →</button>
+        <span class="type-coords">UNRESOLVED ITEMS REMAIN CLEARLY LABELLED</span>
+        <div class="u-flex u-gap-2 u-wrap">
+          <button type="button" id="report-modal-copy" class="btn-tertiary">Copy report content</button>
+          <button type="button" id="report-modal-download" class="btn-primary btn-primary--signal">
+            <span>Download draft report</span><span class="btn__arrow">→</span>
+          </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Initialization-ordered JavaScript modules (00 -> 20) -->
+  <!-- Initialization-ordered JavaScript modules (00 -> 23) -->
   <script src="js/01-dom-cache.js"></script>
   <script src="js/02-navigation.js"></script>
   <script src="js/03-menu-controller.js"></script>
@@ -1236,6 +919,9 @@
   <script src="js/18-keyboard-controls.js"></script>
   <script src="js/19-loading-state.js"></script>
   <script src="js/20-analytics-hooks.js"></script>
+  <script src="js/21-workbench-engine.js"></script>
+  <script src="js/22-workbench-store.js"></script>
+  <script src="js/23-workbench-render.js"></script>
   <script src="js/00-app-entry.js"></script>
 </body>
 </html>

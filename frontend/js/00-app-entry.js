@@ -49,6 +49,7 @@
     if (app.modules.archiveFilter) app.modules.archiveFilter.init();
     if (app.modules.archiveModal) app.modules.archiveModal.init();
     if (app.modules.contactForm) app.modules.contactForm.init();
+    if (app.modules.workbenchRender) app.modules.workbenchRender.init();
 
     // 6. Progressive enhancements & accessibility utilities
     if (app.modules.cursorSystem) app.modules.cursorSystem.init();

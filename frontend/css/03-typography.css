@@ -1,44 +1,49 @@
-/* 03-typography.css — Display, interface and technical type roles */
+/* 03-typography.css — S++ optical hierarchy across display, interface & technical roles */
 
 body {
   font-family: var(--font-interface);
   font-size: var(--text-base);
   color: var(--color-void);
   background-color: var(--color-paper);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
 }
 
 .type-display {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: var(--tracking-tight);
-  line-height: 0.96;
+  line-height: 0.92;
   color: var(--color-void);
+  text-wrap: balance;
 }
 
 .type-section-title {
   font-family: var(--font-display);
   font-size: var(--text-3xl);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: var(--tracking-tight);
-  line-height: 0.95;
+  line-height: 0.94;
   color: var(--color-void);
+  text-wrap: balance;
 }
 
 .type-subhead {
   font-family: var(--font-display);
   font-size: var(--text-2xl);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: var(--tracking-snug);
-  line-height: 1.08;
+  line-height: 1.06;
   color: var(--color-void);
+  text-wrap: balance;
 }
 
 .type-statement {
   font-family: var(--font-interface);
-  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+  font-size: clamp(1.2rem, 2.05vw, 1.75rem);
   font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
+  letter-spacing: -0.028em;
+  line-height: 1.18;
   color: var(--color-void);
 }
 
@@ -46,16 +51,17 @@ body {
   font-family: var(--font-interface);
   font-size: var(--text-md);
   font-weight: 400;
-  line-height: 1.62;
+  line-height: 1.6;
   color: var(--color-void-soft);
-  max-width: 62ch;
+  max-width: 64ch;
+  text-wrap: pretty;
 }
 
 .type-body-sm {
   font-family: var(--font-interface);
-  font-size: 0.9375rem;
+  font-size: 0.9rem;
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--color-ink-muted);
 }
 
@@ -66,40 +72,39 @@ body {
   letter-spacing: var(--tracking-wide);
   line-height: 1.3;
   text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
 }
 
 .type-label {
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: var(--tracking-wider);
-  line-height: 1.2;
+  line-height: 1.25;
   text-transform: uppercase;
   color: var(--color-ink-muted);
+  font-variant-numeric: tabular-nums;
 }
 
-.type-label--void {
-  color: var(--color-void);
-}
-
-.type-label--red {
-  color: var(--color-signal-red);
-}
+.type-label--void { color: var(--color-void); }
+.type-label--red  { color: var(--color-signal-red); }
+.type-label--ok   { color: var(--color-ok-ink); }
+.type-label--warn { color: var(--color-warn-ink); }
 
 .type-annotation {
   font-family: var(--font-interface);
-  font-size: clamp(0.95rem, 1.25vw, 1.125rem);
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   color: var(--color-ink-muted);
 }
 
 .type-num-lg {
   font-family: var(--font-display);
   font-size: var(--text-num);
-  font-weight: 500;
-  letter-spacing: -0.05em;
-  line-height: 0.88;
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.85;
   font-variant-numeric: tabular-nums;
 }
 
@@ -109,4 +114,5 @@ body {
   letter-spacing: var(--tracking-wider);
   font-variant-numeric: tabular-nums;
   color: var(--color-ink-subtle);
+  text-transform: uppercase;
 }

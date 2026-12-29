@@ -1,29 +1,29 @@
-/* 04-page-frame.css — Outer technical canvas, utility strip, section frame & footer */
+/* 04-page-frame.css — Outer technical canvas, utility strip, section frame, workbench ribbon & footer */
 
 .page-shell {
   position: relative;
   min-height: 100vh;
   background-color: var(--color-paper);
   background-image:
-    radial-gradient(rgba(18, 18, 16, 0.03) 1px, transparent 0);
+    radial-gradient(rgba(16, 16, 14, 0.032) 1px, transparent 0);
   background-size: 24px 24px;
 }
 
+/* Tactile monochrome archival paper grain */
 .page-shell::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.08) 0%,
-    rgba(228, 228, 226, 0) 22%,
-    rgba(210, 210, 206, 0.14) 100%
-  );
+  z-index: var(--z-grain);
+  background-image: url("../assets/textures/paper-grain.svg");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  opacity: 0.72;
+  mix-blend-mode: multiply;
 }
 
-/* Shallow top utility strip mirroring the reference top header band */
+/* Shallow top utility strip mirroring reference drafting header */
 .utility-strip {
   position: relative;
   z-index: var(--z-content);
@@ -51,7 +51,7 @@
 .utility-strip__brand svg {
   height: 18px;
   width: auto;
-  fill: var(--color-void);
+  display: block;
 }
 
 .utility-strip__meta {
@@ -63,7 +63,7 @@
   border-inline: var(--rule-primary);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
   color: var(--color-void);
@@ -74,20 +74,13 @@
   color: var(--color-grid-gray);
 }
 
-.utility-strip__mark {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  height: 100%;
-}
-
 /* Main document container */
 .site-main {
   position: relative;
   z-index: var(--z-content);
 }
 
-/* Shared section structure */
+/* Shared section frame */
 .lab-section {
   position: relative;
   border-bottom: var(--rule-primary);
@@ -113,7 +106,7 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: end;
   border-bottom: var(--rule-primary);
-  padding-block: var(--space-4) var(--space-3);
+  padding-block: var(--space-5) var(--space-3);
   gap: var(--space-3);
 }
 
@@ -140,6 +133,7 @@
 .section-header__category {
   grid-column: 4 / 10;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
 }
@@ -168,11 +162,106 @@
   transition: width var(--dur-slow) var(--ease-mechanical);
 }
 
+/* Workbench continuity ribbon — strictly shown inside Sections 02, 03, 04 */
+.wb-ribbon {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-inline: var(--rule-primary);
+  border-bottom: var(--rule-primary);
+  background-color: var(--color-paper-deep);
+}
+
+.wb-ribbon__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  background-color: var(--color-void);
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+}
+
+.wb-ribbon__tag::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background-color: var(--color-signal-red);
+}
+
+.wb-ribbon__steps {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.wb-ribbon__step {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-ink-subtle);
+  padding-bottom: 2px;
+  border-bottom: 1.5px solid transparent;
+  transition: color var(--dur-fast) var(--ease-cut), border-color var(--dur-fast) var(--ease-cut);
+}
+
+.wb-ribbon__step:hover {
+  color: var(--color-void);
+}
+
+.wb-ribbon__step.is-current {
+  color: var(--color-void);
+  font-weight: 600;
+  border-bottom-color: var(--color-signal-red);
+}
+
+.wb-ribbon__arrow {
+  color: var(--color-grid-gray);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+}
+
+.wb-ribbon__engine {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+.wb-engine-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-grid-gray);
+  display: inline-block;
+}
+
+.wb-engine-dot.is-api {
+  background-color: var(--color-ok-rule);
+}
+
+.wb-engine-dot.is-busy {
+  background-color: var(--color-signal-red);
+}
+
 /* Standalone route masthead (html/*.html) */
 .standalone-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-3);
   padding: var(--space-3) var(--frame-pad);
   border-bottom: var(--rule-primary);
   background-color: var(--color-paper-deep);
@@ -188,6 +277,7 @@
   text-transform: uppercase;
   padding: var(--space-1) var(--space-2);
   border: var(--rule-secondary);
+  background-color: var(--color-paper-light);
   transition: background-color var(--dur-fast) var(--ease-cut),
               color var(--dur-fast) var(--ease-cut),
               border-color var(--dur-fast) var(--ease-cut);
@@ -211,11 +301,11 @@
 .site-footer__inner {
   max-width: var(--frame-max);
   margin-inline: auto;
-  padding: var(--space-6) var(--frame-pad) var(--space-4);
+  padding: var(--space-6) var(--frame-pad) var(--space-5);
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--space-4);
-  border-bottom: 1px solid rgba(228, 228, 226, 0.2);
+  border-bottom: 1px solid rgba(227, 227, 224, 0.18);
 }
 
 .site-footer__brand {
@@ -226,17 +316,17 @@
 }
 
 .site-footer__wordmark {
-  width: min(320px, 100%);
+  width: min(300px, 100%);
   height: auto;
-  fill: var(--color-paper);
+  display: block;
 }
 
 .site-footer__note {
   font-family: var(--font-interface);
   font-size: 0.9375rem;
-  color: rgba(228, 228, 226, 0.72);
-  max-width: 38ch;
-  line-height: 1.5;
+  color: rgba(227, 227, 224, 0.72);
+  max-width: 40ch;
+  line-height: 1.55;
 }
 
 .site-footer__col {
@@ -255,9 +345,9 @@
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
-  color: rgba(228, 228, 226, 0.56);
+  color: rgba(227, 227, 224, 0.56);
   padding-bottom: var(--space-2);
-  border-bottom: 1px solid rgba(228, 228, 226, 0.16);
+  border-bottom: 1px solid rgba(227, 227, 224, 0.16);
 }
 
 .site-footer__link {
@@ -268,7 +358,7 @@
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  color: rgba(228, 228, 226, 0.88);
+  color: rgba(227, 227, 224, 0.88);
   padding-block: var(--space-1);
   border-bottom: 1px solid transparent;
   transition: color var(--dur-fast) var(--ease-cut),
@@ -281,7 +371,7 @@
 }
 
 .site-footer__link span {
-  color: rgba(228, 228, 226, 0.45);
+  color: rgba(227, 227, 224, 0.45);
 }
 
 .site-footer__bottom {
@@ -297,7 +387,7 @@
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
-  color: rgba(228, 228, 226, 0.58);
+  color: rgba(227, 227, 224, 0.58);
 }
 
 .site-footer__status {
@@ -311,4 +401,30 @@
   height: 6px;
   background-color: var(--color-signal-red);
   display: inline-block;
+}
+
+/* Subtle non-blocking toast notification for copy/save feedback */
+.wb-toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-4);
+  z-index: var(--z-toast);
+  transform: translate(-50%, 16px);
+  padding: 10px 18px;
+  background-color: var(--color-void);
+  color: var(--color-paper);
+  border: 1px solid var(--color-void);
+  border-left: 3px solid var(--color-signal-red);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-cut), transform var(--dur-mid) var(--ease-mechanical);
+}
+
+.wb-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }

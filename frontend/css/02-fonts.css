@@ -1,31 +1,30 @@
-/* 02-fonts.css — Font definitions with resilient system fallbacks
+/* 02-fonts.css — CSP-safe local font roles (zero external CDN requests)
  *
- * Self-hosted font files can be placed in:
+ * Self-hosted font binaries can be dropped into:
  *   assets/fonts/display/
  *   assets/fonts/interface/
  *   assets/fonts/mono/
- * Online Google Fonts links are loaded non-blockingly in <head>;
- * when offline or restricted, clean geometric sans/mono system stacks keep
- * hierarchy and spacing intact without blocking first paint.
+ * Because FastAPI enforces `default-src 'self'`, the stack below relies purely
+ * on local high-craft geometric sans and monospace faces with zero blocked requests.
  */
 
 @font-face {
   font-family: "Synthopsis Display Local";
-  src: local("Space Grotesk"), local("Helvetica Neue"), local("Arial");
+  src: local("Space Grotesk"), local("Segoe UI Variable Display"), local("Helvetica Neue"), local("Arial");
   font-weight: 400 700;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Synthopsis Interface Local";
-  src: local("Inter"), local("Geist"), local("Segoe UI"), local("Helvetica Neue");
+  src: local("Inter"), local("Segoe UI Variable Text"), local("Segoe UI"), local("Helvetica Neue");
   font-weight: 400 600;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Synthopsis Mono Local";
-  src: local("JetBrains Mono"), local("IBM Plex Mono"), local("Consolas"), local("Courier New");
-  font-weight: 400 500;
+  src: local("JetBrains Mono"), local("Cascadia Code"), local("IBM Plex Mono"), local("Consolas");
+  font-weight: 400 600;
   font-display: swap;
 }

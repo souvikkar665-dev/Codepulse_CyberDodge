@@ -1,23 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1210 220" role="img" aria-label="Synthopsis">
-  <!-- Geometric modular wordmark crafted to mirror the reference display grammar -->
-  <!-- s -->
-  <path class="wm-glyph" d="M26 74h86v26H32c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26H0v-26h80c4 0 6-2 6-5s-2-5-6-5H26C10 136 0 126 0 110v-10c0-16 10-26 26-26z"/>
-  <!-- y -->
-  <path class="wm-glyph" d="M132 74h28v54c0 10 6 16 16 16h38V74h28v104c0 22-14 34-36 34h-56v-26h50c10 0 14-4 14-12v-4h-42c-24 0-40-16-40-40V74z"/>
-  <!-- n -->
-  <path class="wm-glyph" d="M262 74h76c22 0 36 14 36 36v62h-28v-58c0-10-6-14-16-14h-40v72h-28V74z"/>
-  <!-- t -->
-  <path class="wm-glyph" d="M406 18h28v56h50v26h-50v36c0 8 4 12 12 12h34v24h-40c-22 0-34-12-34-34v-38h-16V74h16V18z"/>
-  <!-- h -->
-  <path class="wm-glyph" d="M506 18h28v56h46c22 0 36 14 36 36v62h-28v-58c0-10-6-14-16-14h-38v72h-28V18z"/>
-  <!-- o -->
-  <path class="wm-glyph" fill-rule="evenodd" d="M668 74h60c22 0 36 14 36 36v26c0 22-14 36-36 36h-60c-22 0-36-14-36-36v-26c0-22 14-36 36-36zm6 26c-8 0-14 6-14 14v18c0 8 6 14 14 14h48c8 0 14-6 14-14v-18c0-8-6-14-14-14h-48z"/>
-  <!-- p -->
-  <path class="wm-glyph" fill-rule="evenodd" d="M782 74h78c22 0 36 14 36 36v26c0 22-14 36-36 36h-50v40h-28V74zm28 26v46h44c8 0 14-6 14-14v-18c0-8-6-14-14-14h-44z"/>
-  <!-- s -->
-  <path class="wm-glyph" d="M942 74h86v26h-80c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26h-88v-26h80c4 0 6-2 6-5s-2-5-6-5h-54c-16 0-26-10-26-26v-10c0-16 10-26 26-26z"/>
-  <!-- i -->
-  <path class="wm-glyph" d="M1048 22h28v26h-28V22zm0 52h28v98h-28V74z"/>
-  <!-- s -->
-  <path class="wm-glyph" d="M1120 74h86v26h-80c-4 0-6 2-6 5s2 5 6 5h56c16 0 26 10 26 26v10c0 16-10 26-26 26h-88v-26h80c4 0 6-2 6-5s-2-5-6-5h-54c-16 0-26-10-26-26v-10c0-16 10-26 26-26z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 232" role="img" aria-label="synthopsis">
+  <!-- S++ Sculpted geometric modular wordmark: rounded outer elbows, crisp flat terminals, unified bar weight -->
+  <g fill="#10100e">
+    <!-- s -->
+    <path class="wm-glyph" d="M26 70h74c14 0 22 8 22 18v8H42c-6 0-10 3-10 8s4 8 10 8h58c18 0 30 11 30 28v10c0 17-12 28-30 28H24c-14 0-22-8-22-18v-8h84c6 0 10-3 10-8s-4-8-10-8H28C11 136 0 125 0 108V98c0-17 11-28 26-28z"/>
+    <!-- y -->
+    <path class="wm-glyph" d="M142 70h30v58c0 12 7 18 19 18h36V70h30v114c0 24-15 38-40 38h-58c-12 0-18-7-18-17v-11h54c11 0 16-5 16-14v-6h-41c-25 0-40-15-40-40V70h12z"/>
+    <!-- n -->
+    <path class="wm-glyph" d="M280 70h78c24 0 39 15 39 39v69h-30v-63c0-11-6-17-17-17h-40v80h-30V70z"/>
+    <!-- t -->
+    <path class="wm-glyph" d="M430 16h30v54h44v26h-44v38c0 10 5 15 15 15h30v29h-38c-24 0-37-13-37-37V96h-18V70h18V16z"/>
+    <!-- h -->
+    <path class="wm-glyph" d="M526 16h30v54h46c24 0 39 15 39 39v69h-30v-63c0-11-6-17-17-17h-38v80h-30V16z"/>
+    <!-- o -->
+    <path class="wm-glyph" fill-rule="evenodd" d="M698 70h58c24 0 39 15 39 39v30c0 24-15 39-39 39h-58c-24 0-39-15-39-39v-30c0-24 15-39 39-39zm4 28c-8 0-13 5-13 13v26c0 8 5 13 13 13h50c8 0 13-5 13-13v-26c0-8-5-13-13-13h-50z"/>
+    <!-- p -->
+    <path class="wm-glyph" fill-rule="evenodd" d="M816 70h78c24 0 39 15 39 39v30c0 24-15 39-39 39h-48v44h-30V70zm30 28v52h44c8 0 13-5 13-13v-26c0-8-5-13-13-13h-44z"/>
+    <!-- s -->
+    <path class="wm-glyph" d="M976 70h74c14 0 22 8 22 18v8h-80c-6 0-10 3-10 8s4 8 10 8h58c18 0 30 11 30 28v10c0 17-12 28-30 28h-76c-14 0-22-8-22-18v-8h84c6 0 10-3 10-8s-4-8-10-8h-58c-17 0-28-11-28-28V98c0-17 11-28 26-28z"/>
+    <!-- i -->
+    <path class="wm-glyph" d="M1098 18h30v30h-30V18zm0 52h30v108h-30V70z"/>
+    <!-- s -->
+    <path class="wm-glyph" d="M1174 70h74c14 0 22 8 22 18v8h-80c-6 0-10 3-10 8s4 8 10 8h58c18 0 30 11 30 28v10c0 17-12 28-30 28h-76c-14 0-22-8-22-18v-8h84c6 0 10-3 10-8s-4-8-10-8h-58c-17 0-28-11-28-28V98c0-17 11-28 26-28z"/>
+  </g>
 </svg>
