@@ -61,6 +61,7 @@ _FEATURES: list[tuple[str, str]] = [
     ("Reports", r"reports?(?: generation)?"),
     ("Order tracking", r"order tracking|track (?:their |the )?orders?"),
     ("Inventory management", r"inventory|stock management"),
+    ("Mobile support", r"\bon mobile\b|\bmobile devices?\b"),
 ]
 _FEATURE_PATTERNS = [(name, re.compile(rf"(?<![\w-])(?:{pattern})(?![\w-])", re.IGNORECASE)) for name, pattern in _FEATURES]
 
@@ -78,15 +79,22 @@ _NAMED_PAGES = re.compile(
 )
 _SINGLE_PAGE_NAME = re.compile(r"\b((?:home|about(?: us)?|services|contact(?: us)?|pricing|portfolio|team)\s+page)\b", re.IGNORECASE)
 
+
 _DATE = CONCRETE_DATE.pattern
 _DEADLINE = [
+    # Delivery, completion or launch date
+    re.compile(
+        rf"\b(?:delivery|completion|launch)\s+date\s+(?:is|of|:)?\s*{_DATE}",
+        re.IGNORECASE
+    ),
+    re.compile(rf"\btarget\s+(?:delivery|completion|launch)\s+(?:date\s+)?(?:is|of|:)?\s*{_DATE}", re.IGNORECASE),
     re.compile(rf"\b(?:by|before|on or before|due(?: on| by)?|deadline(?: is| of|:)?|launch(?:ing)? on|ready (?:by|on)|needed (?:by|on))\s+(?:the\s+|next\s+|this\s+|coming\s+)?{_DATE}", re.IGNORECASE),
     re.compile(rf"\b(?:within|in|after)\s+(?:the\s+next\s+|about\s+|around\s+)?{DURATION}\b", re.IGNORECASE),
     re.compile(rf"\b(?:deadline|timeline)\s+(?:is|of|:)?\s*(?:about\s+|around\s+)?{DURATION}\b", re.IGNORECASE),
     re.compile(rf"\b{DURATION}\s+(?:deadline|timeline|from now|time)\b", re.IGNORECASE),
     re.compile(rf"\b(?:by|before)\s+(?:next\s+|this\s+)?(?:week|month|year|{MONTH})\b", re.IGNORECASE),
     re.compile(rf"\b(?:deliver(?:ed|y)?|launch(?:ed)?|live|ready|finish(?:ed)?)\s+in\s+{MONTH}\b", re.IGNORECASE),
-    re.compile(r"\b(?:next (?:week|month)|this (?:week|month)|in a few (?:days|weeks|months)|in a couple of (?:days|weeks))\b", re.IGNORECASE),
+    re.compile(r"\b(?:deliver(?:y|ed)?|deadline|timeline|launch|ready|complete|finish)\b[^.!?;\n]{0,50}\b(?:next (?:week|month)|this (?:week|month)|in a few (?:days|weeks|months)|in a couple of (?:days|weeks))\b|\b(?:next (?:week|month)|this (?:week|month)|in a few (?:days|weeks|months)|in a couple of (?:days|weeks))\b[^.!?;\n]{0,50}\b(?:deliver(?:y|ed)?|deadline|timeline|launch|ready|complete|finish)\b", re.IGNORECASE),
 ]
 
 _CONTENT_NOUN = r"(?:content|text|copy(?:writing)?|images|photos?|photographs|pictures|videos?|logo|material|product details|descriptions)"
@@ -115,15 +123,16 @@ _CLAUSE_PATTERNS: list[tuple[str, str, re.Pattern[str]]] = [
     ("constraint", "Works on mobile and other devices", re.compile(
         r"\b(?:mobile[\s-](?:friendly|responsive)|responsive|(?:work|works|working|run|open)s? (?:well )?on (?:all )?(?:mobiles?|phones?|android|ios|iphones?|tablets?|desktops?|all devices)(?:(?: and | & |, )(?:mobiles?|phones?|android|ios|tablets?|desktops?))*)\b",
         re.IGNORECASE)),
-    ("constraint", "Brand rules to follow", re.compile(
-        r"\b(?:our |use (?:our |the )?)?(?:brand (?:colou?rs?|guidelines?|guide)|existing (?:logo|branding|colou?rs?))\b", re.IGNORECASE)),
+    ("design", "Brand colours / visual guidelines", re.compile(
+    r"\b(?:our |use (?:our |the )?)?(?:brand (?:colou?rs?|guidelines?|guide)|existing (?:logo|branding|colou?rs?))\b",
+    re.IGNORECASE)),
     ("dependency", "Depends on another step", re.compile(
         r"\b(?:depends on|dependent on|waiting (?:for|on)|once (?:we|the|our)|after (?:we|the|our)|only after)\b[^.!?;,\n]{3,80}", re.IGNORECASE)),
     ("acceptance", "Completion condition", re.compile(
         r"\b(?:(?:considered |counts as )?(?:done|complete|finished) (?:when|once|if)|acceptance criteria|sign[\s-]?off|(?:must|should) (?:load|open)s? (?:in|within|under)|(?:should|must) not take (?:more|longer) than)\b[^.!?;\n]{0,100}", re.IGNORECASE)),
     ("hosting", "Hosting / domain", re.compile(
         r"(?:\b(?:we|i|you)(?:\s+|['\u2019](?:ll|ve)\s+)(?:(?:will|already|also)\s+)?(?:have|handle|manage|take care of|buy|provide|arrange)\s+(?:a |the |our |my )?)?"
-        r"\b(?:web\s?hosting|hosting|hosted on [\w.]+|host it(?: on [\w.]+)?|domain(?: name)?|deploy(?:ment|ed)?(?: (?:on|to) [\w.]+)?)\b"
+   r"\b(?:web\s?hosting|hosting|hosted on [\w.]+|host it(?: on [\w.]+)?|deploy(?:ment|ed)?(?: (?:on|to) [\w.]+)?)\b"
         r"(?:\s+(?:is |will be )?(?:already )?(?:ready|bought|purchased|included|on [\w.]+))?", re.IGNORECASE)),
     ("responsibility", "Ongoing responsibility", re.compile(
         r"\b(?:maintenance|maintain(?:ing)? (?:it|the \w+)|after[\s-]launch support|ongoing support|monthly updates)\b", re.IGNORECASE)),
@@ -187,6 +196,9 @@ def extract(text: str) -> list[Candidate]:
 
     polite = [(m.start(), m.end()) for m in _POLITE.finditer(text)]
     for match in VAGUE_PATTERN.finditer(text):
+        if match.group(1).lower() == "something like":
+            continue
+
         if any(s <= match.start() < e for s, e in polite):
             continue
         term = match.group(1).lower()
