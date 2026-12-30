@@ -10,6 +10,7 @@
 
   const USERS = "synthopsis_users_v1";
   const SKIP_ONCE = "synthopsis_skip_intro";
+  const FRESH_LOGIN = "synthopsis_fresh_login";
   const WORKSPACE = "synthopsis_briefready_state_v1";
   const INTROS = ["assets/intro/introvideo.mp4", "assets/intro/introvideo.mp3"];
   const MIN_PASSWORD_LEN = 6;
@@ -31,13 +32,20 @@
   }
 
   let current = "";
+  let currentDisplayName = "";
   let mode = users.length ? "enter" : "register";
   let passwordSetup = false;
   let signIn;
   const ready = new Promise((resolve) => { signIn = resolve; });
   let reveal;
   const revealed = new Promise((resolve) => { reveal = resolve; });   // after the opening transition
-  app.gate = { ready, revealed, cinematic: false, userKey: () => current.toLowerCase() };
+  app.gate = {
+    ready,
+    revealed,
+    cinematic: false,
+    userKey: () => current.toLowerCase(),
+    displayName: () => currentDisplayName || current
+  };
 
   const find = (id) => users.find((u) => u.toLowerCase() === id.toLowerCase());
 
@@ -199,7 +207,11 @@
       releaseIntroLock();
       login.hidden = false;
       render();
-      $("gate-id").focus({ preventScroll: true });
+      if (freshLogin) {
+        clearLoginForm();
+        login.classList.add("is-entering");
+      }
+      $("gate-full-name").focus({ preventScroll: true });
     };
     if (calm() || skip) {
       stopVideo();
@@ -291,7 +303,7 @@
 
   function say(text, inputId) {
     $("gate-error").textContent = text || "";
-    ["gate-id", "gate-password", "gate-password-confirm", "gate-email", "gate-terms"].forEach((id) => {
+    ["gate-full-name", "gate-id", "gate-password", "gate-password-confirm", "gate-email", "gate-terms"].forEach((id) => {
       $(id).setAttribute("aria-invalid", String(id === inputId));
     });
     if (inputId) $(inputId).focus();
@@ -315,6 +327,19 @@
     $("gate-updates").checked = Boolean(known && profile(saved).updates);
   }
 
+  function clearLoginForm() {
+    $("gate-full-name").value = "";
+    $("gate-id").value = "";
+    $("gate-password").value = "";
+    $("gate-password-confirm").value = "";
+    $("gate-email").value = "";
+    $("gate-terms").checked = false;
+    $("gate-updates").checked = false;
+    passwordSetup = false;
+    say("");
+    fields();
+  }
+
   function render() {
     const registering = mode === "register";
     passwordSetup = false;
@@ -323,6 +348,7 @@
       $(id).setAttribute("aria-pressed", String(on));
     });
     $("gate-submit").textContent = registering ? "Register and enter" : "Enter workspace";
+    $("gate-full-name-message").textContent = "Shown as your greeting before entering the workspace.";
     $("gate-message").textContent = "3–24 characters: letters, numbers, dot, dash or underscore.";
     $("gate-password").value = "";
     $("gate-password-confirm").value = "";
@@ -355,23 +381,25 @@
     try { win.localStorage.setItem(PROFILES, JSON.stringify(profiles)); } catch (e) { /* this visit only */ }
   }
 
-  function enter(name) {
+  function enter(name, displayName) {
     current = name;
+    currentDisplayName = displayName || name;
     if (win.speechSynthesis) win.speechSynthesis.cancel();
     if (calm()) { openWorkspace(name); return reveal(); }
-    cinematicEntry(name);
+    cinematicEntry(name, currentDisplayName);
   }
 
-  // Drafting-paper shutters close over the login page, name the workspace, then part
-  function cinematicEntry(name) {
+  // Drafting-paper shutters close over the login page, greet the user, then part
+  function cinematicEntry(name, displayName) {
     app.gate.cinematic = true;
     const curtain = doc.createElement("div");
     curtain.className = "curtain";
     curtain.innerHTML = '<div class="curtain__leaf curtain__leaf--top"></div><div class="curtain__leaf curtain__leaf--bottom"></div>' +
       '<div class="curtain__seam" aria-hidden="true"></div><div class="curtain__badge" role="status">' +
-      '<img src="assets/logos/syn-logo.png" alt="" width="180" height="72"><p class="curtain__label">Opening workspace</p>' +
-      '<p class="curtain__name"></p><div class="curtain__rail" aria-hidden="true"><i></i></div></div>';
-    curtain.querySelector(".curtain__name").textContent = name;
+      '<img src="assets/logos/syn-logo.png" alt="" width="180" height="72"><p class="curtain__label">Welcome,</p>' +
+      '<p class="curtain__name"></p><p class="curtain__id"><sub></sub></p><div class="curtain__rail" aria-hidden="true"><i></i></div></div>';
+    curtain.querySelector(".curtain__name").textContent = displayName || name;
+    curtain.querySelector(".curtain__id sub").textContent = name;
     doc.body.appendChild(curtain);
     gate.classList.add("is-departing");
 
@@ -390,17 +418,65 @@
     }, 3100);
   }
 
+  function performLogout(withFade) {
+    try {
+      win.sessionStorage.setItem(SKIP_ONCE, "1");
+      win.sessionStorage.setItem(FRESH_LOGIN, "1");
+    } catch (e) { /* intro will replay */ }
+    if (!withFade || calm()) {
+      win.location.reload();
+      return;
+    }
+    const veil = doc.createElement("div");
+    veil.className = "logout-fade";
+    veil.setAttribute("aria-hidden", "true");
+    doc.body.appendChild(veil);
+    void veil.offsetWidth;
+    veil.classList.add("is-visible");
+    win.setTimeout(() => win.location.reload(), 580);
+  }
+
+  function wireMobileLogout() {
+    const btn = $("mobile-logout-btn");
+    const modal = $("logout-dialog");
+    if (!btn || !modal || btn.dataset.wired === "1") return;
+    btn.dataset.wired = "1";
+    const cancel = $("logout-cancel");
+    const closeBtn = $("logout-close");
+    const confirm = $("logout-confirm");
+    btn.addEventListener("click", () => {
+      if (typeof modal.showModal === "function") modal.showModal();
+      else if (win.confirm("Do you want to really log out?")) performLogout(true);
+    });
+    if (cancel) cancel.addEventListener("click", () => modal.close());
+    if (closeBtn) closeBtn.addEventListener("click", () => modal.close());
+    modal.addEventListener("click", (evt) => {
+      if (evt.target === modal) modal.close();
+    });
+    if (confirm) confirm.addEventListener("click", () => {
+      confirm.disabled = true;
+      modal.close();
+      if (app.modules.menuController) app.modules.menuController.close();
+      performLogout(true);
+    });
+  }
+
   function openWorkspace(name) {
     releaseIntroLock();
     gate.hidden = true;
     behind.forEach((el) => { el.inert = false; });
+    const operatorName = currentDisplayName || name;
+    doc.querySelectorAll("[data-operator-name]").forEach((el) => {
+      el.textContent = operatorName;
+    });
+    doc.querySelectorAll("[data-operator-id]").forEach((el) => {
+      el.textContent = "ID: " + name;
+    });
     doc.querySelectorAll("[data-sign-out]").forEach((btn) => {
       btn.textContent = "Sign out " + name;
-      btn.addEventListener("click", () => {
-        try { win.sessionStorage.setItem(SKIP_ONCE, "1"); } catch (e) { /* intro will replay */ }
-        win.location.reload();
-      });
+      btn.addEventListener("click", () => performLogout(false));
     });
+    wireMobileLogout();
     signIn(name);
   }
 
@@ -468,6 +544,8 @@
 
   $("gate-form").addEventListener("submit", async (e) => {
     e.preventDefault();
+    const displayName = $("gate-full-name").value.trim().replace(/\s+/g, " ");
+    if (!displayName) return say("Enter your name before you continue.", "gate-full-name");
     const name = $("gate-id").value.trim();
     if (!/^[A-Za-z0-9._-]{3,24}$/.test(name)) return say("Use 3–24 letters, numbers, dots, dashes or underscores.", "gate-id");
     const password = $("gate-password").value;
@@ -497,6 +575,7 @@
     $("gate-submit").disabled = true;
     const res = await app.post("/api/account", {
       name,
+      display_name: displayName,
       mode,
       password,
       setup_password: mode === "enter" && passwordSetup,
@@ -539,7 +618,9 @@
     }
 
     const id = saved || (res && res.name) || name;
+    const greetingName = displayName || (res && res.display_name) || (data && data.displayName) || id;
     data = Object.assign({ email, agreedAt: new Date().toISOString() }, data);
+    data.displayName = greetingName;
     data.updates = res ? res.updates : updates === null ? Boolean(data.updates) : updates;
     if (!res && needsConfirm) {
       data.passwordHash = await hashLocalPassword(password);
@@ -551,12 +632,15 @@
     saveProfile(id, data);
     $("gate-password").value = "";
     $("gate-password-confirm").value = "";
-    enter(id);
+    enter(id, greetingName);
   });
 
+  let freshLogin = false;
   try {
     skip = win.sessionStorage.getItem(SKIP_ONCE) === "1";
+    freshLogin = win.sessionStorage.getItem(FRESH_LOGIN) === "1";
     win.sessionStorage.removeItem(SKIP_ONCE);
+    win.sessionStorage.removeItem(FRESH_LOGIN);
   } catch (e) { /* play the intro */ }
   if (skip) showLogin();   // signed out: straight to the login page
   else loadIntro();

@@ -23,6 +23,7 @@ HASH_ITERATIONS = 200_000
 
 class AccountRequest(BaseModel):
     name: str = Field(pattern=r"^[A-Za-z0-9._-]{3,24}$")
+    display_name: str = Field("", max_length=80)
     mode: Literal["enter", "register"]
     password: str = Field("", max_length=128)
     setup_password: bool = False
@@ -64,11 +65,13 @@ def connect() -> sqlite3.Connection:
     path.parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(path)
     db.executescript(
-        "CREATE TABLE IF NOT EXISTS accounts(key TEXT PRIMARY KEY, name TEXT, email TEXT, updates INTEGER, agreed_at TEXT, password_hash TEXT DEFAULT '');"
+        "CREATE TABLE IF NOT EXISTS accounts(key TEXT PRIMARY KEY, name TEXT, email TEXT, updates INTEGER, agreed_at TEXT, password_hash TEXT DEFAULT '', display_name TEXT DEFAULT '');"
         "CREATE TABLE IF NOT EXISTS messages(ref TEXT PRIMARY KEY, name TEXT, email TEXT, reason TEXT, body TEXT, created_at TEXT);")
     cols = {row[1] for row in db.execute("PRAGMA table_info(accounts)").fetchall()}
     if "password_hash" not in cols:
         db.execute("ALTER TABLE accounts ADD COLUMN password_hash TEXT DEFAULT ''")
+    if "display_name" not in cols:
+        db.execute("ALTER TABLE accounts ADD COLUMN display_name TEXT DEFAULT ''")
     return db
 
 
@@ -78,12 +81,16 @@ def now() -> str:
 
 def account(req: AccountRequest) -> dict:
     key = req.name.lower()
+    clean_display = " ".join(req.display_name.split())[:80]
     with closing(connect()) as db, db:
-        row = db.execute("SELECT name, updates, password_hash FROM accounts WHERE key=?", (key,)).fetchone()
+        row = db.execute(
+            "SELECT name, updates, password_hash, display_name FROM accounts WHERE key=?", (key,)
+        ).fetchone()
         if row:
             if req.mode == "register":
                 return {"ok": False, "error": "taken"}
             stored_hash = row[2] or ""
+            saved_display = clean_display or (row[3] or "")
             if not stored_hash:
                 # Existing account created before passwords existed: require setting a password once.
                 if not req.setup_password:
@@ -92,13 +99,16 @@ def account(req: AccountRequest) -> dict:
                     return {"ok": False, "error": "password_weak"}
                 stored_hash = hash_password(req.password)
                 updates = bool(row[1]) if req.updates is None else req.updates
-                db.execute("UPDATE accounts SET password_hash=?, updates=? WHERE key=?", (stored_hash, updates, key))
-                return {"ok": True, "name": row[0], "updates": updates}
+                db.execute(
+                    "UPDATE accounts SET password_hash=?, updates=?, display_name=? WHERE key=?",
+                    (stored_hash, updates, saved_display, key),
+                )
+                return {"ok": True, "name": row[0], "display_name": saved_display, "updates": updates}
             if not req.password or not verify_password(req.password, stored_hash):
                 return {"ok": False, "error": "invalid_credentials"}
             updates = bool(row[1]) if req.updates is None else req.updates
-            db.execute("UPDATE accounts SET updates=? WHERE key=?", (updates, key))
-            return {"ok": True, "name": row[0], "updates": updates}
+            db.execute("UPDATE accounts SET updates=?, display_name=? WHERE key=?", (updates, saved_display, key))
+            return {"ok": True, "name": row[0], "display_name": saved_display, "updates": updates}
         if req.mode == "enter":
             return {"ok": False, "error": "unknown"}
         if not (req.agreed and re.match(EMAIL, req.email)):
@@ -106,10 +116,10 @@ def account(req: AccountRequest) -> dict:
         if len(req.password) < MIN_PASSWORD_LEN:
             return {"ok": False, "error": "password_weak"}
         db.execute(
-            "INSERT INTO accounts(key, name, email, updates, agreed_at, password_hash) VALUES (?,?,?,?,?,?)",
-            (key, req.name, req.email, bool(req.updates), now(), hash_password(req.password)),
+            "INSERT INTO accounts(key, name, email, updates, agreed_at, password_hash, display_name) VALUES (?,?,?,?,?,?,?)",
+            (key, req.name, req.email, bool(req.updates), now(), hash_password(req.password), clean_display),
         )
-    return {"ok": True, "name": req.name, "updates": bool(req.updates)}
+    return {"ok": True, "name": req.name, "display_name": clean_display, "updates": bool(req.updates)}
 
 
 def contact(req: ContactRequest) -> dict:
