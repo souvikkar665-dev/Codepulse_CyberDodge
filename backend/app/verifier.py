@@ -149,7 +149,7 @@ VAGUE_TERMS: dict[str, tuple[str, str, str]] = {
     "standard": ("feature", "what \"standard\" includes is not listed", "Please list what you expect as \"standard\"."),
     "etc": ("feature", "the list is open-ended", "Can you list everything that \"etc.\" covers?"),
     "and so on": ("feature", "the list is open-ended", "Can you complete the list of items you expect?"),
-    "something like": ("feature", "the request describes a likeness, not a requirement", "Which parts of that example do you want?"),
+    "something like": ("design", "the request describes a likeness, not a defined design requirement", "Which parts of that example do you want?"),
     "affordable": ("budget", "no amount is given", "What budget range do you have in mind?"),
     "cheap": ("budget", "no amount is given", "What budget range do you have in mind?"),
     "low budget": ("budget", "no amount is given", "What is the maximum you can spend?"),
