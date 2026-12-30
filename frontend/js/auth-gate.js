@@ -436,28 +436,41 @@
     win.setTimeout(() => win.location.reload(), 580);
   }
 
-  function wireMobileLogout() {
-    const btn = $("mobile-logout-btn");
+  function wireLogoutConfirmation() {
     const modal = $("logout-dialog");
-    if (!btn || !modal || btn.dataset.wired === "1") return;
-    btn.dataset.wired = "1";
-    const cancel = $("logout-cancel");
-    const closeBtn = $("logout-close");
-    const confirm = $("logout-confirm");
-    btn.addEventListener("click", () => {
-      if (typeof modal.showModal === "function") modal.showModal();
+    const openDialog = () => {
+      if (modal && typeof modal.showModal === "function") modal.showModal();
       else if (win.confirm("Do you want to really log out?")) performLogout(true);
-    });
-    if (cancel) cancel.addEventListener("click", () => modal.close());
-    if (closeBtn) closeBtn.addEventListener("click", () => modal.close());
-    modal.addEventListener("click", (evt) => {
-      if (evt.target === modal) modal.close();
-    });
-    if (confirm) confirm.addEventListener("click", () => {
-      confirm.disabled = true;
-      modal.close();
-      if (app.modules.menuController) app.modules.menuController.close();
-      performLogout(true);
+    };
+
+    if (modal && modal.dataset.wired !== "1") {
+      modal.dataset.wired = "1";
+      const cancel = $("logout-cancel");
+      const closeBtn = $("logout-close");
+      const confirm = $("logout-confirm");
+      if (cancel) cancel.addEventListener("click", () => modal.close());
+      if (closeBtn) closeBtn.addEventListener("click", () => modal.close());
+      modal.addEventListener("click", (evt) => {
+        if (evt.target === modal) modal.close();
+      });
+      if (confirm) confirm.addEventListener("click", () => {
+        confirm.disabled = true;
+        modal.close();
+        if (app.modules.menuController) app.modules.menuController.close();
+        performLogout(true);
+      });
+    }
+
+    const mobileBtn = $("mobile-logout-btn");
+    if (mobileBtn && mobileBtn.dataset.wired !== "1") {
+      mobileBtn.dataset.wired = "1";
+      mobileBtn.addEventListener("click", openDialog);
+    }
+
+    doc.querySelectorAll("[data-sign-out]").forEach((btn) => {
+      if (btn.dataset.wired === "1") return;
+      btn.dataset.wired = "1";
+      btn.addEventListener("click", openDialog);
     });
   }
 
@@ -474,9 +487,8 @@
     });
     doc.querySelectorAll("[data-sign-out]").forEach((btn) => {
       btn.textContent = "Sign out " + name;
-      btn.addEventListener("click", () => performLogout(false));
     });
-    wireMobileLogout();
+    wireLogoutConfirmation();
     signIn(name);
   }
 
